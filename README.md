@@ -64,6 +64,18 @@ Tracked in `BACKLOG.md`. This is distinct from the research item backlog in `Res
 
 All coding conventions, standards, and working methodology are in `.github/copilot-instructions.md`. Every AI agent (GitHub Copilot, Claude Code, etc.) reads that file first.
 
+Copilot cloud agent setup checks out the pinned skills submodule and verifies representative
+skill files. Automatic setup takes effect only after
+`.github/workflows/copilot-setup-steps.yml` is on the default branch. The workflow also runs
+on pull requests that change it; check the **Copilot Setup Steps** result and its logs for the
+verified revision. It can be run manually from the Actions tab after it reaches the default
+branch. A failed setup stops the remaining setup steps but the agent can still start without
+skills; check the setup logs and initialize the submodule manually if needed.
+
+This setup applies only to the cloud agent, not other workflows. Research Review initializes
+skills separately; Research Loop disables submodule checkout despite its prompt referring to
+skill files, so it requires a separate fix.
+
 ---
 
 ## Environment Variables
