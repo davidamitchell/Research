@@ -1,9 +1,10 @@
 # Research Master Document
 
-Generated on: 2026-11-28 11:10 UTC
+Generated on: 2026-11-28 11:13 UTC
 
 ## Table of Contents
 
+* [Generative AI and common ground in organizations](#2026-11-28-generative-ai-common-ground-md)
 * [Generative AI, cognitive labor and coordination](#2026-11-28-generative-ai-cognitive-labor-coordination-md)
 * [A practical product quality measurement rubric for internal platforms](#2026-11-12-product-quality-measurement-rubric-md)
 * [How can medium-to-large knowledge-work organisations capture everyday friction and scale useful improvements without a dedicated innovation pipeline?](#2026-11-07-emergent-friction-lodging-md)
@@ -478,6 +479,72 @@ Generated on: 2026-11-28 11:10 UTC
 * [Interface and delivery: how to surface research outputs](#2026-02-27-interface-and-delivery-md)
 * [Information synthesis: non-lossy compression, entropy, and information theory](#2026-02-27-information-synthesis-entropy-md)
 * [Indexing and tracking method for research content](#2026-02-27-indexing-and-tracking-method-md)
+
+---
+
+<a id="2026-11-28-generative-ai-common-ground-md"></a>
+
+## Generative AI and common ground in organizations
+
+**Tags:** [generative-ai, common-ground, shared-mental-models, organizations]
+
+**Origin:** https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-11-28-generative-ai-common-ground.md
+
+## Research Question
+
+Under what conditions does high-volume analysis and text production assisted by generative artificial intelligence (AI) erode or maintain common ground and shared conceptual models among interdependent teams in complex organizations?
+
+## Findings
+
+*(Populated from §6 Synthesis above.)*
+
+### Executive Summary
+
+The supplied evidence supports a conditional answer: generative AI assistance narrows the diversity of outputs by a small, task-dependent amount and is argued to create illusions of understanding, so common ground is at risk when volume rises without integration practices, but no source directly measures organizational common ground. [inference; source: https://doi.org/10.1080/0144929X.2026.2726451; https://doi.org/10.1038/s41586-024-07146-0] Convergent outputs can raise surface overlap in vocabulary while hiding disagreement about boundaries and root causes. [inference; source: https://doi.org/10.1080/0144929X.2026.2726451; https://doi.org/10.1038/s41586-024-07146-0] The practices most plausibly preserving common ground are role partitioning, interrogation of outputs and shared knowledge infrastructure, which are proposed in a framework and untested in organizations. [inference; source: https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283]
+
+### Key Findings
+
+1. Grant's knowledge-based theory frames the firm as an institution for integrating the specialist knowledge of its members through coordination mechanisms, which makes shared understanding a central organizational function. ([fact]; medium confidence; source: https://doi.org/10.1002/smj.4250171110)
+2. Human-team research reviewed by Andrews et al. links shared mental model quality to team performance, but inconsistent terminology and weak measures impede applying the concept to human-AI teams. ([fact]; medium confidence; source: https://doi.org/10.1080/1463922X.2022.2061080)
+3. A meta-analysis of 19 studies finds a small, statistically significant homogenisation effect of AI use that is stronger in semantically constrained ideation tasks than in minimally constrained divergent thinking. ([fact]; medium confidence; source: https://doi.org/10.1080/0144929X.2026.2726451)
+4. Messeri and Crockett argue that AI tools can create illusions of understanding and monocultures in science, an argument that supplies a mechanism hypothesis for organizations but not observed organizational outcomes. ([inference]; medium confidence; source: https://doi.org/10.1038/s41586-024-07146-0)
+5. Burton et al. identify both benefits and risks of LLMs for collective intelligence through changes to information aggregation, access and transmission, and call for further study of effects on collective problem solving. ([fact]; medium confidence; source: https://doi.org/10.1038/s41562-024-01959-9)
+6. Gonzalez et al. propose role partitioning, orchestrated attention and interrogation, knowledge infrastructures and continuous evaluation as design principles for human-AI teams, which are candidate integration practices without organizational test evidence. ([inference]; medium confidence; source: https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283)
+7. No supplied source reports a field study of interdependent organizational teams measuring agreement on system boundaries or root causes before and after generative AI adoption, so the central erosion-or-maintenance question is untested directly. ([inference]; medium confidence; source: https://doi.org/10.1080/1463922X.2022.2061080; https://doi.org/10.1038/s41562-024-01959-9)
+
+### Evidence Map
+
+| Claim | Source | Confidence | Notes |
+|---|---|---|---|
+| [fact] Firm as knowledge-integration institution | https://doi.org/10.1002/smj.4250171110 | medium | abstract read |
+| [fact] Shared mental model quality linked to team performance; measurement immature | https://doi.org/10.1080/1463922X.2022.2061080 | medium | abstract read |
+| [fact] Small significant homogenisation effect, stronger in constrained tasks | https://doi.org/10.1080/0144929X.2026.2726451 | medium | 19 studies |
+| [inference] Illusions of understanding and monocultures as mechanism hypothesis | https://doi.org/10.1038/s41586-024-07146-0 | medium | science setting |
+| [fact] LLMs bring benefits and risks for collective intelligence | https://doi.org/10.1038/s41562-024-01959-9 | medium | perspective paper |
+| [inference] Complementarity principles are candidate practices | https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283 | medium | framework, untested |
+| [inference] No field study of team boundary agreement in supplied set | https://doi.org/10.1080/1463922X.2022.2061080; https://doi.org/10.1038/s41562-024-01959-9 | medium | absence claim |
+
+### Assumptions
+
+The item treats common ground as knowledge and conceptual models that interdependent parties can assume they share. [assumption; source: https://doi.org/10.1002/smj.4250171110] This definition is reasonable because Grant's theory makes integration of dispersed knowledge the organizational problem. [assumption; source: https://doi.org/10.1002/smj.4250171110]
+
+Classic theory works are characterised from their listed pages without reading full texts. [assumption; source: https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368.html] Full-text access was unavailable in this session, so those characterisations are framing and not page-level evidence. [assumption; source: https://www.jstor.org/stable/1809376]
+
+### Analysis
+
+Convergence and monoculture are rival readings of the same homogenisation signal, and the supplied sources cannot separate them for organizations. [inference; source: https://doi.org/10.1080/0144929X.2026.2726451; https://doi.org/10.1038/s41586-024-07146-0] Hiring more reviewers or restricting AI use are rival remedies to the integration practices above, and no supplied source compares them. [inference; source: https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283] Task constraint is the only condition with direct quantitative support in the set. [inference; source: https://doi.org/10.1080/0144929X.2026.2726451] The completed item on alignment limits reaches a parallel argument that explicit text underdetermines meaning without shared background. [inference; source: https://davidamitchell.github.io/Research/research/2026-09-20-alignment-shared-background-limits.html]
+
+### Risks, Gaps, and Uncertainties
+
+- The evidence base is theory, a perspective paper, a framework paper and one meta-analysis of creative tasks, so transfer to analysis-heavy organizational work is inferential. [inference; source: https://doi.org/10.1080/0144929X.2026.2726451; https://doi.org/10.1038/s41562-024-01959-9]
+- Evidence for transactive memory under AI assistance is absent from the supplied set. [inference; source: https://doi.org/10.1080/1463922X.2022.2061080]
+
+### Open Questions
+
+- Does AI-assisted analysis change cross-team agreement on root causes in field data?
+- Which integration practices maintain shared mental models measured with a validated instrument?
+
+---
 
 ---
 
