@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
+- Copilot cloud agent setup now checks out and verifies the pinned skills submodule before agent work.
 - `src/research/cli.py` `cmd_start` and `cmd_complete`: added `_git_add(root.parent, src, dest)` call after each file move so the git index is updated atomically with the filesystem change. Previously, only the new file was staged by the Copilot agent's explicit `git add`; the old file's deletion was never staged, leaving an unstaged deletion that caused the next `git pull --rebase` to fail with "You have unstaged changes." See ADR-0011.
 - `research-loop.yml`: added orphan cleanup step after each `git pull --rebase` to remove any `Research/in-progress/` files that already have a corresponding `Research/completed/` entry (stuck files from the old bug); creates a cleanup commit and pushes when orphans are found.
 - `scripts/build_site.py` graph force simulation: stabilized weighted layouts by switching spring rest length to inverse weight scaling and capping per-tick velocity, preventing runaway expansion and post-simulation disappearance.
