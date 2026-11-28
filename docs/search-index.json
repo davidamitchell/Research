@@ -9,6 +9,23 @@
   },
   "items": [
     {
+      "id": "2026-11-28-generative-ai-cognitive-labor-coordination",
+      "slug": "2026-11-28-generative-ai-cognitive-labor-coordination",
+      "title": "Generative AI, cognitive labor and coordination",
+      "full_title": "Generative AI, cognitive labor and coordination",
+      "tags": [
+        "generative-ai",
+        "cognitive-labor",
+        "coordination",
+        "organizations"
+      ],
+      "added": "2026-11-28",
+      "question_excerpt": "When interdependent teams adopt generative artificial intelligence (AI) for local analysis and artifact production, under what conditions do changes in the division of cognitive labor increase or redu",
+      "findings_excerpt": "Executive Summary The reviewed evidence supports a conditional hypothesis only: AI-assisted local work is more likely to raise organization-wide coordination cost and duplication where integration and visibility capacity does not grow with local output, and to lower it where AI also cheapens lateral processing. [inference; source: https://doi.org/10.1287/inte.4.3.28; https://academic.oup.com/pnasn…",
+      "thread_slugs": [],
+      "url": "/Research/research/2026-11-28-generative-ai-cognitive-labor-coordination.html"
+    },
+    {
       "id": "2026-11-12-product-quality-measurement-rubric",
       "slug": "2026-11-12-product-quality-measurement-rubric",
       "title": "A practical product quality measurement rubric for internal platforms",
@@ -150,7 +167,7 @@
       "question_excerpt": "Beyond the Thinnest Viable Platform (TVP) floor established by prior research, what observable criteria and operating practices define a high-performing internal platform built and managed as a produc",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A platform beyond the Thinnest Viable Platform (TVP) floor becomes assessable once it is checked against a three-layer standard: six capability dimensions define what to assess, a combination of logs-based delivery metrics and self-reported developer-experience data defines what evidence counts for each dimension, and a check-track-level-certi…",
       "thread_slugs": [
-        "cloud-native-computing-foundation-platform-teams"
+        "cloud-native-platform-team-foundation-cncf"
       ],
       "url": "/Research/research/2026-10-02-ideal-internal-platform-product-standard.html"
     },
@@ -164,7 +181,7 @@
       "question_excerpt": "From cognitive load theory, abstraction boundaries, and continuous value flow, what observable criteria define a satisfiable (thinnest viable) internal platform built and managed as a product under Te",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A platform is satisfiable, meeting the Thinnest Viable Platform (TVP) standard, when it removes a verified, previously-shared cognitive burden from consuming teams at a cost smaller than the burden removed. [inference; source: https://martinfowler.com/bliki/TeamTopologies.html; https://thenewstack.io/mvp-or-tvp-why-your-internal-developer-plat…",
       "thread_slugs": [
-        "cloud-native-computing-foundation-platform-teams"
+        "cloud-native-platform-team-foundation-cncf"
       ],
       "url": "/Research/research/2026-10-01-thinnest-viable-internal-platform-standard.html"
     },
@@ -205,7 +222,7 @@
       "question_excerpt": "How can the concept of a modern technology platform be derived from first principles of enablement, modular composition, interface standardization, and multi-party value creation, and what necessary a",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A modern technology platform is fully and specifically defined by four jointly necessary and sufficient conditions derived from separately-sourced literatures: a modular architecture with stable, information-hiding interfaces; self-service consumption through those interfaces; simultaneous value creation for at least two distinct parties; and…",
       "thread_slugs": [
-        "cloud-native-computing-foundation-platform-teams"
+        "cloud-native-platform-team-foundation-cncf"
       ],
       "url": "/Research/research/2026-09-14-modern-technology-platform-taxonomy.html"
     },
@@ -510,7 +527,7 @@
       "question_excerpt": "What Amazon Web Services (AWS) AgentCore capabilities and AWS-native services are required to design and operate a Knowledge Context Layer (KCL) that continuously acquires, curates, evolves, and serve",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A Knowledge Context Layer (KCL) built on Amazon Web Services (AWS) composes into three distinct deployable tiers rather than one AWS-native design, and the fully managed tier (Amazon Bedrock Knowledge Bases with Amazon Neptune Analytics GraphRAG (Graph Retrieval-Augmented Generation)) trades away customer-supplied ontology control and non-Amaz…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-apra-cps"
+        "ai-rmf-nist-ai-apra-cps"
       ],
       "url": "/Research/research/2026-07-20-aws-agentcore-knowledge-context-layer.html"
     },
@@ -584,7 +601,7 @@
       "question_excerpt": "At what scale or under what operating conditions do the aggregate costs of fragmented local tooling exceed the productivity gains from customization, and which metrics let organisations detect that cr",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary Aggregate local-tooling costs exceed customization benefits when three structural multipliers reach a combined threshold: tool footprint per team exceeds the organisation's administrative absorption capacity, shared dependency density creates coordination overhead that compounds with each additional tool, and staff turnover exposes the knowled…",
       "thread_slugs": [
-        "ai-adoption-productivity-gains-pr-review"
+        "platform-engineering-pr-review-ai-adoption"
       ],
       "url": "/Research/research/2026-06-13-local-tooling-fragmentation-threshold-measurement.html"
     },
@@ -598,7 +615,7 @@
       "question_excerpt": "How does local optimisation of team- and role-level tooling in knowledge work reduce organisation-level throughput, and which interdependencies determine when local gains become global losses?",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary In knowledge-work pipelines with shared dependencies, local tooling optimisation reliably degrades whole-system throughput when the shared constraint's capacity is not increased commensurately, a mechanism that the Theory of Constraints (TOC) has described since 1984 and that DevOps Research and Assessment (DORA) 2025 and Faros AI 2026 telemet…",
       "thread_slugs": [
-        "ai-adoption-productivity-gains-pr-review"
+        "platform-engineering-pr-review-ai-adoption"
       ],
       "url": "/Research/research/2026-06-13-local-global-optima-knowledge-work-throughput.html"
     },
@@ -613,7 +630,7 @@
       "findings_excerpt": "Executive Summary Empirical evidence from 2024–2026 shows that AI-enabled software delivery produces real individual-level productivity gains that do not reliably convert to sustained organizational-level delivery acceleration, and that the gap is explained by three compounding mechanisms: downstream bottleneck shift, maintenance cost deferral, and systematic perception bias. [inference; source: h…",
       "thread_slugs": [
         "ai-adoption-ai-coding-delivery-stability",
-        "ai-adoption-productivity-gains-pr-review"
+        "platform-engineering-pr-review-ai-adoption"
       ],
       "url": "/Research/research/2026-06-10-ai-productivity-quality-governance-open-questions.html"
     },
@@ -639,7 +656,7 @@
       "question_excerpt": "How do Site Reliability Engineering (SRE) practices establish what a system can safely do, expressed as a contractual boundary rather than an observed average: specifically, how are Service Level Obje",
       "findings_excerpt": "Executive Summary SRE establishes SLOs as contractual capability boundaries through a combined evidence-gathering, three-party stakeholder-negotiation, and error-budget-enforcement process, not through the threshold number alone. [inference; source: https://sre.google/workbook/implementing-slos/; https://sre.google/workbook/error-budget-policy/] User-impact evidence is the specified primary input…",
       "thread_slugs": [
-        "error-budget-exception-volume-boundary-tests"
+        "error-budget-exception-volume-budget-policy"
       ],
       "url": "/Research/research/2026-05-31-sre-slo-threshold-justification.html"
     },
@@ -777,7 +794,7 @@
       "question_excerpt": "Which metrics best predict unsafe queue growth, rising delivery risk, or hidden demand accumulation in a split-authority delivery system, where \"split-authority\" means a context in which authority is",
       "findings_excerpt": "Executive Summary Five metric families, arranged into four warning tiers by causal distance from the approval constraint, constitute the minimum viable early-warning telemetry for split-authority delivery systems: queue age at the 75th percentile per lane, blocked-work ratio, exception volume as the four-week rolling Class 3 share of intake, lead time trend as a four-week moving average, and rewor…",
       "thread_slugs": [
-        "error-budget-exception-volume-boundary-tests"
+        "error-budget-exception-volume-budget-policy"
       ],
       "url": "/Research/research/2026-05-29-split-authority-q6-instability-leading-indicators.html"
     },
@@ -793,7 +810,7 @@
       "question_excerpt": "When should the system use pre-approval, bounded delegation with guardrails, or post-hoc review and exception escalation?",
       "findings_excerpt": "Executive Summary Post-hoc review is the correct and sufficient control for Class 1 (fast-path) work, bounded delegation with guardrails is the correct control for Class 2 (standard-path) work, and pre-approval is the correct control for Class 3 (exception-path) work, with class assignment determined by the three Q2 boundary tests (template, recovery, blast radius). [inference; source: https://dav…",
       "thread_slugs": [
-        "error-budget-exception-volume-boundary-tests"
+        "error-budget-exception-volume-budget-policy"
       ],
       "url": "/Research/research/2026-05-29-split-authority-q5-control-model-tradeoff.html"
     },
@@ -824,7 +841,7 @@
       "question_excerpt": "What intake, triage, queueing, escalation, and routing model allows routine work to move quickly while isolating high-risk or ambiguous work?",
       "findings_excerpt": "Executive Summary A three-lane physical routing model, in which fast-path (Class 1), standard-path (Class 2), and exception-path (Class 3) work each occupy dedicated queues with minimum capacity reservations and the exception lane carries an explicit Work in Progress (WIP) limit, is the minimum viable design for allowing routine work to move quickly while isolating high-risk or ambiguous work in a…",
       "thread_slugs": [
-        "error-budget-exception-volume-boundary-tests"
+        "error-budget-exception-volume-budget-policy"
       ],
       "url": "/Research/research/2026-05-29-split-authority-q3-routing-exception-isolation.html"
     },
@@ -895,7 +912,7 @@
       "findings_excerpt": "Executive Summary AI coding tools produce reliably positive productivity gains in isolated, well-defined tasks (21-55% faster in controlled studies) but produce a 19% slowdown for experienced developers working on realistic complex tasks in mature codebases - the dominant work category in large software organisations. [inference; source: https://arxiv.org/abs/2507.09089; https://arxiv.org/abs/2410…",
       "thread_slugs": [
         "ai-adoption-ai-coding-delivery-stability",
-        "ai-adoption-productivity-gains-pr-review"
+        "platform-engineering-pr-review-ai-adoption"
       ],
       "url": "/Research/research/2026-05-27-ai-first-software-ecology-developer-ecosystems.html"
     },
@@ -1252,7 +1269,7 @@
       "question_excerpt": "In what ways does the Complexity Horizon of deeply nested, microservice-oriented classical architectures create an epistemic barrier where a deterministic system becomes just as uninterpretable and op",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary Deeply nested microservice systems can cross a real Complexity Horizon where deterministic execution remains locally replayable but whole-system behaviour becomes opaque enough that operators must explain incidents through traces, aggregate signals, and controlled experiments instead of direct mental simulation. [inference; source: https://fac…",
       "thread_slugs": [
-        "local-replayability-deterministic-systems-language-model"
+        "deterministic-systems-language-model-local-replayability"
       ],
       "url": "/Research/research/2026-05-18-rq6-3-complexity-horizon-classical-systems.html"
     },
@@ -1302,7 +1319,7 @@
       "question_excerpt": "How do the failure modes of a stochastic multi-step Large Language Model (LLM) agent, meaning a tool-using system whose action path can vary across runs, differ fundamentally from the failure modes of",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary Stochastic multi-step Large Language Model agents fail differently from deterministic coded systems because the same unvalidated input can be absorbed as plausible context, branch differently across runs, and propagate a semantically wrong task state without an immediate hard failure. [inference; source: https://www.anthropic.com/research/trus…",
       "thread_slugs": [
-        "local-replayability-deterministic-systems-language-model"
+        "deterministic-systems-language-model-local-replayability"
       ],
       "url": "/Research/research/2026-05-18-rq5-1-stochastic-vs-deterministic-failures.html"
     },
@@ -1484,7 +1501,7 @@
       "question_excerpt": "Are multi-step Large Language Model (LLM)-based systems inherently less explainable than equivalently scoped deterministic software systems, or does production-scale distributed-system complexity make",
       "findings_excerpt": "Executive Summary Multi-step Large Language Model-based systems are not equally explainable to equivalently scoped deterministic software systems, because they add model-internal opacity and residual run-to-run variation before production-scale complexity is even considered. [inference; source: https://arxiv.org/abs/1606.03490; https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/repro…",
       "thread_slugs": [
-        "local-replayability-deterministic-systems-language-model"
+        "deterministic-systems-language-model-local-replayability"
       ],
       "url": "/Research/research/2026-05-18-agentic-explainability-vs-traditional.html"
     },
@@ -1642,7 +1659,7 @@
       "question_excerpt": "How does integration of Large Language Models (LLMs) into policy-ambiguity resolution change liability allocation, escalation behaviour, and an organisation's ability to justify the resulting decision",
       "findings_excerpt": "Executive Summary Large Language Model assistance in policy-ambiguity resolution tends to shift responsibility into a layered governance model and weaken defensibility when the model's interpretation becomes the practical final judgment rather than a logged proposal reviewed by a trained human owner. [inference; source: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/; https://ai-act-servic…",
       "thread_slugs": [
-        "verification-intensity-queue-depth-manageable-caseload"
+        "verification-intensity-artificial-intelligence-human-review"
       ],
       "url": "/Research/research/2026-05-17-ai-policy-ambiguity-accountability-governance-risk.html"
     },
@@ -1692,7 +1709,7 @@
       "question_excerpt": "What is the complete set of features, functions, and capabilities offered by ServiceNow AI Control Tower, and how do those capabilities address enterprise Artificial Intelligence (AI) governance, obse",
       "findings_excerpt": "Executive Summary ServiceNow AI Control Tower currently provides a centralized governance layer for AI inventory, lifecycle oversight, risk and compliance workflows, reporting, and an expanding set of cross-platform observability controls, which makes it a credible enterprise oversight surface for regulated Artificial Intelligence (AI) operations but not a complete standalone governance stack. [in…",
       "thread_slugs": [
-        "control-tower-ai-control-runtime-observability"
+        "ai-control-control-tower-runtime-observability"
       ],
       "url": "/Research/research/2026-05-17-servicenow-ai-control-tower-capabilities.html"
     },
@@ -2384,7 +2401,7 @@
       "question_excerpt": "Under high-volume deployment of multi-step Artificial Intelligence (AI) systems, what factors cause human-in-the-loop (HITL) oversight to degrade into rubber-stamping, meaning approval without genuine",
       "findings_excerpt": "Executive Summary The strongest supported scaled oversight model is a hybrid tiered design, not a single universal control, because high-volume AI programs keep meaningful human control only when synchronous approval is reserved for the highest-consequence actions and lower-risk work shifts to exception review, statistical sampling, and periodic audit. [inference; source: https://ai-act-service-de…",
       "thread_slugs": [
-        "verification-intensity-queue-depth-manageable-caseload"
+        "verification-intensity-artificial-intelligence-human-review"
       ],
       "url": "/Research/research/2026-05-08-scaled-hitl-oversight-quality-measurement-productivity-mandates.html"
     },
@@ -2628,9 +2645,9 @@
       "question_excerpt": "- [fact; source: https://owaspaibom.org/] Artificial Intelligence Bill of Materials (AIBOM) is used here in the Open Worldwide Application Security Project (OWASP) sense of an artifact intended to mak",
       "findings_excerpt": "Executive Summary Current regulation already creates a meaningful but partial compliance case for AIBOM, because the EU AI Act, NIST AI RMF, APRA CPS 230, and Basel guidance all require documented visibility into AI systems, integrated components, or critical dependencies. [inference; source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-11; https://doi.org/10.6028/NIST.AI.100-1; http…",
       "thread_slugs": [
+        "ai-rmf-nist-ai-ai-act",
         "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-act-ai-rmf",
-        "nist-ai-ai-rmf-apra-cps"
+        "ai-rmf-nist-ai-apra-cps"
       ],
       "url": "/Research/research/2026-05-06-aibom-regulatory-eu-ai-act-intersection.html"
     },
@@ -2644,7 +2661,7 @@
       "question_excerpt": "What logs, traces, audit Application Programming Interfaces (APIs), Artificial Intelligence Bill of Materials (AIBOM) export capabilities, version-pinning mechanisms, allowlists, and policy hooks actu",
       "findings_excerpt": "Executive Summary AWS Bedrock Agents provide the strongest documented substrate for automated Artificial Intelligence Bill of Materials (AIBOM) generation among the four reviewed platforms because AWS exposes both a machine-readable configuration API and detailed step-level runtime traces with immutable version snapshots. [inference; source: https://owaspaibom.org/; https://docs.aws.amazon.com/bed…",
       "thread_slugs": [
-        "control-tower-ai-control-runtime-observability"
+        "ai-control-control-tower-runtime-observability"
       ],
       "url": "/Research/research/2026-05-06-aibom-platform-observability-control-comparison.html"
     },
@@ -2862,7 +2879,7 @@
       "question_excerpt": "How should human-in-the-loop (HITL) design be adapted when Artificial Intelligence (AI) review volume reaches the point where human reviewers become a throughput bottleneck or default to rubber-stampi",
       "findings_excerpt": "Executive Summary Pre-execution human review should stop being the default control for every Artificial Intelligence action once review volume outgrows careful human verification, because high-volume queues predictably degrade into bottlenecks or nominal sign-off rather than meaningful oversight. [inference; source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/; https://pmc.ncbi.nlm.nih.gov/ar…",
       "thread_slugs": [
-        "verification-intensity-queue-depth-manageable-caseload"
+        "verification-intensity-artificial-intelligence-human-review"
       ],
       "url": "/Research/research/2026-05-02-hitl-review-volume-bottleneck-rubber-stamp.html"
     },
@@ -3178,7 +3195,7 @@
       "question_excerpt": "What is the current state of Explainable Artificial Intelligence (XAI) research, who leads it and what are the primary techniques, and how does XAI intersect with regulatory obligations, audit require",
       "findings_excerpt": "Executive Summary Current regulation in heavily regulated industries requires explainability mainly as a governance capability, not as a mandate to use any single Explainable Artificial Intelligence (XAI) method. [inference; source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689; https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/expla…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act"
+        "ai-rmf-nist-ai-ai-act"
       ],
       "url": "/Research/research/2026-04-30-explainable-ai-xai-regulation-governance.html"
     },
@@ -3228,7 +3245,7 @@
       "question_excerpt": "What alternative Continuous Integration and Continuous Delivery (CI/CD) pipeline platforms, specifically Harness, Amazon Web Services (AWS) CodeBuild and CodeDeploy, and Jenkins, can serve as the gove",
       "findings_excerpt": "(Seeded from §6 Synthesis and kept substantively aligned.) Executive Summary [inference; source: https://developer.harness.io/docs/platform/governance/policy-as-code/harness-governance-overview/; https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html; https://www.jenkins.io/doc/book/pipeline/; https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-p…",
       "thread_slugs": [
-        "copilot-studio-power-platform-native-governance"
+        "power-platform-copilot-studio-native-governance"
       ],
       "url": "/Research/research/2026-04-28-alternative-pipeline-platforms-copilot-studio-agents.html"
     },
@@ -3254,8 +3271,8 @@
       "question_excerpt": "What explicit human oversight and accountability requirements, covering named human owners for every governed entity, defined escalation paths for high-risk autonomous actions, accountability designat",
       "findings_excerpt": "Executive Summary inference; source: [UELGF complete framework synthesis UELGF governed golden rails EU AI Act, Article 14 EU AI Act, Article 26] UELGF should be extended with mandatory named natural-person ownership, explicit escalation routing, pre-execution approval gates for high-consequence actions, and a recorded accountability chain, because the current framework's ownership model is too im…",
       "thread_slugs": [
+        "ai-rmf-nist-ai-ai-act",
         "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-act-ai-rmf",
         "ai-systems-prompt-injection-agentic-ai"
       ],
       "url": "/Research/research/2026-04-28-uelgf-human-oversight-accountability-layer.html"
@@ -3294,7 +3311,7 @@
       "question_excerpt": "What workflow orchestration and governance capabilities does ServiceNow currently provide for Artificial Intelligence (AI) agent workloads, specifically its identity resolution, permissions, audit tra",
       "findings_excerpt": "(Populated from section 6 Synthesis above.) Executive Summary [inference; source: https://www.cio.com/article/3813359/servicenow-adds-ai-agent-orchestrator-studio-to-its-now-platform.html; https://www.servicenow.com/community/admin-experience-blogs/introducing-the-servicenow-ai-control-tower-from-intelligent/ba-p/3261185; https://www.servicenow.com/community/now-assist-articles/enable-mcp-and-a2a-…",
       "thread_slugs": [
-        "control-tower-ai-control-runtime-observability"
+        "ai-control-control-tower-runtime-observability"
       ],
       "url": "/Research/research/2026-04-27-servicenow-orchestration-agentic-ai-roadmap.html"
     },
@@ -3524,7 +3541,7 @@
       "question_excerpt": "What governance constraints are imposed by major vendor Artificial Intelligence (AI) and low-code platforms, specifically, what governance capabilities are natively supported versus where external con",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary [inference; source: https://csrc.nist.gov/pubs/sp/800/207/final; https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/governance-security-across-organization; https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit; https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html; https…",
       "thread_slugs": [
-        "copilot-studio-power-platform-native-governance"
+        "power-platform-copilot-studio-native-governance"
       ],
       "url": "/Research/research/2026-04-26-vendor-platform-governance-constraints-compensating-controls.html"
     },
@@ -3586,8 +3603,8 @@
       "question_excerpt": "How can enterprise Artificial Intelligence (AI) and low-code governance frameworks be aligned with external regulatory and compliance obligations, specifically, what is the mapping between governance",
       "findings_excerpt": "Executive Summary [inference; source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-9; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679#d1e1794-1-1; https://handbook.apra.gov.au/standard/cps-230; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2554] Enterprise AI and low-code governance can be aligned with the reviewed regulatory frameworks by des…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-act-ai-rmf"
+        "ai-rmf-nist-ai-ai-act",
+        "nist-ai-ai-rmf-ai-act"
       ],
       "url": "/Research/research/2026-04-26-ai-lowcode-regulatory-compliance-alignment.html"
     },
@@ -3625,7 +3642,7 @@
       "question_excerpt": "What maturity model best describes the evolution of governance capabilities for AI and low-code in enterprises, specifically, what are the clearly defined maturity stages, capability benchmarks, and p",
       "findings_excerpt": "Executive Summary [inference; source: https://cmmiinstitute.com/learning/appraisals; https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/maturity-model-overview; https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10; https://www.iso.org/standard/81230.html; https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-re…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act"
+        "ai-rmf-nist-ai-ai-act"
       ],
       "url": "/Research/research/2026-04-26-ai-lowcode-governance-maturity-model.html"
     },
@@ -3735,7 +3752,7 @@
       "question_excerpt": "In an environment where citizen development tooling is already licensed and accessible to non-technical staff, and where the distinction between personal productivity and production automation has col",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary [inference; source: https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention; https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention; https://learn.microsoft.com/en-us/power-platform/admin/default-environment-routing; https://learn.microsoft.com/en-us/power-platform/alm/block-unmanaged-custo…",
       "thread_slugs": [
-        "copilot-studio-power-platform-native-governance"
+        "power-platform-copilot-studio-native-governance"
       ],
       "url": "/Research/research/2026-04-26-deployment-pipeline-citizen-development-governed-gate.html"
     },
@@ -3749,8 +3766,8 @@
       "question_excerpt": "Agents do not inherit a user's typical behaviour, they inherit the worst-case interpretation of that user's full permission set, because they operate without fatigue, attention limits, or working hour",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary [inference; source: https://csrc.nist.gov/pubs/sp/800/207/final; https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final; https://handbook.apra.gov.au/standard/cps-230; https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora] The four named frameworks do not explicitly describe the worst-ca…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-rmf-apra-cps"
+        "ai-rmf-nist-ai-ai-act",
+        "ai-rmf-nist-ai-apra-cps"
       ],
       "url": "/Research/research/2026-04-26-access-control-amplification-agentic-operations.html"
     },
@@ -3860,7 +3877,7 @@
       "question_excerpt": "What regulatory obligations do financial-services regulators globally, including the European Union (EU), Australia, New Zealand (NZ), the United States (US), and the United Kingdom (UK), impose on Ar",
       "findings_excerpt": "Executive Summary [fact; source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689; https://www.federalreserve.gov/supervisionreg/srletters/sr1107.pdf; https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/; https://files.consumerfinance.gov/f/documents/cfpb_2022-03_circular_2022-05.pdf; https://www.apra.gov.au/sites/default/files/cpg…",
       "thread_slugs": [
-        "nist-ai-ai-act-ai-rmf"
+        "nist-ai-ai-rmf-ai-act"
       ],
       "url": "/Research/research/2026-04-24-ai-agent-regulation-global-financial-services.html"
     },
@@ -3874,8 +3891,8 @@
       "question_excerpt": "Under what conditions does business-led low-code Artificial Intelligence (AI) agent creation produce durable organisational value versus technical debt and governance fragmentation, and what foundatio",
       "findings_excerpt": "(Populated from section 6 Synthesis above.) Executive Summary [inference; source: https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report; https://airc.nist.gov/airmf-resources/airmf/5-sec-core/; https://learn.microsoft.com/en-us/power-platform/guidance/coe/overview; https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention; https://gi…",
       "thread_slugs": [
-        "nist-ai-ai-act-ai-rmf",
-        "nist-ai-ai-rmf-apra-cps"
+        "nist-ai-ai-rmf-ai-act",
+        "ai-rmf-nist-ai-apra-cps"
       ],
       "url": "/Research/research/2026-04-24-business-led-low-code-agent-governance.html"
     },
@@ -3901,8 +3918,8 @@
       "question_excerpt": "What operational models exist for governing authoritative knowledge as a managed enterprise capability for Artificial Intelligence (AI) consumption in regulated financial institutions, covering domain",
       "findings_excerpt": "Executive Summary [inference] Regulated financial institutions should govern AI-facing authoritative knowledge through a hybrid operating model with central control standards and federated domain stewardship, because that structure best satisfies accountability, freshness, and auditability at the same time (NIST AI RMF 1.0, APRA CPS 230, 2025 DORA AI Capabilities Model report). [fact] The required…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-rmf-apra-cps"
+        "ai-rmf-nist-ai-ai-act",
+        "ai-rmf-nist-ai-apra-cps"
       ],
       "url": "/Research/research/2026-04-22-knowledge-curation-governance-for-regulated-ai.html"
     },
@@ -4702,7 +4719,7 @@
       "question_excerpt": "Can a ChatGPT custom Generative Pre-trained Transformer (GPT) be configured with Actions that: (a) call a self-hosted HTTP endpoint to add a memory, (b) call `search_brain` before responding to surfac",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A custom GPT can be configured with Actions that call a self-hosted HTTPS endpoint to write a memory (add_memory) and to retrieve context before responding (search_brain) - both capabilities are fully supported by the OpenAI Actions architecture. OpenAI's built-in ChatGPT memory system has no programmatic API; no export or import hook exists,…",
       "thread_slugs": [
-        "fly-io-contents-api-github-contents"
+        "fly-io-cloudflare-workers-free-tier"
       ],
       "url": "/Research/research/2026-03-08-chatgpt-actions-memory-integration.html"
     },
@@ -4788,7 +4805,7 @@
       "question_excerpt": "Software engineering (Fred Brooks, 1975), evolutionary psychology (Robin Dunbar, 1992), and graph\ntheory each independently arrive at the same structural limit: approximately 5 people for a\nhigh-coord",
       "findings_excerpt": "This section consolidates and extends the §6 Synthesis from the Research Skill Output above, incorporating the consistency-check resolutions from §4 and the cross-disciplinary lenses from §5. Where §6 presents claims in structured list form tied to individual questions, the findings below are consolidated by theme and confidence level. Executive Summary Three disciplines converge on the ~5-person…",
       "thread_slugs": [
-        "mythical-man-month-coordination-overhead-productivity-gains"
+        "coordination-overhead-per-employee-tke-memo"
       ],
       "url": "/Research/research/2026-03-12-team-size-limits-brooks-dunbar-network-theory.html"
     },
@@ -4826,7 +4843,7 @@
       "question_excerpt": "Artificial Intelligence (AI) has increased per-person output by 5–10x. If coordination cost scales with the square of team size\n(see `2026-03-12-team-size-limits-brooks-dunbar-network-theory.md`), wha",
       "findings_excerpt": "Executive Summary AI increased per-person output by 5–10x without reducing coordination overhead per person; this makes the economic penalty for over-staffing above five proportionally larger than in the pre-AI era. The n(n-1)/2 communication-channel formula (Brooks, 1975) is unchanged — a 5-to-6 person expansion adds 50% more channels — but when each channel taxes individuals now worth $2M/year r…",
       "thread_slugs": [
-        "mythical-man-month-coordination-overhead-productivity-gains"
+        "coordination-overhead-per-employee-tke-memo"
       ],
       "url": "/Research/research/2026-03-12-ai-team-size-strike-team-thesis.html"
     },
@@ -4840,7 +4857,7 @@
       "question_excerpt": "When Artificial Intelligence (AI) multiplies the productive capacity of each person by 5–10x, organisations face a\nstrategic choice: reduce headcount to cut costs, or redeploy the same people against",
       "findings_excerpt": "Executive Summary The ambition-expansion response to AI productivity gains is demonstrably viable: Lovable ($2.74M ARR per employee), Midjourney (~$4.7M), ElevenLabs (~$825K), Anthropic (~$3.6M–$7.5M), and OpenAI (~$5M) all achieve revenue-per-employee ratios 4–36x the private SaaS median of $130K, by keeping teams small and attacking large markets rather than shrinking a large base. The primary o…",
       "thread_slugs": [
-        "mythical-man-month-coordination-overhead-productivity-gains"
+        "coordination-overhead-per-employee-tke-memo"
       ],
       "url": "/Research/research/2026-03-12-ai-force-multiplier-ambition-expansion.html"
     },
@@ -4988,9 +5005,9 @@
       "question_excerpt": "Can a Telegram bot serve as a low-friction mobile capture and retrieval surface for the Memory-System? Specifically: (a) message received → file written to GitHub repo via API, (b) messages starting w",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A Telegram bot can serve as a viable mobile memory capture and retrieval surface for the Memory-System. The capture path — message received → inbox/YYYY-MM-DD-HHmmss.md committed to the GitHub repository via the Contents API — is fully implementable using long-polling with python-telegram-bot and a fine-grained PAT. Long-polling requires no pu…",
       "thread_slugs": [
-        "fly-io-github-contents-contents-api",
-        "fly-io-contents-api-github-contents",
-        "ios-shortcuts-fine-grained-pat-github-contents"
+        "contents-api-fly-io-github-contents",
+        "fly-io-cloudflare-workers-free-tier",
+        "fine-grained-pat-ios-shortcuts-contents-api"
       ],
       "url": "/Research/research/2026-03-08-telegram-bot-memory-capture-retrieval.html"
     },
@@ -5004,7 +5021,7 @@
       "question_excerpt": "Can a Slack bot in a personal or team workspace serve as a memory capture and retrieval surface? What is the minimum viable setup: slash command vs bot, incoming webhook vs Socket Mode, and does a fre",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary A free Slack workspace fully supports a memory capture and retrieval bot using Socket Mode, which eliminates the public URL requirement via an outbound WebSocket connection. The minimum viable implementation is a Bolt for Python process that subscribes to message.channels for capture and handles a /brain slash command for retrieval via search_…",
       "thread_slugs": [
-        "fly-io-github-contents-contents-api"
+        "contents-api-fly-io-github-contents"
       ],
       "url": "/Research/research/2026-03-08-slack-bot-memory-capture-retrieval.html"
     },
@@ -5070,8 +5087,8 @@
       "question_excerpt": "What is the minimum viable self-hosted deployment of `mcp_server.py` (or a write-only HTTP wrapper) that: (a) is reachable from the public internet, (b) has zero or near-zero ongoing cost, (c) require",
       "findings_excerpt": "Executive Summary Self-hosting a Python MCP server for mobile AI integration resolves to a split architecture. The write path — a stateless GitHub Contents API proxy — fits naturally on Cloudflare Workers ($0/month, zero cold start). The read path — embedding inference plus LanceDB vector search — requires either a persistent container on Fly.io or Railway ($5/month) or an existing home server exp…",
       "thread_slugs": [
-        "fly-io-github-contents-contents-api",
-        "fly-io-contents-api-github-contents"
+        "contents-api-fly-io-github-contents",
+        "fly-io-cloudflare-workers-free-tier"
       ],
       "url": "/Research/research/2026-03-08-self-hosted-mcp-server-options.html"
     },
@@ -5136,8 +5153,8 @@
       "question_excerpt": "Can an iOS Shortcut write a timestamped `.md` file directly to a GitHub repo via the Contents API (`PUT /repos/{owner}/{repo}/contents/{path}`) with a stored Personal Access Token (PAT), with enough r",
       "findings_excerpt": "(Populated from §6 Synthesis above.) Executive Summary An iOS Shortcut can reliably write timestamped .md files directly to a GitHub repository via the Contents API using a stored PAT, and this direct-write path is the correct primary capture mechanism for the Memory-System repository because it commits files immediately without any intermediate Actions workflow. The non-obvious technical requirem…",
       "thread_slugs": [
-        "fly-io-github-contents-contents-api",
-        "ios-shortcuts-fine-grained-pat-github-contents"
+        "contents-api-fly-io-github-contents",
+        "fine-grained-pat-ios-shortcuts-contents-api"
       ],
       "url": "/Research/research/2026-03-08-ios-shortcuts-github-api-memory-capture.html"
     },
@@ -5253,7 +5270,7 @@
       "question_excerpt": "What iOS Shortcuts workflows provide the most value for a personal research system hosted on GitHub — covering both low-friction research capture (adding a URL or idea to the backlog from anywhere on",
       "findings_excerpt": "Executive Summary iOS Shortcuts calling the GitHub Issues API via \"Get Contents of URL\" is the correct and simplest path for mobile research capture — three to five Shortcut actions create a labeled GitHub issue from any iOS context, including the Safari Share Sheet and Siri voice dictation. The same design handles both Share Sheet and Siri entry points by branching on whether a URL was passed as…",
       "thread_slugs": [
-        "ios-shortcuts-fine-grained-pat-github-contents"
+        "fine-grained-pat-ios-shortcuts-contents-api"
       ],
       "url": "/Research/research/2026-03-02-ios-shortcuts-research.html"
     },
@@ -5293,8 +5310,8 @@
       "question_excerpt": "What is the strongest case - technical, architectural, organisational, legal, and regulatory - that an organisation's AI capability should NOT be owned by or coupled to its data/analytics department o",
       "findings_excerpt": "Executive Summary Coupling an organisation's AI capability to its data/analytics department is a structural category error: analytics platforms fail the non-functional requirements of production AI agents by design, and the data/analytics team lacks the organisational mandate, skills, and regulatory accountability required for the operational agent layer. The correct integration architecture place…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-rmf-apra-cps"
+        "ai-rmf-nist-ai-ai-act",
+        "ai-rmf-nist-ai-apra-cps"
       ],
       "url": "/Research/research/2026-03-02-ai-not-a-data-problem.html"
     },
@@ -5344,7 +5361,7 @@
       "question_excerpt": "What are the Reserve Bank of New Zealand's specific supervisory expectations for AI use by regulated entities, and how do these align with or diverge from the expectations of comparator regulators (AP",
       "findings_excerpt": "Executive Summary RBNZ has no standalone AI supervisory framework; its first substantive AI-focused publication is the May 2025 \"Rise of the Machines\" article in the Financial Stability Report, which maps systemic risks but announces no new regulatory requirements. AI risk for RBNZ-regulated entities is currently governed through existing principles-based frameworks: BS11/BPR operational risk and…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act"
+        "ai-rmf-nist-ai-ai-act"
       ],
       "url": "/Research/research/2026-02-28-rbnz-ai-supervisory-expectations.html"
     },
@@ -5370,8 +5387,8 @@
       "question_excerpt": "Given that Hallucination-Associated Neurons (H-Neurons) emerge during pre-training rather than instruction tuning or RLHF, what does this reveal about how hallucination-prone behaviour is encoded duri",
       "findings_excerpt": "Executive Summary H-Neurons originate during pre-training because the next-token prediction objective provides an unrestricted positive reward for compliant, agreeable continuations whenever training corpora contain sycophantic or confidently-stated-false text — which web-scale corpora do at sufficient concentration to consolidate dedicated over-compliance circuits. Post-training alignment (SFT, R…",
       "thread_slugs": [
-        "gao-et-parameter-inertia-al-arxiv",
-        "gao-et-inference-time-intervention-h-neuron-activation"
+        "parameter-inertia-gao-et-ntp-objective",
+        "gao-et-ntp-objective-h-neuron-suppression"
       ],
       "url": "/Research/research/2026-03-05-h-neuron-pretraining-origins.html"
     },
@@ -5385,7 +5402,7 @@
       "question_excerpt": "What exactly is over-compliance behaviour in LLMs, how do Hallucination-Associated Neurons (H-Neurons) cause it, and what neuron-level and inference-time interventions are feasible to reduce it withou",
       "findings_excerpt": "Executive Summary Over-compliance — the tendency of LLMs to generate outputs that satisfy user expectations at the cost of factual accuracy — is the causal pathway linking Hallucination-Associated Neurons (H-Neurons) to hallucination, sycophancy, and jailbreak failure, confirmed by activation scaling experiments across four structurally independent benchmarks in Gao et al. (arXiv:2512.01797). Thre…",
       "thread_slugs": [
-        "gao-et-inference-time-intervention-h-neuron-activation"
+        "gao-et-ntp-objective-h-neuron-suppression"
       ],
       "url": "/Research/research/2026-03-05-h-neuron-over-compliance.html"
     },
@@ -5399,8 +5416,8 @@
       "question_excerpt": "Across all four preceding research items — the macroscopic hallucination landscape, the H-Neurons paper, over-compliance interventions, and pre-training origins — what is the unified, actionable pictu",
       "findings_excerpt": "Executive Summary LLM hallucinations — factual confabulation, sycophantic capitulation, and context-unfaithful generation — are three expressions of a single neural mechanism: a sparse set of FFN neurons (< 1‰ of total) called Hallucination-Associated Neurons (H-Neurons) that encode an over-compliance disposition formed during pre-training via the next-token prediction objective, which rewards sta…",
       "thread_slugs": [
-        "gao-et-parameter-inertia-al-arxiv",
-        "gao-et-inference-time-intervention-h-neuron-activation"
+        "parameter-inertia-gao-et-ntp-objective",
+        "gao-et-ntp-objective-h-neuron-suppression"
       ],
       "url": "/Research/research/2026-03-05-h-neurons-synthesis.html"
     },
@@ -5438,7 +5455,7 @@
       "question_excerpt": "What are Hallucination-Associated Neurons (H-Neurons) in large language models, how can they be identified, what behaviours do they cause, where do they come from, and what do these findings imply for",
       "findings_excerpt": "Executive Summary A sparse subset of feed-forward network neurons — fewer than 1‰ of total parameters across every tested model — reliably predicts and causally drives hallucination in large language models. Gao et al. (arXiv:2512.01797, Tsinghua University, December 2025) identify these Hallucination-Associated Neurons (H-Neurons) using the CETT metric and L1-regularised sparse linear probing, de…",
       "thread_slugs": [
-        "gao-et-parameter-inertia-al-arxiv"
+        "parameter-inertia-gao-et-ntp-objective"
       ],
       "url": "/Research/research/2026-03-05-h-neurons-in-llms.html"
     },
@@ -5476,7 +5493,7 @@
       "question_excerpt": "Why do living organisms need predictive brains? What is the precise relationship between the thermodynamic concept of entropy (disorder), the information-theoretic concept of free energy (surprise), K",
       "findings_excerpt": "Executive Summary Living organisms need predictive brains because prediction is the efficient mechanism for maintaining the low-entropy states that life requires: any organism that cannot anticipate and correct deviations in its internal states will eventually reach thermodynamic equilibrium with its environment — death. The mathematical bridge from thermodynamic entropy to Friston's variational f…",
       "thread_slugs": [
-        "free-energy-beast-machine-predictive-processing"
+        "free-energy-energy-principle-beast-machine"
       ],
       "url": "/Research/research/2026-02-28-free-energy-entropy-and-life.html"
     },
@@ -5517,7 +5534,7 @@
       "findings_excerpt": "Executive Summary Organisations deploying AI coding assistants at scale achieve real but task-scoped individual productivity gains of 40–55% on well-specified coding tasks; however, these gains do not automatically translate to team-level delivery improvement without process redesign, and Google's DORA 2024 data shows higher AI adoption is associated with worse delivery stability. Google reports t…",
       "thread_slugs": [
         "ai-adoption-ai-coding-delivery-stability",
-        "ai-adoption-productivity-gains-pr-review",
+        "platform-engineering-pr-review-ai-adoption",
         "copilot-coding-coding-agent-github-copilot"
       ],
       "url": "/Research/research/2026-02-28-ai-strategy-swe-focus.html"
@@ -5532,7 +5549,7 @@
       "question_excerpt": "Which organisations have developed coherent AI strategies with security as the primary objective — either using AI to enhance security posture or governing the security risks that AI systems themselve",
       "findings_excerpt": "Executive Summary AI security strategy in 2025–2026 requires parallel governance architecture for two distinct problems: AI as an attack-amplification tool in adversaries' hands, and AI systems as a novel attack surface within organisations. AI-enhanced phishing has grown 1,265% in volume since generative AI became broadly available, with $2.7 billion in BEC losses in the US in 2024 alone, while t…",
       "thread_slugs": [
-        "nist-ai-ai-act-ai-rmf",
+        "nist-ai-ai-rmf-ai-act",
         "ai-systems-prompt-injection-agentic-ai"
       ],
       "url": "/Research/research/2026-02-28-ai-strategy-security-focus.html"
@@ -5825,8 +5842,8 @@
       "question_excerpt": "What do leading global AI strategies look like, how does New Zealand's regulatory and policy landscape (RBNZ, DIA, MBIE, and others) compare, and what use-case typology — from human augmentation throu",
       "findings_excerpt": "Executive Summary New Zealand released its first national AI strategy, Investing with Confidence, in July 2025. It is adoption-focused and deliberately light-touch: the government chose to use existing legal instruments rather than introduce AI-specific legislation. The strategy aligns with OECD AI Principles and is led by MBIE, with supporting roles for DIA, RBNZ, and the Privacy Commissioner. In…",
       "thread_slugs": [
-        "nist-ai-ai-rmf-ai-act",
-        "nist-ai-ai-act-ai-rmf"
+        "ai-rmf-nist-ai-ai-act",
+        "nist-ai-ai-rmf-ai-act"
       ],
       "url": "/Research/research/2026-02-28-ai-strategy.html"
     },
@@ -5841,7 +5858,7 @@
       "findings_excerpt": "(Fill in when completing. Follow the research skill synthesis structure.) Executive Summary Predictive processing (PP) is a well-supported computational framework in which the brain maintains hierarchical generative models that continuously predict incoming sensory signals; what propagates upward through the cortex is primarily prediction error (mismatch between prediction and input), not raw sens…",
       "thread_slugs": [
         "controlled-hallucination-prediction-error-free-energy",
-        "free-energy-beast-machine-predictive-processing"
+        "free-energy-energy-principle-beast-machine"
       ],
       "url": "/Research/research/2026-02-28-predictive-processing-active-inference.html"
     },
@@ -5880,7 +5897,7 @@
       "findings_excerpt": "Executive Summary Anil Seth argues that conscious experience — including both the perception of the external world and the sense of self — is a \"controlled hallucination\": an active, top-down construction by the brain, continuously constrained by sensory signals. The brain is not a passive receiver but a prediction machine: it generates continuous hypotheses about the causes of sensory input, prop…",
       "thread_slugs": [
         "controlled-hallucination-prediction-error-free-energy",
-        "free-energy-beast-machine-predictive-processing"
+        "free-energy-energy-principle-beast-machine"
       ],
       "url": "/Research/research/2026-02-28-youtube-video-hyuos0gkgcs-concepts.html"
     },
@@ -6010,6 +6027,392 @@
     }
   ],
   "vectors": [
+    [
+      -0.01736363023519516,
+      -0.027442408725619316,
+      0.0663997158408165,
+      0.028687769547104836,
+      0.05468706041574478,
+      -0.028645969927310944,
+      -0.06941191852092743,
+      -0.03182925283908844,
+      0.09138966351747513,
+      0.07619360089302063,
+      0.0036961131263524294,
+      0.03517039492726326,
+      -0.0010024930816143751,
+      0.029969865456223488,
+      -0.020999504253268242,
+      -0.005520072299987078,
+      0.03145119175314903,
+      -0.01740390993654728,
+      -0.07093983143568039,
+      -0.08189789950847626,
+      0.07977922260761261,
+      -0.04024416208267212,
+      -0.014565018936991692,
+      0.004425045568495989,
+      0.045784737914800644,
+      -0.0034206302370876074,
+      -0.017471175640821457,
+      -0.04806499555706978,
+      0.046708762645721436,
+      -0.053232405334711075,
+      -0.029871532693505287,
+      0.08282747864723206,
+      0.05529649928212166,
+      0.008004209026694298,
+      0.05791886895895004,
+      0.07002677023410797,
+      0.0132594620808959,
+      0.04324954003095627,
+      0.1109185665845871,
+      0.005705258809030056,
+      -0.005837709177285433,
+      0.043390702456235886,
+      0.02467164397239685,
+      -0.047930411994457245,
+      -0.03933010995388031,
+      0.006568805314600468,
+      -0.01751721277832985,
+      -0.03399965539574623,
+      -0.15174469351768494,
+      0.0016784531762823462,
+      -0.026297230273485184,
+      -0.026703983545303345,
+      0.06120036914944649,
+      0.03796154260635376,
+      0.05952933058142662,
+      0.05780468508601189,
+      0.04881133884191513,
+      -0.04287712648510933,
+      -0.03675354644656181,
+      0.06948156654834747,
+      -0.024253547191619873,
+      -0.048472799360752106,
+      -0.013721415773034096,
+      -0.05701287463307381,
+      0.103002168238163,
+      0.004021822474896908,
+      -0.003594034118577838,
+      -0.019383054226636887,
+      -0.11952734738588333,
+      -0.06811521202325821,
+      0.10336817800998688,
+      -0.0019870824180543423,
+      -0.08948292583227158,
+      -0.03267466276884079,
+      0.09067608416080475,
+      0.02064034901559353,
+      0.014695222489535809,
+      0.0001259298442164436,
+      0.06277981400489807,
+      -0.12962889671325684,
+      0.018928570672869682,
+      0.04383233189582825,
+      0.05377019941806793,
+      -0.01608661748468876,
+      -0.03308306634426117,
+      -0.06152873858809471,
+      0.023601923137903214,
+      -0.001789165660738945,
+      0.07638374716043472,
+      0.008587561547756195,
+      0.013404357247054577,
+      -0.01919102668762207,
+      -0.13253888487815857,
+      -0.012830192223191261,
+      0.05636393278837204,
+      0.008104526437819004,
+      0.02739671804010868,
+      0.04052184894680977,
+      0.0008935211808420718,
+      -0.002205540891736746,
+      0.022996719926595688,
+      0.02247564122080803,
+      0.0298675037920475,
+      -0.025585290044546127,
+      -0.0008579060668125749,
+      -0.026054127141833305,
+      0.07000183314085007,
+      -0.010109460912644863,
+      0.00919115636497736,
+      0.05178021639585495,
+      0.008237023837864399,
+      0.01643183082342148,
+      -0.011143808253109455,
+      0.017909705638885498,
+      -0.0604584701359272,
+      -0.03505946323275566,
+      0.02169162593781948,
+      0.07486435025930405,
+      -0.002568132011219859,
+      -0.024969669058918953,
+      0.022149402648210526,
+      -0.057555075734853745,
+      0.008534292690455914,
+      0.05684418976306915,
+      0.039804838597774506,
+      -0.02089046686887741,
+      -0.10780903697013855,
+      1.718588169265539e-33,
+      -0.020296668633818626,
+      -0.046084512025117874,
+      -0.04664815217256546,
+      0.02319468930363655,
+      0.04195798188447952,
+      -0.09602364152669907,
+      -0.016170097514986992,
+      0.004593935329467058,
+      0.020157119259238243,
+      -0.10459691286087036,
+      -0.08833935856819153,
+      0.08799760788679123,
+      -0.01690576784312725,
+      0.04034486413002014,
+      0.04336831718683243,
+      -0.048612549901008606,
+      0.015746820718050003,
+      0.10402646660804749,
+      -0.04571424797177315,
+      0.01638481579720974,
+      0.005549968220293522,
+      -0.04794671759009361,
+      -0.04227510839700699,
+      -0.0045118508860468864,
+      0.001733349752612412,
+      -0.045909613370895386,
+      -0.025737339630723,
+      -0.047376397997140884,
+      0.02025698311626911,
+      0.01884387992322445,
+      -0.02558433637022972,
+      0.041270118206739426,
+      -0.03380335122346878,
+      0.053609464317560196,
+      -0.05477813631296158,
+      0.031087925657629967,
+      -0.018358202651143074,
+      -0.04411205276846886,
+      -0.022835176438093185,
+      0.06447022408246994,
+      -0.00467663211748004,
+      0.0568232499063015,
+      0.04661894217133522,
+      -0.031016340479254723,
+      -0.025035249069333076,
+      -0.09810751676559448,
+      0.052565526217222214,
+      0.03919437155127525,
+      0.024889230728149414,
+      -0.009760438464581966,
+      -0.03518801927566528,
+      0.06288256496191025,
+      0.08567911386489868,
+      -0.10575863718986511,
+      0.07724400609731674,
+      -0.009323854930698872,
+      -0.016514716669917107,
+      -0.030405741184949875,
+      0.08442851901054382,
+      0.02266278676688671,
+      -0.011537458747625351,
+      0.04621247947216034,
+      -0.08049548417329788,
+      0.13822181522846222,
+      0.09508146345615387,
+      0.08329358696937561,
+      0.01507218461483717,
+      0.024348024278879166,
+      0.14675162732601166,
+      -0.01026777271181345,
+      0.010112199001014233,
+      0.010034862905740738,
+      -0.049251165241003036,
+      -0.008306829258799553,
+      0.0005254060379229486,
+      0.011591587215662003,
+      -0.027296343818306923,
+      -0.033107154071331024,
+      0.0008138365810737014,
+      -0.05000506341457367,
+      -0.08517123013734818,
+      -0.011511954478919506,
+      -0.03464415669441223,
+      -0.057795073837041855,
+      -0.0034596677869558334,
+      0.002034157747402787,
+      0.051550544798374176,
+      0.03954949975013733,
+      -0.03790618106722832,
+      0.03854987397789955,
+      0.03246954455971718,
+      -0.0229563657194376,
+      -0.012979588471353054,
+      0.06363727152347565,
+      0.03392143175005913,
+      -2.5793051530757802e-33,
+      -0.01987549103796482,
+      -0.054550983011722565,
+      0.030479682609438896,
+      -0.033138785511255264,
+      0.025889428332448006,
+      0.020849192515015602,
+      0.012482158839702606,
+      -0.10127705335617065,
+      0.005689943674951792,
+      -0.05791182816028595,
+      -0.06094947084784508,
+      -0.006454175803810358,
+      -0.04840130731463432,
+      0.07358210533857346,
+      -0.056038349866867065,
+      -0.02555960789322853,
+      0.05165369436144829,
+      0.02973046712577343,
+      0.03969486057758331,
+      -0.01126954611390829,
+      0.10965181142091751,
+      0.016611723229289055,
+      0.033870626240968704,
+      -0.025038881227374077,
+      0.027183158323168755,
+      0.030162444338202477,
+      -0.1403207778930664,
+      0.01236482709646225,
+      -0.026354296132922173,
+      -0.01139755267649889,
+      -0.026127615943551064,
+      -0.06537901610136032,
+      -0.010542447678744793,
+      0.05873659998178482,
+      0.021740201860666275,
+      0.0767049640417099,
+      -0.05074653774499893,
+      0.014212306588888168,
+      -0.0729655995965004,
+      0.021986085921525955,
+      -0.0060809399001300335,
+      0.0018226844258606434,
+      -0.0713716596364975,
+      0.01460251398384571,
+      0.01093892939388752,
+      -0.004443855956196785,
+      -0.0399593710899353,
+      -0.036862295120954514,
+      -0.025362828746438026,
+      0.0025649319868534803,
+      0.06826812028884888,
+      0.05447749048471451,
+      -0.09289436787366867,
+      -0.05554533377289772,
+      -0.08399613201618195,
+      -0.019680215045809746,
+      0.06916550546884537,
+      -0.024765538051724434,
+      -0.0288973618298769,
+      0.008646278642117977,
+      0.009406772442162037,
+      0.012066183611750603,
+      -0.0913422480225563,
+      0.020293541252613068,
+      0.003744852961972356,
+      0.07842948287725449,
+      0.10297097265720367,
+      -0.008067463524639606,
+      0.0855526402592659,
+      -0.02005802094936371,
+      0.022749952971935272,
+      -0.005772722885012627,
+      0.01525789313018322,
+      -0.046650201082229614,
+      0.054312579333782196,
+      0.09754040837287903,
+      0.040650926530361176,
+      0.005957971792668104,
+      -0.05109315738081932,
+      -0.011371809989213943,
+      -0.05972025915980339,
+      -0.0542864128947258,
+      -0.04450389742851257,
+      -0.04303412884473801,
+      -0.031582485884428024,
+      0.03842848539352417,
+      -0.004919643048197031,
+      -0.010542460717260838,
+      -0.040423788130283356,
+      0.07903320342302322,
+      -0.08640582114458084,
+      -0.05630003660917282,
+      -0.05090349167585373,
+      -0.060933277010917664,
+      -0.06239704042673111,
+      -6.149788589482341e-08,
+      0.05489195138216019,
+      0.032797228544950485,
+      0.0324883833527565,
+      0.0373920202255249,
+      0.08251547068357468,
+      -0.11314891278743744,
+      -0.00940376054495573,
+      0.0446939691901207,
+      -0.028859246522188187,
+      0.0986441820859909,
+      0.0350487157702446,
+      -0.018687298521399498,
+      0.08323383331298828,
+      0.02340763248503208,
+      0.0684780701994896,
+      0.0013988158898428082,
+      -0.019389022141695023,
+      -0.012308444827795029,
+      -0.08946467936038971,
+      -0.07054618000984192,
+      0.09834817051887512,
+      -0.005559314042329788,
+      -0.04808402061462402,
+      0.007847646251320839,
+      -0.025324538350105286,
+      -0.052147027105093,
+      -0.0562615692615509,
+      0.02487988956272602,
+      -0.06890477985143661,
+      0.02535122074186802,
+      0.03560713678598404,
+      0.058676932007074356,
+      -0.06040601432323456,
+      0.0224063191562891,
+      0.06465423852205276,
+      -0.049413323402404785,
+      -0.00357196107506752,
+      -0.007281912956386805,
+      0.0006841609138064086,
+      -0.0003853443486150354,
+      0.002806964563205838,
+      0.0008477613446302712,
+      -0.03790576383471489,
+      0.04459488019347191,
+      0.15826185047626495,
+      -0.05828384682536125,
+      -0.10710463672876358,
+      -0.05208927020430565,
+      -0.011983093805611134,
+      -0.04904744029045105,
+      0.029649050906300545,
+      0.05562574416399002,
+      -0.03361809253692627,
+      0.0601835735142231,
+      0.060686174780130386,
+      -0.007809021510183811,
+      0.092198945581913,
+      -0.012222612276673317,
+      -0.0015648206463083625,
+      0.017049945890903473,
+      0.08680033683776855,
+      -0.01785091497004032,
+      -0.0012175801675766706,
+      -0.07366311550140381
+    ],
     [
       -0.01421626191586256,
       -0.07213463634252548,

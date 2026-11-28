@@ -1,6 +1,103 @@
 {
-  "extracted_at": "2026-11-28T11:03:43Z",
+  "extracted_at": "2026-11-28T11:12:01Z",
   "items": {
+    "2026-11-28-generative-ai-cognitive-labor-coordination": {
+      "named_concepts": [
+        "coordination cost",
+        "redundant effort",
+        "et al",
+        "local output",
+        "lateral processing",
+        "ai matched",
+        "cognitive labor",
+        "labor models",
+        "explored approaches",
+        "shared memory",
+        "internal organising",
+        "organising cost",
+        "integration capacity",
+        "rank order",
+        "specialization erodes",
+        "lowers coordination",
+        "ai adoption",
+        "full text",
+        "imas et",
+        "executive summary"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1111/j.1468-0335.1937.tb00002.x",
+        "https://www.jstor.org/stable/985254",
+        "https://www.hbs.edu/faculty/Pages/item.aspx?num=11398",
+        "https://doi.org/10.1287/inte.4.3.28",
+        "https://www.simonandschuster.com/books/The-Economic-Institutions-of-Capitalism/Oliver-E-Williamson/9780684863740",
+        "https://doi.org/10.2307/2026796",
+        "https://doi.org/10.1086/644786",
+        "https://www.cambridge.org/core/journals/episteme/article/epistemic-alienation-and-the-division-of-labor/B6C07FC62AA0598A381A24D1FEA0FE12",
+        "https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702",
+        "https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283",
+        "https://storage.googleapis.com/deepmind-media/papers/organizing-intelligence.pdf",
+        "https://pdodds.w3.uvm.edu/research/papers/others/1937/coase1937a.pdf",
+        "https://pdodds.w3.uvm.edu/research/papers/others/1962/simon1962a.pdf",
+        "https://www.jstor.org/stable/pdf/2391211.pdf",
+        "https://www.sciencedirect.com/science/article/pii/S0022435910000503",
+        "https://www.hbs.edu/faculty/Pages/item.aspx?num=69280",
+        "https://pubsonline.informs.org/doi/epdf/10.1287/orsc.2025.20702",
+        "https://arxiv.org/abs/2611.05417v1",
+        "https://davidamitchell.github.io/Research/research/2026-10-23-dependency-properties-coordination-mechanisms.html"
+      ],
+      "key_claims": [
+        {
+          "text": "Coase makes the boundary of the firm depend on the cost of organising a transaction internally relative to the market. (; medium confidence; source: https://pdodds.w3.uvm.edu/research/papers/others/1937/coase1937a.pdf) A change in internal organising cost from AI would therefore move that boundary, though the 1937 text does not address AI",
+          "sources": [
+            "https://pdodds.w3.uvm.edu/research/papers/others/1937/coase1937a.pdf"
+          ]
+        },
+        {
+          "text": "Galbraith links the information that must be processed between decision makers to task uncertainty and reports that lateral relations carry a managerial cost, with 22% of managers in integration roles in one firm. (; medium confidence; source: https://doi.org/10.1287/inte.4.3.28) Higher unit-level output could raise the load on those channels if integration capacity does not grow",
+          "sources": [
+            "https://doi.org/10.1287/inte.4.3.28"
+          ]
+        },
+        {
+          "text": "In six organizations studied by Lawrence and Lorsch, the rank order of differentiation matched the rank order of integration effectiveness. (; medium confidence; source: https://www.jstor.org/stable/pdf/2391211.pdf) Specialization that AI deepens may therefore call for more integration effort",
+          "sources": [
+            "https://www.jstor.org/stable/pdf/2391211.pdf"
+          ]
+        },
+        {
+          "text": "Simon describes nearly decomposable systems whose component subsystems behave approximately independently in the short run and interact only in aggregate in the long run. (; medium confidence; source: https://pdodds.w3.uvm.edu/research/papers/others/1962/simon1962a.pdf) Coordination cost from unit-level AI acceleration may accordingly appear in the long run rather than immediately",
+          "sources": [
+            "https://pdodds.w3.uvm.edu/research/papers/others/1962/simon1962a.pdf"
+          ]
+        },
+        {
+          "text": "Weisberg and Muldoon report that adding one follower to a population of 400 followers produced no significant change, while adding 10 mavericks to 100 followers raised mean epistemic progress from 0.07 to 0.15. (; medium confidence; source: https://doi.org/10.1086/644786) Whether AI makes inquiry more convergent is untested, so any resulting rise in redundant effort remains a conditional prediction",
+          "sources": [
+            "https://doi.org/10.1086/644786",
+            "https://doi.org/10.2307/2026796"
+          ]
+        },
+        {
+          "text": "Bland, following Barry, argues that specialization erodes common ground and the capacity for epistemic vigilance. (; medium confidence; source: https://www.cambridge.org/core/journals/episteme/article/epistemic-alienation-and-the-division-of-labor/B6C07FC62AA0598A381A24D1FEA0FE12) AI-assisted artifacts crossing unit boundaries could receive less scrutiny as a result, although neither author studies AI",
+          "sources": [
+            "https://www.cambridge.org/core/journals/episteme/article/epistemic-alienation-and-the-division-of-labor/B6C07FC62AA0598A381A24D1FEA0FE12"
+          ]
+        },
+        {
+          "text": "In the P&G field experiment, individuals with AI matched the performance of teams without AI, and the AI gain was about 0.37 standard deviations for individuals against about 0.15 for teams. (; medium confidence; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280; https://pubsonline.informs.org/doi/epdf/10.1287/orsc.2025.20702) AI appears to substitute for part of the benefit of pairing in this two-person task",
+          "sources": [
+            "https://www.hbs.edu/faculty/Pages/item.aspx?num=69280",
+            "https://pubsonline.informs.org/doi/epdf/10.1287/orsc.2025.20702"
+          ]
+        },
+        {
+          "text": "Gonzalez et al. name provenance-exposing shared memory, shared mental models and task structure among the factors shaping human-AI complementarity. (; medium confidence; source: https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283) These factors offer a design basis for AI use that lowers coordination cost, but the framework reports no measured reduction",
+          "sources": [
+            "https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283"
+          ]
+        }
+      ]
+    },
     "2026-11-12-product-quality-measurement-rubric": {
       "named_concepts": [
         "iso iec",
