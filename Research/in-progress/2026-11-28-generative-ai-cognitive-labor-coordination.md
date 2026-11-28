@@ -1,4 +1,5 @@
 ---
+review_count: 1
 title: "Generative AI, cognitive labor and coordination"
 added: 2026-11-28T10:57:12+00:00
 status: reviewing
