@@ -1,9 +1,10 @@
 # Research Master Document
 
-Generated on: 2026-11-13 07:14 UTC
+Generated on: 2026-11-28 11:10 UTC
 
 ## Table of Contents
 
+* [Generative AI, cognitive labor and coordination](#2026-11-28-generative-ai-cognitive-labor-coordination-md)
 * [A practical product quality measurement rubric for internal platforms](#2026-11-12-product-quality-measurement-rubric-md)
 * [How can medium-to-large knowledge-work organisations capture everyday friction and scale useful improvements without a dedicated innovation pipeline?](#2026-11-07-emergent-friction-lodging-md)
 * [What does a dedicated innovation pipeline buy organisations, and when is its overhead justified?](#2026-11-07-dedicated-innovation-pipeline-value-md)
@@ -477,6 +478,94 @@ Generated on: 2026-11-13 07:14 UTC
 * [Interface and delivery: how to surface research outputs](#2026-02-27-interface-and-delivery-md)
 * [Information synthesis: non-lossy compression, entropy, and information theory](#2026-02-27-information-synthesis-entropy-md)
 * [Indexing and tracking method for research content](#2026-02-27-indexing-and-tracking-method-md)
+
+---
+
+<a id="2026-11-28-generative-ai-cognitive-labor-coordination-md"></a>
+
+## Generative AI, cognitive labor and coordination
+
+**Tags:** [generative-ai, cognitive-labor, coordination, organizations]
+
+**Origin:** https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-11-28-generative-ai-cognitive-labor-coordination.md
+
+## Research Question
+
+When interdependent teams adopt generative artificial intelligence (AI) for local analysis and artifact production, under what conditions do changes in the division of cognitive labor increase or reduce organization-wide coordination costs and duplicated effort?
+
+## Findings
+
+### Executive Summary
+
+The reviewed evidence supports a conditional hypothesis only: AI-assisted local work is more likely to raise organization-wide coordination cost and duplication where integration and visibility capacity does not grow with local output, and to lower it where AI also cheapens lateral processing. [inference; source: https://doi.org/10.1287/inte.4.3.28; https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283]
+
+No reviewed study measures organization-wide effects directly. [inference; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280; https://davidamitchell.github.io/Research/research/2026-10-23-dependency-properties-coordination-mechanisms.html]
+
+The nearest observation is the Procter & Gamble experiment, where individuals with AI matched teams without AI on a single task. [fact; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280]
+
+Cognitive labor models predict redundant effort when agents converge on explored approaches, and the complementarity framework describes AI-maintained shared memory with provenance as one design option. [inference; source: https://doi.org/10.1086/644786; https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283]
+
+### Key Findings
+
+1. Coase makes the boundary of the firm depend on the cost of organising a transaction internally relative to the market. ([fact]; medium confidence; source: https://pdodds.w3.uvm.edu/research/papers/others/1937/coase1937a.pdf) A change in internal organising cost from AI would therefore move that boundary, though the 1937 text does not address AI. ([inference]; medium confidence; source: https://pdodds.w3.uvm.edu/research/papers/others/1937/coase1937a.pdf)
+2. Galbraith links the information that must be processed between decision makers to task uncertainty and reports that lateral relations carry a managerial cost, with 22% of managers in integration roles in one firm. ([fact]; medium confidence; source: https://doi.org/10.1287/inte.4.3.28) Higher unit-level output could raise the load on those channels if integration capacity does not grow. ([inference]; medium confidence; source: https://doi.org/10.1287/inte.4.3.28)
+3. In six organizations studied by Lawrence and Lorsch, the rank order of differentiation matched the rank order of integration effectiveness. ([fact]; medium confidence; source: https://www.jstor.org/stable/pdf/2391211.pdf) Specialization that AI deepens may therefore call for more integration effort. ([inference]; low confidence; source: https://www.jstor.org/stable/pdf/2391211.pdf)
+4. Simon describes nearly decomposable systems whose component subsystems behave approximately independently in the short run and interact only in aggregate in the long run. ([fact]; medium confidence; source: https://pdodds.w3.uvm.edu/research/papers/others/1962/simon1962a.pdf) Coordination cost from unit-level AI acceleration may accordingly appear in the long run rather than immediately. ([inference]; low confidence; source: https://pdodds.w3.uvm.edu/research/papers/others/1962/simon1962a.pdf)
+5. Weisberg and Muldoon report that adding one follower to a population of 400 followers produced no significant change, while adding 10 mavericks to 100 followers raised mean epistemic progress from 0.07 to 0.15. ([fact]; medium confidence; source: https://doi.org/10.1086/644786) Whether AI makes inquiry more convergent is untested, so any resulting rise in redundant effort remains a conditional prediction. ([inference]; low confidence; source: https://doi.org/10.1086/644786; https://doi.org/10.2307/2026796)
+6. Bland, following Barry, argues that specialization erodes common ground and the capacity for epistemic vigilance. ([fact]; medium confidence; source: https://www.cambridge.org/core/journals/episteme/article/epistemic-alienation-and-the-division-of-labor/B6C07FC62AA0598A381A24D1FEA0FE12) AI-assisted artifacts crossing unit boundaries could receive less scrutiny as a result, although neither author studies AI. ([inference]; low confidence; source: https://www.cambridge.org/core/journals/episteme/article/epistemic-alienation-and-the-division-of-labor/B6C07FC62AA0598A381A24D1FEA0FE12)
+7. In the P&G field experiment, individuals with AI matched the performance of teams without AI, and the AI gain was about 0.37 standard deviations for individuals against about 0.15 for teams. ([fact]; medium confidence; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280; https://pubsonline.informs.org/doi/epdf/10.1287/orsc.2025.20702) AI appears to substitute for part of the benefit of pairing in this two-person task. ([inference]; medium confidence; source: https://pubsonline.informs.org/doi/epdf/10.1287/orsc.2025.20702)
+8. Gonzalez et al. name provenance-exposing shared memory, shared mental models and task structure among the factors shaping human-AI complementarity. ([fact]; medium confidence; source: https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283) These factors offer a design basis for AI use that lowers coordination cost, but the framework reports no measured reduction. ([inference]; low confidence; source: https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283)
+9. Imas, Koh and Legg model coordination as the parameter that governs how productivity scales with firm size, and report that adding humans lowers coordination. ([fact]; medium confidence; source: https://arxiv.org/abs/2611.05417v1) A competence gain from AI alone would leave that scaling limit unchanged within the model. ([inference]; low confidence; source: https://arxiv.org/abs/2611.05417v1)
+10. The sources reviewed contain no measurement of organization-wide duplication or coordination cost after team-level AI adoption, based on one documented search that found none. ([inference]; low confidence; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280; https://davidamitchell.github.io/Research/research/2026-10-23-dependency-properties-coordination-mechanisms.html)
+
+### Evidence Map
+
+| Claim | Source | Confidence | Notes |
+|---|---|---|---|
+| [inference] Coase boundary shifts with internal organising cost | https://pdodds.w3.uvm.edu/research/papers/others/1937/coase1937a.pdf | medium | Theory only |
+| [inference] Output gains overload lateral channels | https://doi.org/10.1287/inte.4.3.28 | medium | Pre-AI source |
+| [inference] Integration must track differentiation | https://www.jstor.org/stable/pdf/2391211.pdf | medium | Six firms |
+| [inference] Coordination cost is long-run | https://pdodds.w3.uvm.edu/research/papers/others/1962/simon1962a.pdf | medium | Theory only |
+| [inference] Convergence raises redundant effort | https://doi.org/10.1086/644786; https://doi.org/10.2307/2026796 | medium | Simulation |
+| [inference] Specialization erodes vigilance | https://www.cambridge.org/core/journals/episteme/article/epistemic-alienation-and-the-division-of-labor/B6C07FC62AA0598A381A24D1FEA0FE12 | medium | Philosophical |
+| [fact] AI individuals matched non-AI teams | https://www.hbs.edu/faculty/Pages/item.aspx?num=69280; https://pubsonline.informs.org/doi/epdf/10.1287/orsc.2025.20702 | medium | Full text via excerpts |
+| [fact] Provenance-exposing memory named as a factor | https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283 | medium | Conceptual |
+| [fact] Coordination governs scaling in model | https://arxiv.org/abs/2611.05417v1 | medium | Single paper |
+| [inference] No organization-wide measurement found | https://www.hbs.edu/faculty/Pages/item.aspx?num=69280; https://davidamitchell.github.io/Research/research/2026-10-23-dependency-properties-coordination-mechanisms.html | low | Absence claim |
+
+### Assumptions
+
+The working hypothesis that coordination cost tracks the ratio of local output to integration capacity is retained as an organising frame for the review. [assumption; source: https://doi.org/10.1287/inte.4.3.28]
+
+Galbraith's 1974 account is assumed to transfer to AI-assisted knowledge work because the mechanism is information-processing load, which is technology-independent. [assumption; source: https://doi.org/10.1287/inte.4.3.28]
+
+The two-person P&G task is assumed to be indicative of cross-functional pairing but not of multi-team networks. [assumption; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280]
+
+### Analysis
+
+Galbraith and Lawrence and Lorsch both tie integration needs to uncertainty and differentiation, so the AI effect depends on which of those AI changes. [inference; source: https://doi.org/10.1287/inte.4.3.28; https://www.jstor.org/stable/pdf/2391211.pdf]
+
+Higher artifact volume raising integration load and cheaper lateral processing lowering it are competing predictions that the reviewed sources leave unsettled. [inference; source: https://doi.org/10.1287/inte.4.3.28; https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283]
+
+The cognitive labor models add convergence of agents on explored approaches as a separate duplication driver. [inference; source: https://doi.org/10.1086/644786]
+
+The Imas et al. model complements these by placing the whole issue in the coordination parameter, with the caveat that its calibration to human teams using AI is not established. [inference; source: https://arxiv.org/abs/2611.05417v1]
+
+### Risks, Gaps, and Uncertainties
+
+The P&G full text and the complementarity paper were reviewed through abstract pages and search excerpts, so results beyond the excerpts are unverified. [assumption; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=69280]
+
+Williamson (1985), March and Simon (1958) and Barry (2024) were not retrieved directly, so claims attributed to them rest on secondary summaries. [assumption; source: https://www.sciencedirect.com/science/article/pii/S0022435910000503]
+
+The coordination-failure figures in the Imas et al. paper concern LLM agents and are reported from other studies. [fact; source: https://storage.googleapis.com/deepmind-media/papers/organizing-intelligence.pdf]
+
+### Open Questions
+
+What measurement protocol could detect duplicated effort across interdependent teams after AI adoption?
+
+Does a shared underlying model across teams reduce the diversity of approaches in the way follower convergence predicts?
+
+---
 
 ---
 
