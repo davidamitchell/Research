@@ -1,0 +1,37 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository and pinned submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Verify pinned skills
+        run: |
+          expected="$(git rev-parse HEAD:.github/skills)"
+          actual="$(git -C .github/skills rev-parse HEAD)"
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::Skills revision $actual does not match pinned revision $expected"
+            exit 1
+          fi
+          for skill in research-question swe tdd code-review; do
+            if [ ! -s ".github/skills/$skill/SKILL.md" ]; then
+              echo "::error::Missing or empty skill: .github/skills/$skill/SKILL.md"
+              exit 1
+            fi
+          done
+          echo "Verified skills at pinned revision $actual"
