@@ -1,13 +1,13 @@
 ---
 title: "Generative AI and common ground in organizations"
 added: 2026-11-28T10:57:12+00:00
-status: reviewing
+status: completed
 priority: medium  # low | medium | high
 blocks: [2026-11-28-generative-ai-output-organizational-value]
 themes: [organisational-design, knowledge-management, human-ai-interaction, enterprise-adoption]
 tags: [generative-ai, common-ground, shared-mental-models, organizations]
 started: 2026-11-28T11:10:39+00:00
-completed: ~
+completed: 2026-11-28T11:13:23+00:00
 output: []  # skill | tool | agent | knowledge | backlog-item
 cites: [2026-09-20-alignment-shared-background-limits]          # slugs of items this item directly depends on or quotes
 related: [2026-11-28-generative-ai-cognitive-labor-coordination, 2026-11-28-generative-ai-output-organizational-value]
