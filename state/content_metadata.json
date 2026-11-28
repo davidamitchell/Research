@@ -1,6 +1,88 @@
 {
-  "extracted_at": "2026-11-28T11:12:01Z",
+  "extracted_at": "2026-11-28T11:15:06Z",
   "items": {
+    "2026-11-28-generative-ai-common-ground": {
+      "named_concepts": [
+        "common ground",
+        "integration practices",
+        "root causes",
+        "et al",
+        "shared mental",
+        "generative ai",
+        "ai assistance",
+        "create illusions",
+        "role partitioning",
+        "mental model",
+        "model quality",
+        "team performance",
+        "human-ai teams",
+        "significant homogenisation",
+        "homogenisation effect",
+        "mechanism hypothesis",
+        "collective intelligence",
+        "field study",
+        "abstract read",
+        "perspective paper"
+      ],
+      "source_urls": [
+        "https://www.jstor.org/stable/1809376",
+        "https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368.html",
+        "https://wwnorton.com/books/9780393093230",
+        "https://global.oup.com/academic/product/the-knowledge-creating-company-9780195092691",
+        "https://doi.org/10.1002/smj.4250171110",
+        "https://doi.org/10.1080/1463922X.2022.2061080",
+        "https://doi.org/10.1038/s41586-024-07146-0",
+        "https://doi.org/10.1038/s41562-024-01959-9",
+        "https://doi.org/10.1080/0144929X.2026.2726451",
+        "https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283",
+        "https://davidamitchell.github.io/Research/research/2026-09-20-alignment-shared-background-limits.html"
+      ],
+      "key_claims": [
+        {
+          "text": "Grant's knowledge-based theory frames the firm as an institution for integrating the specialist knowledge of its members through coordination mechanisms, which makes shared understanding a central organizational function",
+          "sources": [
+            "https://doi.org/10.1002/smj.4250171110"
+          ]
+        },
+        {
+          "text": "Human-team research reviewed by Andrews et al. links shared mental model quality to team performance, but inconsistent terminology and weak measures impede applying the concept to human-AI teams",
+          "sources": [
+            "https://doi.org/10.1080/1463922X.2022.2061080"
+          ]
+        },
+        {
+          "text": "A meta-analysis of 19 studies finds a small, statistically significant homogenisation effect of AI use that is stronger in semantically constrained ideation tasks than in minimally constrained divergent thinking",
+          "sources": [
+            "https://doi.org/10.1080/0144929X.2026.2726451"
+          ]
+        },
+        {
+          "text": "Messeri and Crockett argue that AI tools can create illusions of understanding and monocultures in science, an argument that supplies a mechanism hypothesis for organizations but not observed organizational outcomes",
+          "sources": [
+            "https://doi.org/10.1038/s41586-024-07146-0"
+          ]
+        },
+        {
+          "text": "Burton et al. identify both benefits and risks of LLMs for collective intelligence through changes to information aggregation, access and transmission, and call for further study of effects on collective problem solving",
+          "sources": [
+            "https://doi.org/10.1038/s41562-024-01959-9"
+          ]
+        },
+        {
+          "text": "Gonzalez et al. propose role partitioning, orchestrated attention and interrogation, knowledge infrastructures and continuous evaluation as design principles for human-AI teams, which are candidate integration practices without organizational test evidence",
+          "sources": [
+            "https://academic.oup.com/pnasnexus/article/5/3/pgag030/8490283"
+          ]
+        },
+        {
+          "text": "No supplied source reports a field study of interdependent organizational teams measuring agreement on system boundaries or root causes before and after generative AI adoption, so the central erosion-or-maintenance question is untested directly",
+          "sources": [
+            "https://doi.org/10.1080/1463922X.2022.2061080",
+            "https://doi.org/10.1038/s41562-024-01959-9"
+          ]
+        }
+      ]
+    },
     "2026-11-28-generative-ai-cognitive-labor-coordination": {
       "named_concepts": [
         "coordination cost",
