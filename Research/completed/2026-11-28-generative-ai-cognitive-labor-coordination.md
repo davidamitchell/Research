@@ -2,13 +2,13 @@
 review_count: 2
 title: "Generative AI, cognitive labor and coordination"
 added: 2026-11-28T10:57:12+00:00
-status: reviewing
+status: completed
 priority: medium  # low | medium | high
 blocks: [2026-11-28-generative-ai-output-organizational-value]
 themes: [organisational-design, knowledge-management, human-ai-interaction, cost-performance]
 tags: [generative-ai, cognitive-labor, coordination, organizations]
 started: 2026-11-28T11:04:34+00:00
-completed: ~
+completed: 2026-11-28T11:09:54+00:00
 output: []  # skill | tool | agent | knowledge | backlog-item
 cites: [2026-10-23-dependency-properties-coordination-mechanisms]
 related: []
