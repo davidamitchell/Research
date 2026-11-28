@@ -1,9 +1,10 @@
 # Research Master Document
 
-Generated on: 2026-11-28 11:13 UTC
+Generated on: 2026-11-28 11:16 UTC
 
 ## Table of Contents
 
+* [Generative AI output and organizational value](#2026-11-28-generative-ai-output-organizational-value-md)
 * [Generative AI and common ground in organizations](#2026-11-28-generative-ai-common-ground-md)
 * [Generative AI, cognitive labor and coordination](#2026-11-28-generative-ai-cognitive-labor-coordination-md)
 * [A practical product quality measurement rubric for internal platforms](#2026-11-12-product-quality-measurement-rubric-md)
@@ -479,6 +480,74 @@ Generated on: 2026-11-28 11:13 UTC
 * [Interface and delivery: how to surface research outputs](#2026-02-27-interface-and-delivery-md)
 * [Information synthesis: non-lossy compression, entropy, and information theory](#2026-02-27-information-synthesis-entropy-md)
 * [Indexing and tracking method for research content](#2026-02-27-indexing-and-tracking-method-md)
+
+---
+
+<a id="2026-11-28-generative-ai-output-organizational-value-md"></a>
+
+## Generative AI output and organizational value
+
+**Tags:** [generative-ai, productivity, coordination, organizational-value]
+
+**Origin:** https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-11-28-generative-ai-output-organizational-value.md
+
+## Research Question
+
+Under what conditions does generative artificial intelligence (AI) increase perceived individual productivity or artifact volume without improving, or while degrading, collective throughput and effectiveness in interdependent organizations?
+
+## Findings
+
+### Executive Summary
+
+Generative AI is most likely to raise individual output without raising collective throughput when tasks lie outside the model's competence, when low-substance output is passed to colleagues who must verify it, and when integration capacity does not grow with local output. [inference; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=64700; https://osf.io/preprints/psyarxiv/5f78h_v1; https://doi.org/10.1287/inte.4.3.28] The best field-style evidence is at individual and team level, and no reviewed study measures organization-wide throughput. [inference; source: https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702; https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-cognitive-labor-coordination.html] Gains cross boundaries where the task is idea generation inside the frontier and humans keep the selection role. [inference; source: https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702]
+
+### Key Findings
+
+1. In a randomized controlled trial of 16 experienced developers, forecast and post-hoc perceived speedups of 24% and 20% coexisted with a measured 19% slowdown, showing that perception can diverge from measurement for expert workers on familiar code. ([fact]; medium confidence; source: https://arxiv.org/abs/2507.09089)
+2. Among 758 knowledge workers, AI improved speed and quality on tasks inside the capability frontier but made correct solutions 19% less likely on one task outside it. ([fact]; medium confidence; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=64700)
+3. A representative survey of 962 desk workers found that 38% had received workslop that cost an average of 3.4 hours per month to process, and that receiving it lowered perceptions of colleagues' trustworthiness. ([fact]; medium confidence; source: https://osf.io/preprints/psyarxiv/5f78h_v1)
+4. Coding-agent evidence in the adjacent item shows short-term velocity gains alongside higher warning counts and code complexity, so artifact volume and quality can move apart. ([fact]; medium confidence; source: https://davidamitchell.github.io/Research/research/2026-06-10-ai-productivity-quality-governance-open-questions.html)
+5. Galbraith's information-processing view implies that higher unit-level output raises load on integration channels unless integration capacity grows, which is a prediction not tested for AI. ([inference]; low confidence; source: https://doi.org/10.1287/inte.4.3.28)
+6. In the Procter & Gamble experiment, individuals with AI matched teams without AI and produced more balanced solutions across functional backgrounds, evidence of local gains that cross a functional boundary in idea generation. ([fact]; medium confidence; source: https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702)
+7. The Imas, Koh and Legg model separates competence from coordination, so AI competence gains alone do not relax the Coasean ceiling on firm size, whereas better AI coordination can. ([inference]; low confidence; source: https://arxiv.org/abs/2611.05417v1)
+8. No reviewed source measures organization-wide throughput, common ground or coordination cost after AI adoption, so organizational-level conclusions remain conditional hypotheses. ([inference]; medium confidence; source: https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-common-ground.html; https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-cognitive-labor-coordination.html)
+
+### Evidence Map
+
+| Claim | Source | Confidence | Notes |
+|---|---|---|---|
+| [fact] Perceived 20% speedup versus measured 19% slowdown | https://arxiv.org/abs/2507.09089 | medium | 16 developers |
+| [fact] Gains inside frontier, 19% fewer correct solutions outside | https://www.hbs.edu/faculty/Pages/item.aspx?num=64700 | medium | 758 workers |
+| [fact] Workslop prevalence and 3.4 hours per month | https://osf.io/preprints/psyarxiv/5f78h_v1 | medium | survey, n=962 |
+| [fact] Velocity gains with higher warnings and complexity | https://davidamitchell.github.io/Research/research/2026-06-10-ai-productivity-quality-governance-open-questions.html | medium | secondary item |
+| [inference] Output raises integration load | https://doi.org/10.1287/inte.4.3.28 | low | prediction |
+| [fact] Individuals with AI matched teams; more balanced solutions | https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702 | medium | field experiment |
+| [inference] Competence gains leave coordination limit unchanged | https://arxiv.org/abs/2611.05417v1 | low | model |
+| [inference] No organization-level measurement found | https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-common-ground.html; https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-cognitive-labor-coordination.html | medium | documented searches |
+
+### Assumptions
+
+The item assumes that results from developers, consultants and Procter & Gamble professionals bear on interdependent organizations generally. [assumption; source: https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702] That assumption is reasonable only as a source of mechanisms, since each sample is specific to its task and setting. [assumption; source: https://arxiv.org/abs/2507.09089]
+
+Model predictions are treated as hypotheses and not as observed effects. [assumption; source: https://arxiv.org/abs/2611.05417v1] The Acemoglu, Kong and Ozdaglar model is described only at the level of the abstract fragment retrieved. [assumption; source: https://www.nber.org/papers/w34910]
+
+### Analysis
+
+Three explanations for divergence are consistent with the evidence: task mismatch with the capability frontier, cost transfer to recipients, and unchanged integration capacity. [inference; source: https://www.hbs.edu/faculty/Pages/item.aspx?num=64700; https://osf.io/preprints/psyarxiv/5f78h_v1; https://doi.org/10.1287/inte.4.3.28] They are complementary and not rival, since each acts at a different level. [inference; source: https://doi.org/10.1287/inte.4.3.28] A rival remedy, adding reviewers or raising model quality, addresses the second mechanism only and leaves integration load unchanged. [inference; source: https://osf.io/preprints/psyarxiv/5f78h_v1] The contrary evidence from Procter & Gamble shows that cross-boundary gains are possible, so the divergence is conditional, not general. [inference; source: https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702] The Imas model suggests that competence gains and coordination gains have different organizational consequences. [inference; source: https://arxiv.org/abs/2611.05417v1]
+
+### Risks, Gaps, and Uncertainties
+
+- The developer RCT has 16 participants and the workslop survey is self-reported, so both support only medium confidence. [inference; source: https://arxiv.org/abs/2507.09089; https://osf.io/preprints/psyarxiv/5f78h_v1]
+- Full texts of Acemoglu et al., Alchian and Demsetz, and Ostrom were not read, and most proposed citation links were not verified. [assumption; source: https://www.nber.org/papers/w34910]
+- The Cybernetic Teammate paper covers a two-person task and does not measure downstream organizational throughput. [inference; source: https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702]
+
+### Open Questions
+
+- Does AI adoption change measured integration workload or cross-team rework in a field setting?
+- Does the workslop cost fall when recipients use AI to triage incoming work?
+- Which of the proposed citation links hold in the full texts?
+
+---
 
 ---
 
