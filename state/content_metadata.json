@@ -1,6 +1,97 @@
 {
-  "extracted_at": "2026-11-28T11:15:06Z",
+  "extracted_at": "2026-11-28T11:17:57Z",
   "items": {
+    "2026-11-28-generative-ai-output-organizational-value": {
+      "named_concepts": [
+        "integration capacity",
+        "procter gamble",
+        "competence gains",
+        "measures organization-wide",
+        "organization-wide throughput",
+        "idea generation",
+        "measured slowdown",
+        "capability frontier",
+        "correct solutions",
+        "hours per",
+        "per month",
+        "velocity gains",
+        "output raises",
+        "ai matched",
+        "matched teams",
+        "balanced solutions",
+        "ai adoption",
+        "integration load",
+        "full texts",
+        "proposed citation"
+      ],
+      "source_urls": [
+        "https://www.jstor.org/stable/1815199",
+        "https://doi.org/10.1017/CBO9780511807763",
+        "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700",
+        "https://doi.org/10.1038/s41586-024-07146-0",
+        "https://arxiv.org/abs/2507.09089",
+        "https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702",
+        "https://www.nber.org/papers/w34910",
+        "https://osf.io/preprints/psyarxiv/5f78h_v1",
+        "https://storage.googleapis.com/deepmind-media/papers/organizing-intelligence.pdf",
+        "https://arxiv.org/abs/2611.05417v1",
+        "https://doi.org/10.1287/inte.4.3.28",
+        "https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-common-ground.html",
+        "https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-cognitive-labor-coordination.html",
+        "https://davidamitchell.github.io/Research/research/2026-06-10-ai-productivity-quality-governance-open-questions.html"
+      ],
+      "key_claims": [
+        {
+          "text": "In a randomized controlled trial of 16 experienced developers, forecast and post-hoc perceived speedups of 24% and 20% coexisted with a measured 19% slowdown, showing that perception can diverge from measurement for expert workers on familiar code",
+          "sources": [
+            "https://arxiv.org/abs/2507.09089"
+          ]
+        },
+        {
+          "text": "Among 758 knowledge workers, AI improved speed and quality on tasks inside the capability frontier but made correct solutions 19% less likely on one task outside it",
+          "sources": [
+            "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700"
+          ]
+        },
+        {
+          "text": "A representative survey of 962 desk workers found that 38% had received workslop that cost an average of 3.4 hours per month to process, and that receiving it lowered perceptions of colleagues' trustworthiness",
+          "sources": [
+            "https://osf.io/preprints/psyarxiv/5f78h_v1"
+          ]
+        },
+        {
+          "text": "Coding-agent evidence in the adjacent item shows short-term velocity gains alongside higher warning counts and code complexity, so artifact volume and quality can move apart",
+          "sources": [
+            "https://davidamitchell.github.io/Research/research/2026-06-10-ai-productivity-quality-governance-open-questions.html"
+          ]
+        },
+        {
+          "text": "Galbraith's information-processing view implies that higher unit-level output raises load on integration channels unless integration capacity grows, which is a prediction not tested for AI",
+          "sources": [
+            "https://doi.org/10.1287/inte.4.3.28"
+          ]
+        },
+        {
+          "text": "In the Procter & Gamble experiment, individuals with AI matched teams without AI and produced more balanced solutions across functional backgrounds, evidence of local gains that cross a functional boundary in idea generation",
+          "sources": [
+            "https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702"
+          ]
+        },
+        {
+          "text": "The Imas, Koh and Legg model separates competence from coordination, so AI competence gains alone do not relax the Coasean ceiling on firm size, whereas better AI coordination can",
+          "sources": [
+            "https://arxiv.org/abs/2611.05417v1"
+          ]
+        },
+        {
+          "text": "No reviewed source measures organization-wide throughput, common ground or coordination cost after AI adoption, so organizational-level conclusions remain conditional hypotheses",
+          "sources": [
+            "https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-common-ground.html",
+            "https://davidamitchell.github.io/Research/research/2026-11-28-generative-ai-cognitive-labor-coordination.html"
+          ]
+        }
+      ]
+    },
     "2026-11-28-generative-ai-common-ground": {
       "named_concepts": [
         "common ground",
