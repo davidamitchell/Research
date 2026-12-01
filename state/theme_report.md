@@ -1,8 +1,8 @@
 # Theme Report
 
 **Canonical themes in vocabulary:** 22  
-**Items scanned:** 470  
-**Items with themes:** 468  
+**Items scanned:** 479  
+**Items with themes:** 477  
 **Uncovered items (no themes:):** 2  
 **Near-duplicate vocabulary candidates:** 0  
 **Stray (non-vocabulary) themes in corpus:** 38  
@@ -52,26 +52,26 @@ _All canonical themes are in use._
 | Theme | Item count |
 |---|---|
 | `agentic-ai` | 246 |
-| `tools-infrastructure` | 228 |
-| `governance-policy` | 225 |
+| `tools-infrastructure` | 230 |
+| `governance-policy` | 228 |
 | `ai-architecture` | 159 |
 | `security-risk` | 121 |
-| `knowledge-management` | 107 |
-| `benchmarks-eval` | 101 |
-| `organisational-design` | 95 |
+| `knowledge-management` | 111 |
+| `benchmarks-eval` | 105 |
+| `organisational-design` | 104 |
 | `workforce-skills` | 73 |
-| `cost-performance` | 65 |
+| `cost-performance` | 69 |
 | `llm-reasoning` | 54 |
 | `memory-context` | 52 |
 | `mlops-deployment` | 52 |
-| `software-engineering` | 48 |
+| `software-engineering` | 51 |
 | `knowledge-graphs` | 46 |
 | `rag-retrieval` | 45 |
-| `enterprise-adoption` | 37 |
+| `enterprise-adoption` | 44 |
 | `consciousness-cognition` | 26 |
-| `formal-methods` | 25 |
-| `regulatory-compliance` | 22 |
-| `human-ai-interaction` | 13 |
+| `formal-methods` | 26 |
+| `regulatory-compliance` | 24 |
+| `human-ai-interaction` | 15 |
 | `multi-agent` | 13 |
 | `organisational-learning` | 4 |
 | `causal-inference` | 2 |
