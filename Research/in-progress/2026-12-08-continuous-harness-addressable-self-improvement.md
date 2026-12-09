@@ -1,5 +1,5 @@
 ---
-review_count: 1
+review_count: 2
 title: "Continuous self-improvement of agent harnesses and addressable content"
 added: 2026-12-08T19:02:29+00:00
 status: reviewing
