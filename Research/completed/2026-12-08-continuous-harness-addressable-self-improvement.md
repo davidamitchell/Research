@@ -2,12 +2,12 @@
 review_count: 2
 title: "Continuous self-improvement of agent harnesses and addressable content"
 added: 2026-12-08T19:02:29+00:00
-status: reviewing
+status: completed
 priority: medium
 blocks: []
 themes: [agentic-ai, memory-context, benchmarks-eval, tools-infrastructure, knowledge-management]
 started: 2026-12-09T07:06:59+00:00
-completed: ~
+completed: 2026-12-09T07:10:56+00:00
 output: []
 cites:
   - 2026-08-20-execution-harness-closed-loop-performance

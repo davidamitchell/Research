@@ -857,3 +857,16 @@ The Microsoft 365 Copilot feedback-quality item adds a vendor-side self-correcti
 - `Research/completed/2026-05-31-sre-slo-threshold-justification.md` — supplies the local, justified-threshold pattern (service level objective with error budget policy) used for the upper levels
 
 **Open thread:** Do teams that adopt shared level criteria with per-service indicators show less metric gaming than teams that rank services on a single composite score?
+
+---
+
+## Thread 32 — Self-improvement of harnesses transfers as a gate (small edit, fixed reference set, held-out check, revert), not as automation, and added instructions carry measurable cost
+
+**The learning:** Reviewed harness self-improvement papers report held-out gains only when edits pass a regression gate, and an independent study found repository context files raise cost over 20 percent without generally improving success, so a practitioner using chat and GitHub should treat every instruction, skill, or rule as a change to be evaluated and prunable; no reviewed source measures loops for content-quality rules.
+
+**Evidence:**
+- `Research/completed/2026-12-08-continuous-harness-addressable-self-improvement.md` — primary source for this thread
+- `Research/completed/2026-08-20-execution-harness-closed-loop-performance.md` — supplies context-masking and feedback-loop evidence
+- `Research/completed/2026-07-20-episodic-semantic-consolidation-agents.md` — supplies weakly validated memory promotion as an accumulation risk
+
+**Open thread:** Does a hand-run reference-set gate reproduce the gains reported for automated loops?
