@@ -107,7 +107,7 @@ Constraints: mobile or web operable; inspectable, versionable, reversible; 2025 
 
 In this item, a harness is the software and instruction layer around a Large Language Model (LLM) that manages prompts, tools, memory, and verification [fact; source: https://arxiv.org/abs/2611.22299]. Addressable content means material an agent can be pointed at or told to avoid, such as sources, authors, and sites; it has no standard definition in the sources reviewed, so this item treats it as a coined label [assumption; source: https://github.com/davidamitchell/Research/issues/700].
 
-Prior work check: the repository's completed items on harness feedback loops, memory consolidation, privacy-scoped memory, and agent platform patterns are used below as supporting context, see §2 and §5 for URL-backed citations.
+Prior work check: completed repository items on harness feedback loops, memory consolidation, privacy-scoped memory, and agent platform patterns inform §2 and §5. [assumption; source: https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-08-20-execution-harness-closed-loop-performance.md]
 
 ### §1 Question Decomposition
 
@@ -136,7 +136,7 @@ Q7 cadence and decision criteria; evidence gaps
 - LangChain reports that changing only the harness of its coding agent raised Terminal Bench 2.0 from 52.8 to 66.5 with the model fixed [fact; source: https://blog.langchain.com/improving-deep-agents-with-harness-engineering/].
 - That result comes from the vendor's own agent and traces, so it is a single-organisation demonstration and not an independent replication [inference; source: https://blog.langchain.com/improving-deep-agents-with-harness-engineering/].
 - LangChain packaged its trace analysis as a repeatable Agent Skill and states that overfitting changes to a task cause regressions elsewhere, with a human optionally reviewing proposed changes [fact; source: https://blog.langchain.com/improving-deep-agents-with-harness-engineering/].
-- The AlphaSignal summary reports that the AEGIS loop's +14.5 percent average gain was measured on the same task set used for evolution, which the summary itself flags as a caveat [fact; source: https://www.linkedin.com/pulse/10-layers-self-improving-harness-stack-alphasignal-nvzme].
+- The AlphaSignal summary reports that the +14.5 percent average gain of one evolved-harness method that edits harness primitives through typed processors was measured on the same task set used for evolution, which the summary itself flags as a caveat [fact; source: https://www.linkedin.com/pulse/10-layers-self-improving-harness-stack-alphasignal-nvzme].
 - The newsletter is a secondary summary of other papers, so its figures are leads that need checking against each paper before use [inference; source: https://www.linkedin.com/pulse/10-layers-self-improving-harness-stack-alphasignal-nvzme].
 - The Awesome-Harness-Self-Improvement list separates self-improvement from hand-built harness design and cites a July 2026 blog post by Lilian Weng as its inspiration [fact; source: https://github.com/leezythu/Awesome-Harness-Self-Improvement].
 
@@ -158,7 +158,7 @@ Q7 cadence and decision criteria; evidence gaps
 
 #### Q2: addressable-content rules
 
-- Access note: no source reviewed reports a measured improvement loop for source filters, quality thresholds, or author and site exclusions; search queries combining "self-improving" with "source filter" and "site exclusion" returned only harness and skill papers.
+- Access note: [assumption] no measured loop for source filters or exclusions was found among the sources reviewed; the search covered harness, skill, and memory papers only [source: https://github.com/davidamitchell/Research/issues/700].
 - The nearest evidenced pattern is the gated loop applied to any declarative rule file, so an exclusion list can be treated as an editable component with a regression set [inference; source: https://arxiv.org/abs/2611.22299].
 
 #### Q6 and Q7: operability and cadence
