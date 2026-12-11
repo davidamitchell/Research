@@ -115,13 +115,13 @@
     "url": "/Research/threads/nist-ai-ai-rmf-ai-act.html"
   },
   {
-    "slug": "ai-adoption-ai-coding-delivery-stability",
-    "title": "ai adoption / ai coding / delivery stability",
+    "slug": "ai-coding-ai-adoption-delivery-stability",
+    "title": "ai coding / ai adoption / delivery stability",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "ai adoption",
       "ai coding",
+      "ai adoption",
       "delivery stability"
     ],
     "item_count": 7,
@@ -162,7 +162,7 @@
         "added": "2026-06-10"
       }
     ],
-    "url": "/Research/threads/ai-adoption-ai-coding-delivery-stability.html"
+    "url": "/Research/threads/ai-coding-ai-adoption-delivery-stability.html"
   },
   {
     "slug": "ai-rmf-nist-ai-apra-cps",
@@ -210,14 +210,14 @@
     "url": "/Research/threads/ai-rmf-nist-ai-apra-cps.html"
   },
   {
-    "slug": "ai-adoption-faros-ai-ai-coding",
-    "title": "ai adoption / faros ai / ai coding",
+    "slug": "ai-coding-ai-adoption-review-time",
+    "title": "ai coding / ai adoption / review time",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
+      "ai coding",
       "ai adoption",
-      "faros ai",
-      "ai coding"
+      "review time"
     ],
     "item_count": 5,
     "items": [
@@ -247,16 +247,16 @@
         "added": "2026-06-13"
       }
     ],
-    "url": "/Research/threads/ai-adoption-faros-ai-ai-coding.html"
+    "url": "/Research/threads/ai-coding-ai-adoption-review-time.html"
   },
   {
-    "slug": "copilot-coding-coding-agent-claude-code",
-    "title": "copilot coding / coding agent / claude code",
+    "slug": "coding-agent-copilot-coding-claude-code",
+    "title": "coding agent / copilot coding / claude code",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "copilot coding",
       "coding agent",
+      "copilot coding",
       "claude code"
     ],
     "item_count": 5,
@@ -287,17 +287,17 @@
         "added": "2026-03-29"
       }
     ],
-    "url": "/Research/threads/copilot-coding-coding-agent-claude-code.html"
+    "url": "/Research/threads/coding-agent-copilot-coding-claude-code.html"
   },
   {
-    "slug": "cost-allocation-financial-services-tbm-council",
-    "title": "cost allocation / financial services / tbm council",
+    "slug": "cost-allocation-tbm-council-financial-services",
+    "title": "cost allocation / tbm council / financial services",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "cost allocation",
-      "financial services",
-      "tbm council"
+      "tbm council",
+      "financial services"
     ],
     "item_count": 5,
     "items": [
@@ -327,17 +327,17 @@
         "added": "2026-03-09"
       }
     ],
-    "url": "/Research/threads/cost-allocation-financial-services-tbm-council.html"
+    "url": "/Research/threads/cost-allocation-tbm-council-financial-services.html"
   },
   {
-    "slug": "copilot-coding-coding-agent-agents-md",
-    "title": "copilot coding / coding agent / agents md",
+    "slug": "coding-agent-copilot-coding-github-copilot",
+    "title": "coding agent / copilot coding / github copilot",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "copilot coding",
       "coding agent",
-      "agents md"
+      "copilot coding",
+      "github copilot"
     ],
     "item_count": 5,
     "items": [
@@ -367,17 +367,17 @@
         "added": "2026-03-29"
       }
     ],
-    "url": "/Research/threads/copilot-coding-coding-agent-agents-md.html"
+    "url": "/Research/threads/coding-agent-copilot-coding-github-copilot.html"
   },
   {
-    "slug": "exception-volume-error-budget-budget-policy",
-    "title": "exception volume / error budget / budget policy",
+    "slug": "error-budget-exception-volume-failure-mode",
+    "title": "error budget / exception volume / failure mode",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "exception volume",
       "error budget",
-      "budget policy"
+      "exception volume",
+      "failure mode"
     ],
     "item_count": 4,
     "items": [
@@ -402,7 +402,7 @@
         "added": "2026-05-31"
       }
     ],
-    "url": "/Research/threads/exception-volume-error-budget-budget-policy.html"
+    "url": "/Research/threads/error-budget-exception-volume-failure-mode.html"
   },
   {
     "slug": "github-copilot-agents-md-claude-code",
@@ -475,14 +475,14 @@
     "url": "/Research/threads/contents-api-fly-io-github-contents.html"
   },
   {
-    "slug": "ai-systems-prompt-injection-agentic-ai",
-    "title": "ai systems / prompt injection / agentic ai",
+    "slug": "ai-systems-agentic-ai-prompt-injection",
+    "title": "ai systems / agentic ai / prompt injection",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "ai systems",
-      "prompt injection",
-      "agentic ai"
+      "agentic ai",
+      "prompt injection"
     ],
     "item_count": 4,
     "items": [
@@ -507,17 +507,17 @@
         "added": "2026-05-02"
       }
     ],
-    "url": "/Research/threads/ai-systems-prompt-injection-agentic-ai.html"
+    "url": "/Research/threads/ai-systems-agentic-ai-prompt-injection.html"
   },
   {
-    "slug": "cloud-native-platform-team-change-stability",
-    "title": "cloud native / platform team / change stability",
+    "slug": "cloud-native-change-stability-platform-team",
+    "title": "cloud native / change stability / platform team",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "cloud native",
-      "platform team",
-      "change stability"
+      "change stability",
+      "platform team"
     ],
     "item_count": 3,
     "items": [
@@ -537,16 +537,16 @@
         "added": "2026-10-02"
       }
     ],
-    "url": "/Research/threads/cloud-native-platform-team-change-stability.html"
+    "url": "/Research/threads/cloud-native-change-stability-platform-team.html"
   },
   {
-    "slug": "language-model-deterministic-systems-local-replayability",
-    "title": "language model / deterministic systems / local replayability",
+    "slug": "deterministic-systems-language-model-local-replayability",
+    "title": "deterministic systems / language model / local replayability",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "language model",
       "deterministic systems",
+      "language model",
       "local replayability"
     ],
     "item_count": 3,
@@ -567,7 +567,7 @@
         "added": "2026-05-18"
       }
     ],
-    "url": "/Research/threads/language-model-deterministic-systems-local-replayability.html"
+    "url": "/Research/threads/deterministic-systems-language-model-local-replayability.html"
   },
   {
     "slug": "control-tower-ai-control-ai-agent",
@@ -600,13 +600,13 @@
     "url": "/Research/threads/control-tower-ai-control-ai-agent.html"
   },
   {
-    "slug": "basel-committee-banking-supervision-critical-operations",
-    "title": "basel committee / banking supervision / critical operations",
+    "slug": "banking-supervision-basel-committee-critical-operations",
+    "title": "banking supervision / basel committee / critical operations",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "basel committee",
       "banking supervision",
+      "basel committee",
       "critical operations"
     ],
     "item_count": 3,
@@ -627,17 +627,17 @@
         "added": "2026-05-09"
       }
     ],
-    "url": "/Research/threads/basel-committee-banking-supervision-critical-operations.html"
+    "url": "/Research/threads/banking-supervision-basel-committee-critical-operations.html"
   },
   {
-    "slug": "verification-intensity-synchronous-approval-meaningful-human",
-    "title": "verification intensity / synchronous approval / meaningful human",
+    "slug": "verification-intensity-queue-depth-artificial-intelligence",
+    "title": "verification intensity / queue depth / artificial intelligence",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "verification intensity",
-      "synchronous approval",
-      "meaningful human"
+      "queue depth",
+      "artificial intelligence"
     ],
     "item_count": 3,
     "items": [
@@ -657,17 +657,17 @@
         "added": "2026-05-17"
       }
     ],
-    "url": "/Research/threads/verification-intensity-synchronous-approval-meaningful-human.html"
+    "url": "/Research/threads/verification-intensity-queue-depth-artificial-intelligence.html"
   },
   {
-    "slug": "copilot-studio-power-platform-native-governance",
-    "title": "copilot studio / power platform / native governance",
+    "slug": "power-platform-copilot-studio-direct-publish",
+    "title": "power platform / copilot studio / direct publish",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "copilot studio",
       "power platform",
-      "native governance"
+      "copilot studio",
+      "direct publish"
     ],
     "item_count": 3,
     "items": [
@@ -687,17 +687,17 @@
         "added": "2026-04-28"
       }
     ],
-    "url": "/Research/threads/copilot-studio-power-platform-native-governance.html"
+    "url": "/Research/threads/power-platform-copilot-studio-direct-publish.html"
   },
   {
-    "slug": "coordination-overhead-per-employee-tke-memo",
-    "title": "coordination overhead / per employee / tke memo",
+    "slug": "per-employee-mythical-man-month-team-size",
+    "title": "per employee / mythical man-month / team size",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "coordination overhead",
       "per employee",
-      "tke memo"
+      "mythical man-month",
+      "team size"
     ],
     "item_count": 3,
     "items": [
@@ -717,17 +717,17 @@
         "added": "2026-03-14"
       }
     ],
-    "url": "/Research/threads/coordination-overhead-per-employee-tke-memo.html"
+    "url": "/Research/threads/per-employee-mythical-man-month-team-size.html"
   },
   {
-    "slug": "fly-io-write-path-cloudflare-workers",
-    "title": "fly io / write path / cloudflare workers",
+    "slug": "fly-io-contents-api-claude-ios",
+    "title": "fly io / contents api / claude ios",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "fly io",
-      "write path",
-      "cloudflare workers"
+      "contents api",
+      "claude ios"
     ],
     "item_count": 3,
     "items": [
@@ -747,17 +747,17 @@
         "added": "2026-03-15"
       }
     ],
-    "url": "/Research/threads/fly-io-write-path-cloudflare-workers.html"
+    "url": "/Research/threads/fly-io-contents-api-claude-ios.html"
   },
   {
-    "slug": "fine-grained-pat-ios-shortcuts-issue-creation",
-    "title": "fine-grained pat / ios shortcuts / issue creation",
+    "slug": "ios-shortcuts-fine-grained-pat-contents-api",
+    "title": "ios shortcuts / fine-grained pat / contents api",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
-      "fine-grained pat",
       "ios shortcuts",
-      "issue creation"
+      "fine-grained pat",
+      "contents api"
     ],
     "item_count": 3,
     "items": [
@@ -777,17 +777,17 @@
         "added": "2026-03-10"
       }
     ],
-    "url": "/Research/threads/fine-grained-pat-ios-shortcuts-issue-creation.html"
+    "url": "/Research/threads/ios-shortcuts-fine-grained-pat-contents-api.html"
   },
   {
-    "slug": "parameter-inertia-gao-et-ntp-objective",
-    "title": "parameter inertia / gao et / ntp objective",
+    "slug": "parameter-inertia-gao-et-h-neuron-formation",
+    "title": "parameter inertia / gao et / h-neuron formation",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "parameter inertia",
       "gao et",
-      "ntp objective"
+      "h-neuron formation"
     ],
     "item_count": 3,
     "items": [
@@ -807,16 +807,16 @@
         "added": "2026-03-06"
       }
     ],
-    "url": "/Research/threads/parameter-inertia-gao-et-ntp-objective.html"
+    "url": "/Research/threads/parameter-inertia-gao-et-h-neuron-formation.html"
   },
   {
-    "slug": "gao-et-ntp-objective-parameter-inertia",
-    "title": "gao et / ntp objective / parameter inertia",
+    "slug": "gao-et-h-neuron-suppression-parameter-inertia",
+    "title": "gao et / h-neuron suppression / parameter inertia",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "gao et",
-      "ntp objective",
+      "h-neuron suppression",
       "parameter inertia"
     ],
     "item_count": 3,
@@ -837,17 +837,17 @@
         "added": "2026-03-06"
       }
     ],
-    "url": "/Research/threads/gao-et-ntp-objective-parameter-inertia.html"
+    "url": "/Research/threads/gao-et-h-neuron-suppression-parameter-inertia.html"
   },
   {
-    "slug": "controlled-hallucination-rao-ballard-predictive-processing",
-    "title": "controlled hallucination / rao ballard / predictive processing",
+    "slug": "controlled-hallucination-rao-ballard-prediction-error",
+    "title": "controlled hallucination / rao ballard / prediction error",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "controlled hallucination",
       "rao ballard",
-      "predictive processing"
+      "prediction error"
     ],
     "item_count": 3,
     "items": [
@@ -867,17 +867,17 @@
         "added": "2026-03-05"
       }
     ],
-    "url": "/Research/threads/controlled-hallucination-rao-ballard-predictive-processing.html"
+    "url": "/Research/threads/controlled-hallucination-rao-ballard-prediction-error.html"
   },
   {
-    "slug": "free-energy-machine-thesis-hard-problem",
-    "title": "free energy / machine thesis / hard problem",
+    "slug": "free-energy-energy-principle-beast-machine",
+    "title": "free energy / energy principle / beast machine",
     "kind": "concept",
     "tag_cluster": [],
     "concept_cluster": [
       "free energy",
-      "machine thesis",
-      "hard problem"
+      "energy principle",
+      "beast machine"
     ],
     "item_count": 3,
     "items": [
@@ -897,6 +897,6 @@
         "added": "2026-03-05"
       }
     ],
-    "url": "/Research/threads/free-energy-machine-thesis-hard-problem.html"
+    "url": "/Research/threads/free-energy-energy-principle-beast-machine.html"
   }
 ]

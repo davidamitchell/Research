@@ -1,6 +1,92 @@
 {
-  "extracted_at": "2026-12-09T07:10:41Z",
+  "extracted_at": "2026-12-11T01:11:17Z",
   "items": {
+    "2026-12-08-continuous-harness-addressable-self-improvement": {
+      "named_concepts": [
+        "saved reference",
+        "held-out gains",
+        "sources reviewed",
+        "modular validated",
+        "swe-bench lite",
+        "context files",
+        "instruction additions",
+        "progressive disclosure",
+        "failure modes",
+        "validation gates",
+        "reference task",
+        "memory promotion",
+        "gated loops",
+        "coding tasks",
+        "executive summary",
+        "best-supported technique",
+        "gated edit",
+        "edit loop",
+        "loop log",
+        "log failures"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2606.09498",
+        "https://arxiv.org/abs/2611.22299",
+        "https://blog.langchain.com/improving-deep-agents-with-harness-engineering/",
+        "https://www.linkedin.com/pulse/10-layers-self-improving-harness-stack-alphasignal-nvzme",
+        "https://github.com/leezythu/Awesome-Harness-Self-Improvement",
+        "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "https://arxiv.org/abs/2602.11988",
+        "https://www.llms.blog/posts/how-agent-skills-work"
+      ],
+      "key_claims": [
+        {
+          "text": "Gated self-improvement loops that accept a harness edit only after regression testing reported held-out pass-rate gains in all nine tested model and benchmark combinations, with relative gains of up to 132 percent",
+          "sources": [
+            "https://arxiv.org/abs/2606.09498"
+          ]
+        },
+        {
+          "text": "Modular, validated harness updates outperformed prompt reflection and full-harness rewrites on SWE-bench Lite at lower token cost, which supports small reversible edits over wholesale rewrites",
+          "sources": [
+            "https://arxiv.org/abs/2611.22299"
+          ]
+        },
+        {
+          "text": "LangChain raised its coding agent from 52.8 to 66.5 on Terminal Bench 2.0 by changing only the system prompt, tools, and middleware using trace analysis, but this is a single vendor demonstration",
+          "sources": [
+            "https://blog.langchain.com/improving-deep-agents-with-harness-engineering/"
+          ]
+        },
+        {
+          "text": "Repository context files did not generally improve task success and raised inference cost by over 20 percent on average in an independent evaluation, so instruction additions should be treated as changes that need measurement",
+          "sources": [
+            "https://arxiv.org/abs/2602.11988"
+          ]
+        },
+        {
+          "text": "Progressive disclosure keeps skill metadata small and loads full instructions on demand, and Anthropic advises building skills only after evaluation reveals specific capability gaps",
+          "sources": [
+            "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
+          ]
+        },
+        {
+          "text": "Skill libraries degrade as they grow, with reported retrieval precision falling from 29.6 to 3.3 percent between 5 and 100 skills, so pruning is a necessary part of the loop",
+          "sources": [
+            "https://www.llms.blog/posts/how-agent-skills-work"
+          ]
+        },
+        {
+          "text": "Prompt bloat, benchmark gaming, and evaluator tampering are named recurring failure modes of self-modifying harnesses, and the proposed defence is validation gates with a held-out split the proposer cannot see",
+          "sources": [
+            "https://arxiv.org/abs/2611.22299",
+            "https://ar5iv.labs.arxiv.org/html/2606.09498"
+          ]
+        },
+        {
+          "text": "A manual version of the loop using issues, pull requests, and a saved reference task set is a plausible adaptation for chat-and-GitHub practitioners, but no reviewed source measures it",
+          "sources": [
+            "https://blog.langchain.com/improving-deep-agents-with-harness-engineering/",
+            "https://arxiv.org/abs/2606.09498"
+          ]
+        }
+      ]
+    },
     "2026-11-28-generative-ai-output-organizational-value": {
       "named_concepts": [
         "integration capacity",
