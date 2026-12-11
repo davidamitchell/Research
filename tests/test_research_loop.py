@@ -227,6 +227,15 @@ def test_prompt_has_required_sections() -> None:
         assert section in content, f"Prompt missing required content: {section!r}"
 
 
+def test_prompt_has_sceptic_pass_with_sequential_thinking() -> None:
+    """Step 4 must require a sceptic pass via the sequential_thinking MCP tool (W-0039)."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    step4 = content.split("### 4. Companion skill checks", 1)[1].split("### 5.", 1)[0]
+    assert "`sequential_thinking`" in step4
+    assert "at least two objections" in step4
+    assert "Risks, Gaps, and Uncertainties" in step4
+
+
 def test_prompt_instructs_single_item_only() -> None:
     """The prompt must instruct the agent to process exactly one item per session."""
     content = PROMPT_PATH.read_text(encoding="utf-8")

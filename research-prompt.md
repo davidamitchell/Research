@@ -275,6 +275,12 @@ speculation-control, remove-ai-slop). All must pass before proceeding. Fix any
 violations in the item before moving on. Do not run `peer-reviewer` here: the
 review workflow runs it once, in Step 7.
 
+**Sceptic pass (run first).** Call the `sequential_thinking` MCP tool and,
+taking the position of a sceptic or an adjacent-domain expert, generate
+at least two objections to the draft `## Findings`. Resolve each objection in
+the item with evidence, or record it as unresolved under
+`### Risks, Gaps, and Uncertainties`.
+
 In addition, apply the pre-output checklists from:
 - `.github/skills/citation-discipline/SKILL.md` -- verifies all factual claims
   are bound to verifiable sources, acronyms are expanded, and no citation is a

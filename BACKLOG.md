@@ -673,9 +673,9 @@ STORM (NAACL 2024) demonstrated a +10% improvement in coverage breadth against b
 
 ## W-0039
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -684,6 +684,10 @@ updated: 2026-04-27
 ### Context
 
 The research loop runs a monologue, not a dialogue. STORM's simulated expert conversation surfaces gaps that single-pass question decomposition misses. The `sequential_thinking` MCP server is already configured in `.mcp.json` and is the nearest available equivalent. Adding an adversarial challenge step after drafting findings — before finalising — catches shallow reasoning before the item is committed.
+
+### Notes
+
+- 2026-12-12: Done. `research-prompt.md` Step 4 opens with a sceptic pass that calls `sequential_thinking` for at least two objections; unresolved ones go to `### Risks, Gaps, and Uncertainties` (the template's heading). Placed in Step 4 because Step 3 seeds Findings. Test: `test_prompt_has_sceptic_pass_with_sequential_thinking`.
 
 ---
 
