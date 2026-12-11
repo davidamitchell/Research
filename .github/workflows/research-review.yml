@@ -10,8 +10,10 @@ name: Research Review
 #
 # The review is performed by the GitHub Copilot CLI reading
 # research-review-prompt.md.  The agent writes a structured report to
-# /tmp/research-review-report.txt; the workflow fails if it contains
-# "OVERALL: FAIL".
+# /tmp/research-review-report.txt. scripts/review_verdict.sh reads it: the
+# review passes only on a final "OVERALL: PASS" with no CANNOT_AUDIT or
+# ITEM_INCOMPLETE. The verdict labels the commit; the research loop's Step 8
+# decides what happens next.
 #
 # Required repository secret: COPILOT_GITHUB_TOKEN
 #   A GitHub Personal Access Token (classic or fine-grained) with Copilot access.
@@ -158,8 +160,8 @@ jobs:
                 cat /tmp/research-review-report.txt
                 echo "====================="
                 echo ""
-                if ! grep -q "^OVERALL: PASS" /tmp/research-review-report.txt; then
-                  # Fail closed: OVERALL: FAIL, or no OVERALL line at all
+                if [ "$(scripts/review_verdict.sh /tmp/research-review-report.txt)" != "PASS" ]; then
+                  # Fail closed: see scripts/review_verdict.sh
                   REVIEW_STATUS="FAIL"
                   echo "::warning::Research quality review FAILED for: $ITEM (pass $((REVIEW_COUNT + 1)) of $MAX_REVIEWS — no issue raised)"
                 else

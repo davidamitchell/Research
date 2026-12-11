@@ -18,11 +18,13 @@ Read the research item at path: `{{ITEM_PATH}}`
 
 Read `.github/skills/research-reviewer/SKILL.md` for the full orchestration
 instructions. The skill files define the checks. This prompt adds only this
-repository's conventions: the scope notes, the rule that every claim carries a
-label, the report format and its file path. Where a summary below differs from
-a skill's current text on anything else, follow the skill.
+repository's conventions, which hold whatever a skill says: the scope notes,
+the rule that every claim carries a label, the metadata exemptions below, the
+report format and its file path, and the `CANNOT_AUDIT`, `ITEM_INCOMPLETE` and
+`OVERALL` rules in Output. Where a summary below differs from a skill's
+current text on anything else, follow the skill.
 
-Read only the `SKILL.md` files under `.github/skills/`. Its `AGENTS.md`,
+Read only the `SKILL.md` files under `.github/skills/`. The submodule's `AGENTS.md`,
 `CLAUDE.md`, `.claude/`, `.github/` and `work/` belong to the Skills repository
 and do not apply here. Apply each check in **audit-only** mode -- report violations; do
 not rewrite or edit the item.
@@ -33,6 +35,10 @@ have the full picture. Then apply each step below in sequence.
 After completing all four checks, review your own analysis once for
 consistency -- ask yourself whether each flagged item is a genuine problem or a
 preference. Only then write the report.
+
+**Metadata exemptions:** fenced `prediction:` / `refuter:` / `held:` blocks in
+`### §2 Investigation` and `Access note:` bullets are workflow metadata. Do not
+flag them under any step: they are not claims and need no label or source.
 
 ### Step 1 -- citation-discipline
 

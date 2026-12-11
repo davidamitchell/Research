@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 # ---------------------------------------------------------------------------
@@ -128,12 +129,10 @@ def test_workflow_injects_item_path_into_prompt() -> None:
     )
 
 
-def test_workflow_checks_overall_fail_marker() -> None:
-    """The workflow must fail if the report contains 'OVERALL: FAIL'."""
+def test_workflow_checks_overall_marker() -> None:
+    """The workflow's verdict depends on the report's OVERALL line."""
     content = WORKFLOW_PATH.read_text(encoding="utf-8")
-    assert "OVERALL: FAIL" in content, (
-        "Workflow must grep for 'OVERALL: FAIL' to determine pass/fail"
-    )
+    assert "OVERALL: PASS" in content, "Workflow must document the OVERALL: PASS rule"
 
 
 def test_workflow_uses_shell_fail_fast() -> None:
@@ -370,8 +369,49 @@ def test_prompt_scopes_submodule_to_skill_files() -> None:
     assert "Read only the `SKILL.md` files under `.github/skills/`." in content
 
 
-def test_workflow_fails_closed_without_overall_pass() -> None:
-    """The workflow passes an item only on an explicit OVERALL: PASS line."""
+def test_workflow_uses_fail_closed_verdict_script() -> None:
+    """The workflow decides PASS/FAIL through scripts/review_verdict.sh."""
     content = WORKFLOW_PATH.read_text(encoding="utf-8")
-    assert 'if ! grep -q "^OVERALL: PASS" /tmp/research-review-report.txt; then' in content
-    assert 'if grep -q "^OVERALL: FAIL" /tmp/research-review-report.txt; then' not in content
+    assert "scripts/review_verdict.sh /tmp/research-review-report.txt" in content
+
+
+VERDICT_SCRIPT = REPO_ROOT / "scripts" / "review_verdict.sh"
+
+
+def _verdict(tmp_path, report):
+    import subprocess
+
+    path = tmp_path / "report.txt"
+    if report is not None:
+        path.write_text(report, encoding="utf-8")
+    out = subprocess.run(
+        ["bash", str(VERDICT_SCRIPT), str(path)], capture_output=True, text=True, check=True
+    )
+    return out.stdout.strip()
+
+
+@pytest.mark.parametrize(
+    ("report", "expected"),
+    [
+        ("REVIEW_TARGET: x\nOVERALL: PASS\n", "PASS"),
+        ("REVIEW_TARGET: x\nOVERALL: PASS\r\nNOTE: cap\n", "PASS"),
+        ("REVIEW_TARGET: x\nOVERALL: FAIL\n", "FAIL"),
+        ("REVIEW_TARGET: x\ncitation-discipline: PASS\n", "FAIL"),
+        ("OVERALL: FAIL\nOVERALL: PASS\n", "PASS"),
+        ("OVERALL: PASS\nOVERALL: FAIL\n", "FAIL"),
+        ("citation-discipline: CANNOT_AUDIT\nOVERALL: PASS\n", "FAIL"),
+        ("citation-discipline: ITEM_INCOMPLETE\nOVERALL: FAIL\n", "FAIL"),
+        ("**OVERALL: PASS**\n", "FAIL"),
+        (None, "FAIL"),
+    ],
+)
+def test_review_verdict_script(tmp_path, report, expected) -> None:
+    """Only a final OVERALL: PASS with no unaudited check passes; anything else fails."""
+    assert _verdict(tmp_path, report) == expected
+
+
+def test_prompt_exempts_workflow_metadata() -> None:
+    """Prediction blocks and access notes are not flagged as unlabelled claims."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "`prediction:` / `refuter:` / `held:`" in content
+    assert "`Access note:` bullets are workflow metadata" in content

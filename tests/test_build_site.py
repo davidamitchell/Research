@@ -541,9 +541,15 @@ def test_extract_citation_label_two_authors() -> None:
 
 
 def test_extract_citation_label_two_authors_ampersand() -> None:
-    """'A & B (YYYY)' is rendered with 'and'."""
+    """'A & B (YYYY)' keeps the ampersand as written."""
     label = _extract_citation_label("Smith & Jones (2021). A Title", "https://example.com/x")
-    assert label == "Smith and Jones (2021)"
+    assert label == "Smith & Jones (2021)"
+
+
+def test_extract_citation_label_org_with_ampersand() -> None:
+    """An organisation name with '&' is not rewritten to 'and'."""
+    label = _extract_citation_label("Bain & Company (2011) Decisions", "https://www.bain.com/x")
+    assert label == "Bain & Company (2011)"
 
 
 def test_extract_citation_label_three_authors_listed() -> None:

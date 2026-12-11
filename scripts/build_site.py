@@ -2290,11 +2290,12 @@ def _extract_citation_label(display_name: str, url: str) -> str:
     # ── 5b. Listed authors at start: "A and B (YYYY)", "A & B (YYYY)", "A, B and C (YYYY)"
     #   Two authors keep both surnames; three or more become "A et al." (inline-citation rule).
     surname = r"[A-Z][A-Za-zÀ-ÿ\-']+"
-    m = re.match(rf"({surname})((?:,\s+{surname})*),?\s+(?:and|&)\s+({surname})\s+\((\d{{4}})\)", name)
+    m = re.match(rf"({surname})((?:,\s+{surname})*),?\s+(and|&)\s+({surname})\s+\((\d{{4}})\)", name)
     if m:
         if m.group(2):
-            return f"{m.group(1)} et al. ({m.group(4)})"
-        return f"{m.group(1)} and {m.group(3)} ({m.group(4)})"
+            return f"{m.group(1)} et al. ({m.group(5)})"
+        # Keep "&" as written: it marks an organisation name ("Bain & Company")
+        return f"{m.group(1)} {m.group(3)} {m.group(4)} ({m.group(5)})"
 
     # ── 6. "Word (YYYY)" — identifier or short org name followed by bare year in parens
     #   e.g. "RAPTOR (2024)", "Brooks (1975)", "Anthropic (2022)"

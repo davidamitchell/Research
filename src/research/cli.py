@@ -354,9 +354,12 @@ def _pick_context(item: ResearchItem, path: Path, root: Path) -> dict:  # type: 
             )
         else:
             action = (
-                f"Begin at **Step 9** — `review_count` is {review_count} (≥ 2), "
-                f"auto-passes. Run `python -m src.main research complete "
-                f"{path.name}` and proceed with Steps 10\u201312."
+                f"Begin at **Step 8** — `review_count` is {review_count} (≥ 2). "
+                f"Check the latest review log: if it shows `CANNOT_AUDIT`, "
+                f"`ITEM_INCOMPLETE` or no `OVERALL:` line, the item was not "
+                f"reviewed and must not be completed. Otherwise it auto-passes: "
+                f"run `python -m src.main research complete {path.name}` and "
+                f"proceed with Steps 10\u201312."
             )
     else:
         action = (

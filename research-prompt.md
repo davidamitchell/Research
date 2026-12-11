@@ -105,6 +105,9 @@ treat it as a claim needing a label or source.
 
 **Evidence discipline:**
 - Label every claim as **[fact]**, **[inference]**, or **[assumption]**.
+- Use `Opinion:` or `Speculation:` only when the research question invites
+  opinion or speculation; otherwise state the judgment as **[inference]** with
+  its basis. The review flags uninvited `Opinion:` and `Speculation:`.
 - Every **[fact]** must map to a source. If a source is inaccessible, note it
   in Risks/Gaps.
 - Source-access observations are workflow metadata, not evidence-backed facts.
@@ -280,7 +283,8 @@ In addition, apply the pre-output checklists from:
   `## Findings` has a URL-backed source and that sources in the `## Sources`
   section use display names suitable for `Author (Year)` rendering on the
   generated site. Use the canonical display-name format
-  `[Author et al. (YYYY) Title](https://url)` where an author and year are known,
+  `[Author (YYYY) Title](https://url)`, `[Author and Author (YYYY) Title](https://url)`
+  or `[Author et al. (YYYY) Title](https://url)` (three or more authors) where an author and year are known,
   or `[Organisation Title](https://url)` where only an organisation name is
   available. These display names feed the inline citation labels shown on the
   generated GitHub Pages.
@@ -789,9 +793,12 @@ REVIEW_COUNT=$(grep -m1 '^review_count:' Research/in-progress/<filename> | awk '
   the source of truth for whether the item is actually clean.
 
   - **OVERALL: PASS** (or `review_count >= 2`, which auto-passes): proceed to
-    Step 9. This repository's statuses and review cap govern completion: an
-    item that auto-passes at the cap is completed even though the research
-    skill's status rule asks for `OVERALL: PASS`.
+    Step 9.
+  - **Unaudited review:** if the latest log shows `CANNOT_AUDIT` or
+    `ITEM_INCOMPLETE`, or has no `OVERALL:` line, the item was not reviewed.
+    Do not complete it, whatever `review_count` is. Fix the cause (initialise
+    the submodule, or finish the item) and trigger Step 7 again; if the cause
+    is outside the item, stop and open an issue.
   - **OVERALL: FAIL and `review_count` is 1:** fix the flagged violations in
     the item, apply the Step 6 self-review, then loop back to Step 7 to trigger
     one final review pass. After that second pass the item will auto-pass
