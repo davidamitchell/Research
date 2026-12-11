@@ -90,8 +90,24 @@ follow leads they produce. Apply source-marking discipline as defined in
 `.github/skills/research/SKILL.md §2 Source Marking`. Write into
 `### §2 Investigation`.
 
+Before investigating each atomic question, record the prediction the research
+skill asks for as a fenced metadata block at the top of that question's
+entry, and fill in `held` after the loop:
+
+```
+prediction: <the answer you expect>
+refuter: <the evidence that would show it wrong>
+held: <yes | no: which belief was wrong>
+```
+
+The block is workflow metadata, like `Access note:` bullets: reviewers do not
+treat it as a claim needing a label or source.
+
 **Evidence discipline:**
 - Label every claim as **[fact]**, **[inference]**, or **[assumption]**.
+- Use `Opinion:` or `Speculation:` only when the research question invites
+  opinion or speculation; otherwise state the judgment as **[inference]** with
+  its basis. The review flags uninvited `Opinion:` and `Speculation:`.
 - Every **[fact]** must map to a source. If a source is inaccessible, note it
   in Risks/Gaps.
 - Source-access observations are workflow metadata, not evidence-backed facts.
@@ -253,9 +269,11 @@ aligned.
 
 ### 4. Companion skill checks
 
-Apply all four companion skill pre-output checks defined in
-`.github/skills/research/SKILL.md §8 Output Finalisation`. All four must pass
-before proceeding. Fix any violations in the item before moving on.
+Apply the companion skill pre-output checks listed in
+`.github/skills/research/SKILL.md §8 Output Finalisation` (citation-discipline,
+speculation-control, remove-ai-slop). All must pass before proceeding. Fix any
+violations in the item before moving on. Do not run `peer-reviewer` here: the
+review workflow runs it once, in Step 7.
 
 In addition, apply the pre-output checklists from:
 - `.github/skills/citation-discipline/SKILL.md` -- verifies all factual claims
@@ -265,7 +283,8 @@ In addition, apply the pre-output checklists from:
   `## Findings` has a URL-backed source and that sources in the `## Sources`
   section use display names suitable for `Author (Year)` rendering on the
   generated site. Use the canonical display-name format
-  `[Author et al. (YYYY) Title](https://url)` where an author and year are known,
+  `[Author (YYYY) Title](https://url)`, `[Author and Author (YYYY) Title](https://url)`
+  or `[Author et al. (YYYY) Title](https://url)` (three or more authors) where an author and year are known,
   or `[Organisation Title](https://url)` where only an organisation name is
   available. These display names feed the inline citation labels shown on the
   generated GitHub Pages.
@@ -752,33 +771,44 @@ back to the file):
 git pull --rebase origin main
 ```
 
-Read the `review_count` field from the item's YAML frontmatter:
+Read the `review_count` field from the item's YAML frontmatter, then find
+the newest review run that printed a verdict for this item and read that
+verdict. Search the recent runs instead of taking the latest one, because the
+latest run can belong to another item or still be registering. The agent
+works one item at a time and Step 7 waits for its run, so this item's run is
+among the newest few; 20 is a margin, not a measured limit:
 
 ```bash
 REVIEW_COUNT=$(grep -m1 '^review_count:' Research/in-progress/<filename> | awk '{print $2}')
+VERDICT_RE="Research quality review (PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>|Review cap .* reached for: Research/in-progress/<filename>"
+RUN_ID=""
+for id in $(gh run list --workflow=research-review.yml --branch=main --limit=20 --json databaseId --jq '.[].databaseId'); do
+  if gh run view "$id" --log | grep -qE "$VERDICT_RE"; then RUN_ID="$id"; break; fi
+done
+[ -n "$RUN_ID" ] && gh run view "$RUN_ID" --log | grep -E "$VERDICT_RE|OVERALL:|VIOLATION:" || true
 ```
 
-- **If `REVIEW_COUNT` is absent or 0:** the review workflow did not run or did
-  not commit -- re-trigger from Step 7.
-- **If `REVIEW_COUNT >= 1`:** the review ran. Check the latest review workflow
-  log for `OVERALL: FAIL` to decide whether to fix anything before completing:
+**Do not trust the workflow conclusion alone.** The run can succeed while the
+item failed review. The verdict line for this item is the source of truth.
+The workflow counts only audited runs toward `review_count`.
 
-  ```bash
-  LAST_RUN=$(gh run list --workflow=research-review.yml --limit=1 --json databaseId --jq '.[0].databaseId')
-  gh run view "$LAST_RUN" --log | grep -E "OVERALL:|VIOLATION:" || true
-  ```
+Apply the first rule that matches:
 
-  **Do not trust the workflow conclusion alone.** On the second-pass auto-pass
-  path, the workflow can finish with a successful run conclusion while the log
-  still contains `OVERALL: FAIL` and concrete `VIOLATION:` lines. The log is
-  the source of truth for whether the item is actually clean.
-
-  - **OVERALL: PASS** (or `review_count >= 2`, which auto-passes): proceed to
-    Step 9.
-  - **OVERALL: FAIL and `review_count` is 1:** fix the flagged violations in
-    the item, apply the Step 6 self-review, then loop back to Step 7 to trigger
-    one final review pass. After that second pass the item will auto-pass
-    regardless.
+1. **`UNAUDITED`, or no verdict line for this item:** the item was not
+   reviewed. Do not complete it, whatever `review_count` says. If the cause is
+   in the item (it is incomplete), fix it and trigger Step 7 again. If the
+   cause is outside the item (the agent failed, a skill could not load, the
+   report was malformed, the run was cancelled or never started), or this is
+   the second unaudited run for this item, stop and open an issue.
+2. **`PASSED`, `Review cap ... reached`, or `review_count` is 2 or more:**
+   proceed to Step 9. A count of 2 means two audited reviews ran, and the cap
+   auto-passes the item.
+3. **`FAILED` and `review_count` is 0:** the workflow printed a verdict but
+   did not save the count (its push failed). Stop and open an issue.
+4. **`FAILED` and `review_count` is 1:** fix the flagged violations in the
+   item, apply the Step 6 self-review, then loop back to Step 7 to trigger one
+   final review pass. After that second pass the item will auto-pass
+   regardless.
 
 ### 9. Complete the item
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 # ---------------------------------------------------------------------------
@@ -128,12 +129,10 @@ def test_workflow_injects_item_path_into_prompt() -> None:
     )
 
 
-def test_workflow_checks_overall_fail_marker() -> None:
-    """The workflow must fail if the report contains 'OVERALL: FAIL'."""
+def test_workflow_checks_overall_marker() -> None:
+    """The workflow's verdict depends on the report's OVERALL line."""
     content = WORKFLOW_PATH.read_text(encoding="utf-8")
-    assert "OVERALL: FAIL" in content, (
-        "Workflow must grep for 'OVERALL: FAIL' to determine pass/fail"
-    )
+    assert "OVERALL: PASS" in content, "Workflow must document the OVERALL: PASS rule"
 
 
 def test_workflow_uses_shell_fail_fast() -> None:
@@ -347,3 +346,120 @@ def test_violation_lines_have_detail() -> None:
     for v in violations:
         detail = v.removeprefix("VIOLATION:").strip()
         assert len(detail) > 0, f"VIOLATION line has no detail: {v!r}"
+
+
+def test_prompt_fails_closed_when_a_skill_cannot_load() -> None:
+    """A missing skill gives CANNOT_AUDIT and OVERALL: FAIL, never a pass."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "CANNOT_AUDIT" in content
+    assert "SKILL_FILE_MISSING" not in content
+    assert "An item that\n  was not audited has not passed." in content
+
+
+def test_prompt_defines_item_incomplete_with_overall_line() -> None:
+    """An incomplete item still produces an OVERALL line the workflow can read."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "ITEM_INCOMPLETE" in content
+    assert "Always end the report with an `OVERALL:` line." in content
+
+
+def test_prompt_scopes_submodule_to_skill_files() -> None:
+    """Only SKILL.md files under .github/skills apply; the Skills repo's own agent files do not."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "Read only the `SKILL.md` files under `.github/skills/`." in content
+
+
+def test_workflow_uses_fail_closed_verdict_script() -> None:
+    """The workflow decides PASS/FAIL through scripts/review_verdict.sh."""
+    content = WORKFLOW_PATH.read_text(encoding="utf-8")
+    assert "scripts/review_verdict.sh /tmp/research-review-report.txt" in content
+
+
+VERDICT_SCRIPT = REPO_ROOT / "scripts" / "review_verdict.sh"
+
+
+def _verdict(tmp_path, report):
+    import subprocess
+
+    path = tmp_path / "report.txt"
+    if report is not None:
+        path.write_text(report, encoding="utf-8")
+    out = subprocess.run(
+        ["bash", str(VERDICT_SCRIPT), str(path)], capture_output=True, text=True, check=True
+    )
+    return out.stdout.strip()
+
+
+def _report(overall="PASS", **results):
+    checks = [
+        "citation-discipline",
+        "speculation-control",
+        "remove-ai-slop",
+        "peer-reviewer",
+        "logical-coherence-and-evidence-sufficiency",
+        "alternative-explanations",
+        "cross-item-integration",
+    ]
+    lines = ["REVIEW_TARGET: Research/in-progress/x.md"]
+    for name in checks:
+        indent = "  " if name in checks[4:] else ""
+        lines.append(f"{indent}{name}: {results.get(name.replace('-', '_'), 'PASS')}")
+    if overall is not None:
+        lines.append(f"OVERALL: {overall}")
+    return "\n".join(lines) + "\n"
+
+
+@pytest.mark.parametrize(
+    ("report", "expected"),
+    [
+        (_report(), "PASS"),
+        (_report().replace("\n", "\r\n"), "PASS"),
+        (_report() + "NOTE: review cap reached (2/2)\n", "PASS"),
+        (
+            _report("FAIL", remove_ai_slop="FAIL") + "  VIOLATION: citation-discipline: PASS\n",
+            "FAIL",
+        ),
+        (_report("PASS", alternative_explanations="FAIL"), "FAIL"),
+        (_report("FAIL"), "FAIL"),
+        (_report(None), "UNAUDITED"),
+        (_report() + "OVERALL: PASS\n", "UNAUDITED"),
+        (_report("FAIL", citation_discipline="CANNOT_AUDIT"), "UNAUDITED"),
+        (_report("PASS", citation_discipline="SKILL_FILE_MISSING"), "UNAUDITED"),
+        (_report("FAIL", speculation_control="ITEM_INCOMPLETE"), "UNAUDITED"),
+        (_report("PASS").replace("remove-ai-slop: PASS\n", ""), "UNAUDITED"),
+        (_report("SKIPPED"), "UNAUDITED"),
+        (_report().replace("OVERALL: PASS", "**OVERALL: PASS**"), "UNAUDITED"),
+        ("REVIEW_TARGET: x\nOVERALL: PASS\n", "UNAUDITED"),
+        (None, "UNAUDITED"),
+    ],
+)
+def test_review_verdict_script(tmp_path, report, expected) -> None:
+    """Only a final OVERALL: PASS with no unaudited check passes; anything else fails."""
+    assert _verdict(tmp_path, report) == expected
+
+
+def test_prompt_exempts_workflow_metadata() -> None:
+    """Prediction blocks and access notes are not flagged as unlabelled claims."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "`prediction:` / `refuter:` / `held:`" in content
+    assert "`Access note:` bullets are workflow metadata" in content
+
+
+def test_workflow_does_not_count_unaudited_reviews() -> None:
+    workflow = (REPO_ROOT / ".github" / "workflows" / "research-review.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "UNAUDITED" in workflow
+    default_branch = workflow.split("*)", 1)[1].split("esac", 1)[0]
+    assert "continue" in default_branch
+    after_case = workflow.split("esac", 1)[1]
+    assert "review_count" in after_case
+
+
+def test_step8_reads_the_items_verdict_line() -> None:
+    """Step 8 must see UNAUDITED runs, read the Step 7 run, and match its item."""
+    prompt = (REPO_ROOT / "research-prompt.md").read_text(encoding="utf-8")
+    step8 = prompt.split("### 8. Handle review outcome", 1)[1].split("### 9.", 1)[0]
+    assert 'gh run view "$RUN_ID"' in step8
+    assert "(PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>" in step8
+    assert "no verdict line for this item" in step8

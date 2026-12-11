@@ -17,7 +17,16 @@ Read the research item at path: `{{ITEM_PATH}}`
 ## Review Process
 
 Read `.github/skills/research-reviewer/SKILL.md` for the full orchestration
-instructions. Apply each check in **audit-only** mode -- report violations; do
+instructions. The skill files define the checks. This prompt adds only this
+repository's conventions, which hold whatever a skill says: the scope notes,
+the rule that every claim carries a label, the metadata exemptions below, the
+report format and its file path, and the `CANNOT_AUDIT`, `ITEM_INCOMPLETE` and
+`OVERALL` rules in Output. Where a summary below differs from a skill's
+current text on anything else, follow the skill.
+
+Read only the `SKILL.md` files under `.github/skills/`. The submodule's `AGENTS.md`,
+`CLAUDE.md`, `.claude/`, `.github/` and `work/` belong to the Skills repository
+and do not apply here. Apply each check in **audit-only** mode -- report violations; do
 not rewrite or edit the item.
 
 Before starting any checks: read the entire item from top to bottom so you
@@ -27,21 +36,29 @@ After completing all four checks, review your own analysis once for
 consistency -- ask yourself whether each flagged item is a genuine problem or a
 preference. Only then write the report.
 
+**Metadata exemptions:** fenced `prediction:` / `refuter:` / `held:` blocks in
+`### §2 Investigation` and `Access note:` bullets are workflow metadata. Do not
+flag them under any step: they are not claims and need no label or source.
+
 ### Step 1 -- citation-discipline
 
 Read `.github/skills/citation-discipline/SKILL.md` for the full criteria.
 
 Check the research item for:
 
-- Factual claims that lack a `[fact]`, `[inference]`, or `[assumption]` label
-  and a corresponding source.
+- Claims in `## Research Skill Output` or `## Findings` that lack a `[fact]`,
+  `[inference]`, or `[assumption]` label, and `[fact]` claims with no
+  corresponding source. This repository labels every claim, so the skill's
+  common-knowledge exemption does not apply here.
 - Sourced claims where the citation does not directly support what is asserted.
 - Vague quantifiers ("many", "most", "significant") used without sourcing.
 - Acronyms or initialisms used without expansion on first occurrence.
 - Domain terms used without a link to an authoritative definition.
 
-If the `## Research Skill Output` or `## Findings` sections are empty or marked
-"TBD", that is acceptable -- do not flag a stub as a citation violation.
+If `### Key Findings` is empty or marked "TBD", the item is not ready for
+review: do not audit it. Write every skill line as `ITEM_INCOMPLETE` and set
+`OVERALL: FAIL` (see Output). Other empty sections are not citation
+violations.
 
 **Scope note:** Apply full citation-discipline to `## Research Skill Output`
 and `## Findings`. In the `## Context` section, flag only hard factual claims
@@ -55,9 +72,11 @@ Read `.github/skills/speculation-control/SKILL.md` for the full criteria.
 
 Check the research item for:
 
-- Speculative statements that are not prefixed with `Speculation:` or
-  `Hypothesis:`.
-- Opinions or subjective judgments that are not labeled `Opinion:`.
+- Labels follow the Epistemic Labels table in the skill. Flag a speculative
+  statement without `Speculation:`, a hypothesis without `Hypothesis:` and the
+  test that would refute it, and a subjective judgment without `Opinion:`.
+- Flag `Speculation:` or `Opinion:` where the item's research question did not
+  invite speculation or opinion.
 - Overconfident language ("clearly", "obviously", "undeniably") unsupported by
   evidence.
 - Evidentiary gaps filled with invented or assumed detail presented as fact.
@@ -169,8 +188,13 @@ Rules:
 - Set `OVERALL: PASS` only if **all four** skills passed; otherwise set
   `OVERALL: FAIL`.
 - If a skill file is missing (submodule not initialised), write
-  `SKILL_FILE_MISSING` as the result and treat it as `PASS` for the overall
-  calculation -- the check cannot be applied without its definition.
+  `CANNOT_AUDIT` as that skill's result and set `OVERALL: FAIL`. An item that
+  was not audited has not passed.
+- If the item is incomplete (see Step 1), write `ITEM_INCOMPLETE` on every
+  skill line and the three `peer-reviewer` sub-check lines, and set
+  `OVERALL: FAIL`.
+- Always end the report with an `OVERALL:` line. A report without one is
+  treated as a failed review.
 - Write the report to `/tmp/research-review-report.txt` and nothing else.
 - Do **not** modify the research item or any other repository file.
 - Do **not** run `git commit` or `git push`.

@@ -21,7 +21,7 @@ versions: []       # entries: {version: "1.0", sha: "<commit-hash>", changed: YY
 
 ## Research Question
 
-State the specific, answerable question this research addresses. Avoid vague topics; prefer "What is the best X for Y given Z constraints?" over "Investigate X."
+State the specific, answerable question this research addresses. Avoid vague topics such as "Investigate X". Name the thing studied, the purpose, the constraints, and what would count as an answer. Use "Which X best meets <criterion> for Y given Z?" only when there is a choice to make, and name the criterion; otherwise ask what is true or how something works.
 
 ## Scope
 
@@ -75,7 +75,7 @@ Approach sub-questions broken into atomic questions — each answerable with a s
 
 ### §2 Investigation
 
-Evidence gathered per atomic question. Label each claim: **[fact]**, **[inference]**, or **[assumption]** with source.
+Evidence gathered per atomic question. Start each question with a fenced `prediction:` / `refuter:` / `held:` block (see research-prompt.md Step 2). Label each claim: **[fact]**, **[inference]**, or **[assumption]** with source.
 
 -
 

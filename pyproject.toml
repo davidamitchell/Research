@@ -38,6 +38,10 @@ packages = ["src"]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.format]
+# Research items are prose; their code blocks are quoted examples, not repo code.
+exclude = ["Research/**"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
 ignore = ["E501"]

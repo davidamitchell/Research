@@ -343,20 +343,26 @@ def _pick_context(item: ResearchItem, path: Path, root: Path) -> dict:  # type: 
     elif status == "reviewing":
         if review_count == 0:
             action = (
-                "Begin at **Step 7** — status is `reviewing` but `review_count` "
-                "is 0. The review workflow was not triggered. Trigger it now."
+                "Begin at **Step 8** — status is `reviewing` but `review_count` "
+                "is 0: no audited review has run. Read the verdict line for this "
+                "item (Step 8) and apply its rules before re-triggering."
             )
         elif review_count == 1:
             action = (
-                "Begin at **Step 8** — one review pass has run. Check the latest "
-                "review workflow log for `OVERALL` result. If `PASS`, proceed to "
-                "Step 9. If `FAIL`, fix violations and re-trigger."
+                "Begin at **Step 8** — one audited review pass has run. Read "
+                "the newest verdict line for this item (Step 8). If "
+                "`PASSED`, proceed to Step 9. If `FAILED`, fix the violations "
+                "and re-trigger. If `UNAUDITED` or no verdict line, do not "
+                "complete; follow Step 8 rule 1."
             )
         else:
             action = (
-                f"Begin at **Step 9** — `review_count` is {review_count} (≥ 2), "
-                f"auto-passes. Run `python -m src.main research complete "
-                f"{path.name}` and proceed with Steps 10\u201312."
+                f"Begin at **Step 8** — `review_count` is {review_count} (≥ 2). "
+                f"The workflow counts only audited passes, so two reviews ran "
+                f"and the cap auto-passes unless the newest verdict for this "
+                f"item is `UNAUDITED` (Step 8 rule 1). Otherwise run "
+                f"`python -m src.main research complete {path.name}` and "
+                f"proceed with Steps 10\u201312."
             )
     else:
         action = (
