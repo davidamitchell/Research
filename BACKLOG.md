@@ -693,9 +693,9 @@ The research loop runs a monologue, not a dialogue. STORM's simulated expert con
 
 ## W-0040
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -712,6 +712,10 @@ Tests cover: template field presence, script output schema, promotion threshold 
 ### Context
 
 ~280 instances of gap/risk language exist across completed items but all are inside body text — none are structured data. There is no mechanism to turn "outstanding question X" into a backlog item, and no way to query the gap corpus. This is the biggest structural gap in the research system. The Knowledge Explorer pattern (structured gap register with automatic promotion) is the design to follow. Lightweight: YAML list in frontmatter + a Python aggregator script.
+
+### Notes
+
+- 2026-12-12: Done. (a) `gaps: []` in `Research/_template.md`. (b) `scripts/aggregate_gaps.py` writes `state/gap_registry.json`; near-identical means equal after lowercasing, removing punctuation and collapsing whitespace (no fuzzy threshold), and an item repeating a gap counts once. (c) Step 2 §6 tells the agent to write 1–5 gaps. (d) Promotion at 3 items; the gap check runs in the Pre-Selected Item section because sessions start at the step their Action names, not at Step 1. Tests: `tests/test_aggregate_gaps.py`, `test_prompt_writes_gaps_and_checks_gap_registry`. The 480 existing completed items were not backfilled, so the registry starts empty and fills only from new items.
 
 ---
 

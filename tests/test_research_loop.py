@@ -249,6 +249,17 @@ def test_prompt_has_arxiv_anchor_claim_verification() -> None:
     assert "A missing tool is never a reason to downgrade" in step2
 
 
+def test_prompt_writes_gaps_and_checks_gap_registry() -> None:
+    """The prompt must fill gaps: after §6 and promote registry gaps (W-0040)."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    synthesis = content.split("**§6 Synthesis:**", 1)[1].split("**§7", 1)[0]
+    assert "`gaps:`" in synthesis
+    preselected = content.split("## Pre-Selected Item", 1)[1].split("## Steps", 1)[0]
+    assert "scripts/aggregate_gaps.py" in preselected
+    assert "state/gap_registry.json" in preselected
+    assert '"promote": true' in preselected
+
+
 def test_prompt_instructs_single_item_only() -> None:
     """The prompt must instruct the agent to process exactly one item per session."""
     content = PROMPT_PATH.read_text(encoding="utf-8")

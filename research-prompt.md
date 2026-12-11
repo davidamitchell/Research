@@ -16,6 +16,15 @@ Work on this item only:
 Begin exactly at the step indicated in the **Action** line above. Do not
 re-run earlier steps unless the Action explicitly says to.
 
+**Gap check (every session, before that step):** run
+`python scripts/aggregate_gaps.py` and read `state/gap_registry.json`. For each
+gap with `"promote": true`, search `Research/backlog/`, `Research/in-progress/`
+and `Research/completed/` for an item that already asks that question. If none
+does, create one in `Research/backlog/` from `Research/_template.md`, following
+the rules for new backlog items, and list the raising items' slugs in its
+`related:` field. Commit `state/gap_registry.json` and any new items with the
+session's work.
+
 ---
 
 ## Steps
@@ -184,6 +193,12 @@ insights. Write into `### §5 Depth and Breadth Expansion`.
 
 **§6 Synthesis:** Produce the structured synthesis output and write it into
 `### §6 Synthesis` in the Research Skill Output section.
+
+Then extract 1–5 open questions this research could not answer (from Risks,
+Gaps, and Uncertainties and Open Questions) and write them as short strings
+into the item's `gaps:` frontmatter list. Write each as a self-contained
+question, so the same gap raised by another item reads the same way.
+`scripts/aggregate_gaps.py` counts them across completed items.
 
 **§7 Recursive Review:** Validate that every section is justified, all threads
 synthesised, every claim sourced or labelled, all uncertainties explicit.
