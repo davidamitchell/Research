@@ -390,18 +390,43 @@ def _verdict(tmp_path, report):
     return out.stdout.strip()
 
 
+def _report(overall="PASS", **results):
+    checks = [
+        "citation-discipline",
+        "speculation-control",
+        "remove-ai-slop",
+        "peer-reviewer",
+        "logical-coherence-and-evidence-sufficiency",
+        "alternative-explanations",
+        "cross-item-integration",
+    ]
+    lines = ["REVIEW_TARGET: Research/in-progress/x.md"]
+    for name in checks:
+        indent = "  " if name in checks[4:] else ""
+        lines.append(f"{indent}{name}: {results.get(name.replace('-', '_'), 'PASS')}")
+    if overall is not None:
+        lines.append(f"OVERALL: {overall}")
+    return "\n".join(lines) + "\n"
+
+
 @pytest.mark.parametrize(
     ("report", "expected"),
     [
-        ("REVIEW_TARGET: x\nOVERALL: PASS\n", "PASS"),
-        ("REVIEW_TARGET: x\nOVERALL: PASS\r\nNOTE: cap\n", "PASS"),
-        ("REVIEW_TARGET: x\nOVERALL: FAIL\n", "FAIL"),
-        ("REVIEW_TARGET: x\ncitation-discipline: PASS\n", "UNAUDITED"),
-        ("OVERALL: FAIL\nOVERALL: PASS\n", "PASS"),
-        ("OVERALL: PASS\nOVERALL: FAIL\n", "FAIL"),
-        ("citation-discipline: CANNOT_AUDIT\nOVERALL: PASS\n", "UNAUDITED"),
-        ("citation-discipline: ITEM_INCOMPLETE\nOVERALL: FAIL\n", "UNAUDITED"),
-        ("**OVERALL: PASS**\n", "UNAUDITED"),
+        (_report(), "PASS"),
+        (_report().replace("\n", "\r\n"), "PASS"),
+        (_report() + "NOTE: review cap reached (2/2)\n", "PASS"),
+        (_report("FAIL", remove_ai_slop="FAIL") + "  VIOLATION: citation-discipline: PASS\n", "FAIL"),
+        (_report("PASS", alternative_explanations="FAIL"), "FAIL"),
+        (_report("FAIL"), "FAIL"),
+        (_report(None), "UNAUDITED"),
+        (_report() + "OVERALL: PASS\n", "UNAUDITED"),
+        (_report("FAIL", citation_discipline="CANNOT_AUDIT"), "UNAUDITED"),
+        (_report("PASS", citation_discipline="SKILL_FILE_MISSING"), "UNAUDITED"),
+        (_report("FAIL", speculation_control="ITEM_INCOMPLETE"), "UNAUDITED"),
+        (_report("PASS").replace("remove-ai-slop: PASS\n", ""), "UNAUDITED"),
+        (_report("SKIPPED"), "UNAUDITED"),
+        (_report().replace("OVERALL: PASS", "**OVERALL: PASS**"), "UNAUDITED"),
+        ("REVIEW_TARGET: x\nOVERALL: PASS\n", "UNAUDITED"),
         (None, "UNAUDITED"),
     ],
 )
@@ -424,3 +449,12 @@ def test_workflow_does_not_count_unaudited_reviews() -> None:
     assert "continue" in default_branch
     after_case = workflow.split("esac", 1)[1]
     assert "review_count" in after_case
+
+
+def test_step8_reads_the_items_verdict_line() -> None:
+    """Step 8 must see UNAUDITED runs, read the Step 7 run, and match its item."""
+    prompt = (REPO_ROOT / "research-prompt.md").read_text(encoding="utf-8")
+    step8 = prompt.split("### 8. Handle review outcome", 1)[1].split("### 9.", 1)[0]
+    assert 'gh run view "$RUN_ID"' in step8
+    assert "(PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>" in step8
+    assert "no verdict line for this item" in step8
