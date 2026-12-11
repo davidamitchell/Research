@@ -2,6 +2,8 @@
 
 For AI coding agents working on this repository.
 
+**Setup before any work:** run `make dev-install` and `git submodule update --init .github/skills`. The dev container and `copilot-setup-steps.yml` do this automatically; Claude Code on the web and any other agent must run both commands first.
+
 > **Quick Reference — most frequently missed rules:**
 > 1. Every session ends with a Mini-Retro in `progress/YYYY-MM-DD-{slug}.md` — not optional.
 > 2. Expand ALL acronyms on first use in research items: `Full Name (ABBR)`. This is the #1 cause of review failures.

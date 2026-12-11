@@ -55,9 +55,9 @@ Python project tooling defined in `pyproject.toml` as the single source of truth
 
 ## W-0004
 
-status: open
+status: done
 created: 2026-02-27
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -66,6 +66,8 @@ updated: 2026-03-28
 ### Notes
 
 `.devcontainer/devcontainer.json` is absent — confirmed 2026-03-28. W-0004 was incorrectly marked done. Reopened. See W-0036 for the full environment consistency work that will deliver this.
+
+2026-12-12: Done. `.devcontainer/devcontainer.json`, `Makefile` and `.env.example` are present; the dev container now runs `make dev-install`, initialises `.github/skills` and copies `.env.example` on creation (W-0036). Not run in a Codespace from here.
 
 ---
 
@@ -583,9 +585,9 @@ All three share the goal of making the research corpus navigable, connected, and
 
 ## W-0035
 
-status: open
+status: done
 created: 2026-03-28
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -600,13 +602,17 @@ Findings stored in `Research/completed/2026-03-28-agent-instruction-loading.md`.
 
 ADR-0006 removed `AGENTS.md` on the assumption that `.github/copilot-instructions.md` was sufficient for all agents. If either the Copilot coding agent or Claude iOS requires `AGENTS.md` to locate instructions reliably, that assumption is wrong. The research item `Research/backlog/2026-03-28-agent-instruction-loading-and-skills-access.md` investigates this.
 
+### Notes
+
+2026-12-12: Done before this check. Findings are in `Research/completed/2026-03-28-agent-instruction-loading-and-skills-access.md` (a different filename from the one this Outcome names); ADR-0006 stands.
+
 ---
 
 ## W-0036
 
-status: open
+status: done
 created: 2026-03-28
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -618,13 +624,17 @@ Three agent entry points exist: (1) Copilot coding agent via assigned GitHub iss
 
 Blocked on W-0035 (need to know what each agent reads before specifying what to write).
 
+### Notes
+
+2026-12-12: Done. Dev container `postCreateCommand` is `make dev-install && git submodule update --init .github/skills && cp -n .env.example .env`; `copilot-setup-steps.yml` checks out pinned submodules and now sets up Python 3.11 and runs `make dev-install`; `.github/copilot-instructions.md` opens with the two setup commands for agents without a container; `research-loop.yml` installs with `make dev-install` instead of its own pip line. `make check` passes; pytest 652 passed, 1 failed only because TAVILY_API_KEY is unset here.
+
 ---
 
 ## W-0037
 
-status: open
+status: done
 created: 2026-03-28
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -638,6 +648,10 @@ Findings stored in `Research/completed/2026-03-28-agent-env-setup-schema.md`. Di
 ### Context
 
 Before writing `.devcontainer/devcontainer.json` and `copilot-setup-steps.yml`, the schema and runtime behaviour of each must be verified. The research item `Research/backlog/2026-03-28-environment-setup-consistency.md` covers this as Q1–Q3.
+
+### Notes
+
+2026-12-12: Done before this check. Findings are in `Research/completed/2026-03-28-environment-setup-consistency.md` (a different filename from the one this Outcome names), which answers all three questions.
 
 ---
 
@@ -1324,9 +1338,9 @@ W-0051 (synthesis workflow) and W-0052 (authoring workflow) exist but have never
 
 ## W-0069
 
-status: ready
+status: done
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1340,6 +1354,10 @@ All completed research items carry an `ai_themes` frontmatter field drawn from t
 ### Context
 
 `src/pipeline/_gemini.py` implements the Gemini client factory, adaptive rate limiter (`_RateLimiter`), and model cascade (`_ModelCascade`) ported from `davidamitchell/Latest-developments-`. `scripts/enrich_items.py` adds `ai_themes` to completed items idempotently. The branch has 47 passing unit tests, a clean ruff check, ADR-0015, and the `GEMINI_API_KEY` secret is confirmed present in the repository. This is the prerequisite for W-0070 and W-0061.
+
+### Notes
+
+2026-12-12: Done before this check. The enrichment code (`src/pipeline/_gemini.py`, `scripts/enrich_items.py`, `.github/workflows/enrich-items.yml`) is on `main`; the backfill ran five times on 2026-05-23, all successful. The field was later renamed from `ai_themes` to `themes` (the script still reads the legacy name), and 480 of 480 completed items carry `themes:`. CI on `main` is green.
 
 ---
 
@@ -1743,9 +1761,9 @@ Identified 2026-05-29 during search consistency audit. A user searching for `"ar
 
 ## W-0085
 
-status: open
+status: done
 created: 2026-08-21
-updated: 2026-08-21
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1759,3 +1777,7 @@ The fix requires:
 ### Context
 
 Identified 2026-08-21 while researching `2026-08-20-flat-vector-rag-context-collision`, which cites the same Belief-R paper and needed to verify its venue directly against the ACL Anthology and arXiv pages before use.
+
+### Notes
+
+2026-12-12: Done before this check. The older item no longer says "EACL 2023"; it cites Wilie et al. (2024) with the arXiv link.
