@@ -415,7 +415,10 @@ def _report(overall="PASS", **results):
         (_report(), "PASS"),
         (_report().replace("\n", "\r\n"), "PASS"),
         (_report() + "NOTE: review cap reached (2/2)\n", "PASS"),
-        (_report("FAIL", remove_ai_slop="FAIL") + "  VIOLATION: citation-discipline: PASS\n", "FAIL"),
+        (
+            _report("FAIL", remove_ai_slop="FAIL") + "  VIOLATION: citation-discipline: PASS\n",
+            "FAIL",
+        ),
         (_report("PASS", alternative_explanations="FAIL"), "FAIL"),
         (_report("FAIL"), "FAIL"),
         (_report(None), "UNAUDITED"),
@@ -443,7 +446,9 @@ def test_prompt_exempts_workflow_metadata() -> None:
 
 
 def test_workflow_does_not_count_unaudited_reviews() -> None:
-    workflow = (REPO_ROOT / ".github" / "workflows" / "research-review.yml").read_text(encoding="utf-8")
+    workflow = (REPO_ROOT / ".github" / "workflows" / "research-review.yml").read_text(
+        encoding="utf-8"
+    )
     assert "UNAUDITED" in workflow
     default_branch = workflow.split("*)", 1)[1].split("esac", 1)[0]
     assert "continue" in default_branch
