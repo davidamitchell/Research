@@ -343,8 +343,10 @@ def _pick_context(item: ResearchItem, path: Path, root: Path) -> dict:  # type: 
     elif status == "reviewing":
         if review_count == 0:
             action = (
-                "Begin at **Step 7** — status is `reviewing` but `review_count` "
-                "is 0. The review workflow was not triggered. Trigger it now."
+                "Begin at **Step 8** — status is `reviewing` but `review_count` "
+                "is 0: no audited review has run. Read the verdict line for this "
+                "item in the latest review run before re-triggering; if it is "
+                "`UNAUDITED`, follow Step 8 rule 1."
             )
         elif review_count == 1:
             action = (

@@ -771,41 +771,36 @@ back to the file):
 git pull --rebase origin main
 ```
 
-Read the `review_count` field from the item's YAML frontmatter:
+Read the `review_count` field from the item's YAML frontmatter, then the
+verdict the workflow printed for this item in the run you triggered in Step 7
+(in a resumed session where `RUN_ID` is not set, set it with the Step 7
+query):
 
 ```bash
 REVIEW_COUNT=$(grep -m1 '^review_count:' Research/in-progress/<filename> | awk '{print $2}')
+gh run view "$RUN_ID" --log \
+  | grep -E "Research quality review (PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>|Review cap .* reached for: Research/in-progress/<filename>|OVERALL:|VIOLATION:" || true
 ```
 
-- **If `REVIEW_COUNT` is absent or 0:** the review workflow did not run or did
-  not commit -- re-trigger from Step 7.
-- **If `REVIEW_COUNT >= 1`:** a review ran. Read the verdict the workflow
-  printed for this item in the run you triggered in Step 7 (in a resumed
-  session where `RUN_ID` is not set, set it with the Step 7 query):
+**Do not trust the workflow conclusion alone.** The run can succeed while the
+item failed review. The verdict line for this item is the source of truth.
+The workflow counts only audited runs toward `review_count`.
 
-  ```bash
-  gh run view "$RUN_ID" --log \
-    | grep -E "Research quality review (PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>|Review cap .* reached for: Research/in-progress/<filename>|OVERALL:|VIOLATION:" || true
-  ```
+Apply the first rule that matches:
 
-  **Do not trust the workflow conclusion alone.** The run can succeed while
-  the item failed review. The verdict line for this item is the source of
-  truth.
-
-  - **`PASSED`, `Review cap ... reached`, or `review_count` is 2 or more:**
-    proceed to Step 9. The workflow counts only audited runs, so a count of 2
-    means two audited reviews ran and the cap auto-passes the item.
-  - **`UNAUDITED`, or no verdict line for this item:** the item was not
-    reviewed. Do not complete it. The workflow does not count an unaudited
-    run toward `review_count`, so the cap cannot auto-pass it. If the cause
-    is in the item (it is incomplete), fix it and trigger Step 7 again. If the
-    cause is outside the item (the agent failed, a skill could not load, the
-    report was malformed), or the same cause gives `UNAUDITED` a second time,
-    stop and open an issue.
-  - **`FAILED` and `review_count` is 1:** fix the flagged violations in
-    the item, apply the Step 6 self-review, then loop back to Step 7 to trigger
-    one final review pass. After that second pass the item will auto-pass
-    regardless.
+1. **`UNAUDITED`, or no verdict line for this item:** the item was not
+   reviewed. Do not complete it, whatever `review_count` says. If the cause is
+   in the item (it is incomplete), fix it and trigger Step 7 again. If the
+   cause is outside the item (the agent failed, a skill could not load, the
+   report was malformed, the run was cancelled or never started), or this is
+   the second unaudited run for this item, stop and open an issue.
+2. **`PASSED`, `Review cap ... reached`, or `review_count` is 2 or more:**
+   proceed to Step 9. A count of 2 means two audited reviews ran, and the cap
+   auto-passes the item.
+3. **`FAILED` and `review_count` is 1:** fix the flagged violations in the
+   item, apply the Step 6 self-review, then loop back to Step 7 to trigger one
+   final review pass. After that second pass the item will auto-pass
+   regardless.
 
 ### 9. Complete the item
 
