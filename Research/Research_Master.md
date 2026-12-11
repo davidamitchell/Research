@@ -1,9 +1,10 @@
 # Research Master Document
 
-Generated on: 2026-11-28 11:16 UTC
+Generated on: 2026-12-11 01:09 UTC
 
 ## Table of Contents
 
+* [Continuous self-improvement of agent harnesses and addressable content](#2026-12-08-continuous-harness-addressable-self-improvement-md)
 * [Generative AI output and organizational value](#2026-11-28-generative-ai-output-organizational-value-md)
 * [Generative AI and common ground in organizations](#2026-11-28-generative-ai-common-ground-md)
 * [Generative AI, cognitive labor and coordination](#2026-11-28-generative-ai-cognitive-labor-coordination-md)
@@ -480,6 +481,79 @@ Generated on: 2026-11-28 11:16 UTC
 * [Interface and delivery: how to surface research outputs](#2026-02-27-interface-and-delivery-md)
 * [Information synthesis: non-lossy compression, entropy, and information theory](#2026-02-27-information-synthesis-entropy-md)
 * [Indexing and tracking method for research content](#2026-02-27-indexing-and-tracking-method-md)
+
+---
+
+<a id="2026-12-08-continuous-harness-addressable-self-improvement-md"></a>
+
+## Continuous self-improvement of agent harnesses and addressable content
+
+**Origin:** https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-12-08-continuous-harness-addressable-self-improvement.md
+
+## Research Question
+
+Which continuous improvement techniques for agent harnesses and addressable content most effectively and practically improve interaction quality and reliability for a practitioner who cannot change model weights and works mainly through chat, GitHub, and declarative files?
+
+## Findings
+
+### Executive Summary
+
+The best-supported technique is a gated edit loop: log failures, propose one small change to a versioned declarative file, test it on a fixed reference set that includes held-out cases, and keep or revert it. [inference; source: https://arxiv.org/abs/2606.09498; https://arxiv.org/abs/2611.22299] Published automated versions of this loop report held-out gains on coding benchmarks, but none was tested in a chat-and-GitHub-only setting. [inference; source: https://arxiv.org/abs/2606.09498] Adding instructions without measurement can raise cost with no benefit. [fact; source: https://arxiv.org/abs/2602.11988] Evidence for improving content-quality rules such as source filters is absent from the sources reviewed. [inference; source: https://github.com/davidamitchell/Research/issues/700]
+
+### Key Findings
+
+1. Gated self-improvement loops that accept a harness edit only after regression testing reported held-out pass-rate gains in all nine tested model and benchmark combinations, with relative gains of up to 132 percent. ([fact]; medium confidence; source: https://arxiv.org/abs/2606.09498)
+2. Modular, validated harness updates outperformed prompt reflection and full-harness rewrites on SWE-bench Lite at lower token cost, which supports small reversible edits over wholesale rewrites. ([fact]; medium confidence; source: https://arxiv.org/abs/2611.22299)
+3. LangChain raised its coding agent from 52.8 to 66.5 on Terminal Bench 2.0 by changing only the system prompt, tools, and middleware using trace analysis, but this is a single vendor demonstration. ([fact]; medium confidence; source: https://blog.langchain.com/improving-deep-agents-with-harness-engineering/)
+4. Repository context files did not generally improve task success and raised inference cost by over 20 percent on average in an independent evaluation, so instruction additions should be treated as changes that need measurement. ([fact]; medium confidence; source: https://arxiv.org/abs/2602.11988)
+5. Progressive disclosure keeps skill metadata small and loads full instructions on demand, and Anthropic advises building skills only after evaluation reveals specific capability gaps. ([fact]; medium confidence; source: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)
+6. Skill libraries degrade as they grow, with reported retrieval precision falling from 29.6 to 3.3 percent between 5 and 100 skills, so pruning is a necessary part of the loop. ([inference]; low confidence; source: https://www.llms.blog/posts/how-agent-skills-work)
+7. Prompt bloat, benchmark gaming, and evaluator tampering are named recurring failure modes of self-modifying harnesses, and the proposed defence is validation gates with a held-out split the proposer cannot see. ([fact]; medium confidence; source: https://arxiv.org/abs/2611.22299; https://ar5iv.labs.arxiv.org/html/2606.09498)
+8. A manual version of the loop using issues, pull requests, and a saved reference task set is a plausible adaptation for chat-and-GitHub practitioners, but no reviewed source measures it. ([inference]; low confidence; source: https://blog.langchain.com/improving-deep-agents-with-harness-engineering/; https://arxiv.org/abs/2606.09498)
+9. No reviewed source measures an improvement loop for source filters, quality thresholds, or author and site exclusions, so recommendations for that layer rest on analogy to the declarative-file loop. ([inference]; low confidence; source: https://arxiv.org/abs/2611.22299)
+10. Agent memory promotion is mostly heuristic and weakly validated, and repository-scoped, citation-validated memory is the most auditable reviewed option for GitHub users. ([inference]; medium confidence; source: https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-07-20-episodic-semantic-consolidation-agents.md; https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-07-20-privacy-preserving-agent-long-term-memory.md)
+
+### Evidence Map
+
+| Claim | Source | Confidence | Notes |
+|---|---|---|---|
+| [fact] Gated loops gave held-out gains in nine combinations | https://arxiv.org/abs/2606.09498 | medium | single paper |
+| [fact] Modular validated updates beat full rewrites | https://arxiv.org/abs/2611.22299 | medium | SWE-bench Lite |
+| [fact] LangChain 52.8 to 66.5 | https://blog.langchain.com/improving-deep-agents-with-harness-engineering/ | medium | vendor |
+| [fact] Context files do not generally help, cost over 20% more | https://arxiv.org/abs/2602.11988 | medium | coding tasks |
+| [fact] Progressive disclosure design | https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills | medium | vendor |
+| [inference] Skill pools need pruning | https://www.llms.blog/posts/how-agent-skills-work | low | secondary |
+| [fact] Named failure modes and validation gates | https://arxiv.org/abs/2611.22299; https://ar5iv.labs.arxiv.org/html/2606.09498 | medium | related authors differ |
+| [inference] Manual gate adaptation | https://blog.langchain.com/improving-deep-agents-with-harness-engineering/; https://arxiv.org/abs/2606.09498 | low | untested |
+| [inference] No evidence for content-rule loops | https://arxiv.org/abs/2611.22299 | low | absence |
+| [inference] Memory promotion weak; scoped memory auditable | https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-07-20-episodic-semantic-consolidation-agents.md; https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-07-20-privacy-preserving-agent-long-term-memory.md | medium | repository items |
+
+### Assumptions
+
+The practitioner can maintain a small saved reference task set and re-run it by hand after each change. [assumption; source: https://github.com/davidamitchell/Research/issues/700] This is reasonable because the cited gated loops need only a fixed split and an accept-or-revert decision, not automation. [assumption; source: https://arxiv.org/abs/2606.09498]
+
+Benchmark gains on coding agents give directional guidance for chat and declarative-file workflows. [assumption; source: https://arxiv.org/abs/2611.22299] The justification is that the framework treats prompts, memory, and verification as editable components alike. [assumption; source: https://arxiv.org/abs/2611.22299]
+
+### Analysis
+
+The strongest and most transferable evidence concerns the gate, not the automation. [inference; source: https://arxiv.org/abs/2606.09498; https://arxiv.org/abs/2611.22299] The AGENTS.md study is a counterweight to the optimistic harness papers, since it shows that instruction additions can cost more than they return. [inference; source: https://arxiv.org/abs/2602.11988] A rival remedy is to keep adding rules and rely on stronger models; the cost evidence argues against that default, though it was measured on coding tasks only. [inference; source: https://arxiv.org/abs/2602.11988]
+
+A practical cadence follows as an inference: review failure logs weekly, make at most one small change per pull request, re-run the saved reference set before merging, and prune rules and skills that no failure cites. [inference; source: https://arxiv.org/abs/2611.22299; https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills] Revert via the version history when the reference set regresses. [inference; source: https://arxiv.org/abs/2606.09498]
+
+### Risks, Gaps, and Uncertainties
+
+- Most gains come from benchmark settings with sandboxes and open-weight models. [inference; source: https://arxiv.org/abs/2606.09498]
+- The AlphaSignal figures are secondary and some were measured on the evolution set. [fact; source: https://www.linkedin.com/pulse/10-layers-self-improving-harness-stack-alphasignal-nvzme]
+- The Lilian Weng post cited by the Awesome list was not reviewed directly. [assumption; source: https://github.com/leezythu/Awesome-Harness-Self-Improvement]
+- Evidence on content-quality rule loops is absent from the sources reviewed. [inference; source: https://github.com/davidamitchell/Research/issues/700]
+
+### Open Questions
+
+- Does a hand-run reference-set gate reproduce automated gains?
+- What reference-set size suffices for a single practitioner?
+- How should content exclusion lists be validated?
+
+---
 
 ---
 
