@@ -534,6 +534,27 @@ def test_extract_citation_label_single_author() -> None:
     assert label == "Brooks (1975)"
 
 
+def test_extract_citation_label_two_authors() -> None:
+    """'A and B (YYYY) Title' keeps both surnames (inline-citation two-author rule)."""
+    label = _extract_citation_label("Smith and Jones (2021) A Title", "https://example.com/x")
+    assert label == "Smith and Jones (2021)"
+
+
+def test_extract_citation_label_two_authors_ampersand() -> None:
+    """'A & B (YYYY)' is rendered with 'and'."""
+    label = _extract_citation_label("Smith & Jones (2021). A Title", "https://example.com/x")
+    assert label == "Smith and Jones (2021)"
+
+
+def test_extract_citation_label_three_authors_listed() -> None:
+    """'A, B and C (YYYY)' becomes 'A et al. (YYYY)', not the last surname."""
+    label = _extract_citation_label(
+        "Brynjolfsson, Li and Raymond (2023) Generative AI at Work",
+        "https://www.nber.org/papers/w31161",
+    )
+    assert label == "Brynjolfsson et al. (2023)"
+
+
 def test_extract_citation_label_org_no_year() -> None:
     """Display name without a year falls back to capitalised domain + (n.d.)."""
     label = _extract_citation_label("Promptfoo CI/CD docs", "https://www.promptfoo.dev/docs/ci-cd/")

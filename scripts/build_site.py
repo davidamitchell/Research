@@ -2249,6 +2249,8 @@ def _extract_citation_label(display_name: str, url: str) -> str:
     - ``"Friston, K. et al. (2022). Title"``             → ``Friston et al. (2022)``
     - ``"Seth, A.K. (2021). Title"``                     → ``Seth (2021)``
     - ``"Adams et al. (2023). Title"``                   → ``Adams et al. (2023)``
+    - ``"Smith and Jones (2021) Title"``                 → ``Smith and Jones (2021)``
+    - ``"Brynjolfsson, Li and Raymond (2023) Title"``    → ``Brynjolfsson et al. (2023)``
     - ``"RAPTOR (2024)"`` / ``"Brooks (1975)"``          → ``RAPTOR (2024)``
     - ``"Bank for International Settlements (BIS): …"``  → ``BIS (year or n.d.)``
     - ``"IAASB: Technology papers (2023–2025)"``         → ``IAASB (2023)``
@@ -2284,6 +2286,15 @@ def _extract_citation_label(display_name: str, url: str) -> str:
     m = re.match(r"([A-Z][A-Za-zÀ-ÿ\-]+)\s+et\s+al\.?\s*\((\d{4})\)", name)
     if m:
         return f"{m.group(1)} et al. ({m.group(2)})"
+
+    # ── 5b. Listed authors at start: "A and B (YYYY)", "A & B (YYYY)", "A, B and C (YYYY)"
+    #   Two authors keep both surnames; three or more become "A et al." (inline-citation rule).
+    surname = r"[A-Z][A-Za-zÀ-ÿ\-']+"
+    m = re.match(rf"({surname})((?:,\s+{surname})*),?\s+(?:and|&)\s+({surname})\s+\((\d{{4}})\)", name)
+    if m:
+        if m.group(2):
+            return f"{m.group(1)} et al. ({m.group(4)})"
+        return f"{m.group(1)} and {m.group(3)} ({m.group(4)})"
 
     # ── 6. "Word (YYYY)" — identifier or short org name followed by bare year in parens
     #   e.g. "RAPTOR (2024)", "Brooks (1975)", "Anthropic (2022)"

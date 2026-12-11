@@ -347,3 +347,31 @@ def test_violation_lines_have_detail() -> None:
     for v in violations:
         detail = v.removeprefix("VIOLATION:").strip()
         assert len(detail) > 0, f"VIOLATION line has no detail: {v!r}"
+
+
+def test_prompt_fails_closed_when_a_skill_cannot_load() -> None:
+    """A missing skill gives CANNOT_AUDIT and OVERALL: FAIL, never a pass."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "CANNOT_AUDIT" in content
+    assert "SKILL_FILE_MISSING" not in content
+    assert "An item that\n  was not audited has not passed." in content
+
+
+def test_prompt_defines_item_incomplete_with_overall_line() -> None:
+    """An incomplete item still produces an OVERALL line the workflow can read."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "ITEM_INCOMPLETE" in content
+    assert "Always end the report with an `OVERALL:` line." in content
+
+
+def test_prompt_scopes_submodule_to_skill_files() -> None:
+    """Only SKILL.md files under .github/skills apply; the Skills repo's own agent files do not."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    assert "Read only the `SKILL.md` files under `.github/skills/`." in content
+
+
+def test_workflow_fails_closed_without_overall_pass() -> None:
+    """The workflow passes an item only on an explicit OVERALL: PASS line."""
+    content = WORKFLOW_PATH.read_text(encoding="utf-8")
+    assert 'if ! grep -q "^OVERALL: PASS" /tmp/research-review-report.txt; then' in content
+    assert 'if grep -q "^OVERALL: FAIL" /tmp/research-review-report.txt; then' not in content

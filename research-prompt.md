@@ -90,6 +90,19 @@ follow leads they produce. Apply source-marking discipline as defined in
 `.github/skills/research/SKILL.md §2 Source Marking`. Write into
 `### §2 Investigation`.
 
+Before investigating each atomic question, record the prediction the research
+skill asks for as a fenced metadata block at the top of that question's
+entry, and fill in `held` after the loop:
+
+```
+prediction: <the answer you expect>
+refuter: <the evidence that would show it wrong>
+held: <yes | no: which belief was wrong>
+```
+
+The block is workflow metadata, like `Access note:` bullets: reviewers do not
+treat it as a claim needing a label or source.
+
 **Evidence discipline:**
 - Label every claim as **[fact]**, **[inference]**, or **[assumption]**.
 - Every **[fact]** must map to a source. If a source is inaccessible, note it
@@ -253,9 +266,11 @@ aligned.
 
 ### 4. Companion skill checks
 
-Apply all four companion skill pre-output checks defined in
-`.github/skills/research/SKILL.md §8 Output Finalisation`. All four must pass
-before proceeding. Fix any violations in the item before moving on.
+Apply the companion skill pre-output checks listed in
+`.github/skills/research/SKILL.md §8 Output Finalisation` (citation-discipline,
+speculation-control, remove-ai-slop). All must pass before proceeding. Fix any
+violations in the item before moving on. Do not run `peer-reviewer` here: the
+review workflow runs it once, in Step 7.
 
 In addition, apply the pre-output checklists from:
 - `.github/skills/citation-discipline/SKILL.md` -- verifies all factual claims
@@ -774,7 +789,9 @@ REVIEW_COUNT=$(grep -m1 '^review_count:' Research/in-progress/<filename> | awk '
   the source of truth for whether the item is actually clean.
 
   - **OVERALL: PASS** (or `review_count >= 2`, which auto-passes): proceed to
-    Step 9.
+    Step 9. This repository's statuses and review cap govern completion: an
+    item that auto-passes at the cap is completed even though the research
+    skill's status rule asks for `OVERALL: PASS`.
   - **OVERALL: FAIL and `review_count` is 1:** fix the flagged violations in
     the item, apply the Step 6 self-review, then loop back to Step 7 to trigger
     one final review pass. After that second pass the item will auto-pass
