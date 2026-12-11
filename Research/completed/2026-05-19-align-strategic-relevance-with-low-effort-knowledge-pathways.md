@@ -25,7 +25,7 @@ blocks:
 started: 2026-05-20T06:19:20+00:00
 completed: 2026-05-20T06:41:15+00:00
 output: [knowledge, backlog-item]
-themes: []
+themes: [organisational-design, knowledge-management, governance-policy, enterprise-adoption]
 cites:
   [
     2026-03-02-transaction-costs,

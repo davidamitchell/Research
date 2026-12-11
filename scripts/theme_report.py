@@ -147,7 +147,7 @@ def _extract_themes_from_text(text: str) -> list[str]:
     # Inline list: themes: [a, b, c]
     inline_match = _THEMES_RE.search(fm)
     if inline_match:
-        raw = inline_match.group(1).strip()
+        raw = re.sub(r"\s+#.*$", "", inline_match.group(1)).strip()
         if raw.startswith("[") and raw.endswith("]"):
             inner = raw[1:-1]
             if not inner.strip():

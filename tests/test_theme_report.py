@@ -58,6 +58,24 @@ def test_collect_themes_reads_themes_field(tmp_path: Path) -> None:
     assert "item" in theme_to_slugs["agentic-ai"]
 
 
+def test_collect_themes_handles_inline_list_with_trailing_comment(tmp_path: Path) -> None:
+    """An inline themes: list followed by a YAML comment is still parsed."""
+    d = tmp_path / "Research" / "completed"
+    d.mkdir(parents=True)
+    _item(
+        d,
+        "item.md",
+        """\
+        title: "Test"
+        status: completed
+        themes: [agentic-ai, governance-policy]  # 3-5 canonical slugs
+        """,
+    )
+    slug_to_themes, _ = collect_themes(tmp_path)
+    assert slug_to_themes["item"] == ["agentic-ai", "governance-policy"]
+    assert find_uncovered_items(tmp_path) == []
+
+
 def test_collect_themes_skips_items_without_themes(tmp_path: Path) -> None:
     """Items without themes: field are tracked separately as uncovered."""
     d = tmp_path / "Research" / "completed"
