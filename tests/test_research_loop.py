@@ -236,6 +236,16 @@ def test_prompt_has_sceptic_pass_with_sequential_thinking() -> None:
     assert "Risks, Gaps, and Uncertainties" in step4
 
 
+def test_prompt_has_arxiv_anchor_claim_verification() -> None:
+    """Step 2 must verify anchor claims against primary papers via arXiv (W-0042)."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    step2 = content.split("### 2. Research the item", 1)[1].split("### 3.", 1)[0]
+    assert "anchor claim" in step2
+    assert "`arxiv`" in step2
+    assert "arXiv ID" in step2
+    assert "downgrade" in step2.lower()
+
+
 def test_prompt_instructs_single_item_only() -> None:
     """The prompt must instruct the agent to process exactly one item per session."""
     content = PROMPT_PATH.read_text(encoding="utf-8")

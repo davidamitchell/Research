@@ -103,6 +103,17 @@ held: <yes | no: which belief was wrong>
 The block is workflow metadata, like `Access note:` bullets: reviewers do not
 treat it as a claim needing a label or source.
 
+**Anchor claim verification:** an anchor claim is one that a Key Finding will
+directly depend on. For each anchor claim that comes from research literature,
+use the `arxiv` MCP server (`arxiv_mcp_server`) to find the primary paper
+that makes it, read the passage, and confirm the paper says what the claim
+asserts. Record the arXiv ID in the source entry. If the primary paper is not
+on arXiv, verify it at its DOI or publisher page instead. If no primary source
+can be found, or it does not say what the claim asserts, downgrade the claim
+from **[fact]** to **[inference]** and add a note giving the reason. Anchor
+claims from non-academic primary sources (official documentation,
+specifications, datasets) are verified at that source.
+
 **Evidence discipline:**
 - Label every claim as **[fact]**, **[inference]**, or **[assumption]**.
 - Use `Opinion:` or `Speculation:` only when the research question invites

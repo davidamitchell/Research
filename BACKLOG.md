@@ -717,9 +717,9 @@ Tests cover: template field presence, script output schema, promotion threshold 
 
 ## W-0041
 
-status: open
+status: needing_refinement
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -731,13 +731,17 @@ A corresponding instruction at §0 Initialise: query the memory graph for entiti
 
 The `@modelcontextprotocol/server-memory` MCP server is already configured in `.mcp.json` but is not used by the research loop. The loop currently accumulates knowledge in files but does not build a cross-session knowledge graph. The pattern from Letta and persistent memory systems: as each item completes, key concepts and relations are written into the graph; subsequent sessions query the graph first. This converts the corpus from passive storage into an active, queryable knowledge base. Implementation is ~10 lines of prompt instruction using existing infrastructure.
 
+### Notes
+
+- 2026-12-12: Returned. The outcome cannot persist across sessions as written: `.github/mcp.json` starts `@modelcontextprotocol/server-memory` with no `MEMORY_FILE_PATH`, so the graph is written to `memory.jsonl` in the npx package directory (package README), which is discarded with each Actions runner. A refined outcome must name where the graph is stored (for example a committed `state/memory.jsonl`) and how concurrent loop runs avoid conflicting writes to it.
+
 ---
 
 ## W-0042
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -746,6 +750,10 @@ updated: 2026-04-27
 ### Context
 
 The `arxiv_mcp_server` MCP is configured in `.mcp.json` but the research prompt does not instruct the agent to use it for claim verification. Academic research systems use citation verification (claim → find the paper → check what the paper actually says) rather than multi-source frequency agreement. This is a higher-fidelity verification heuristic. The step applies only to anchor claims — those that Key Findings directly depend on — to keep session time bounded.
+
+### Notes
+
+- 2026-12-12: Done. `research-prompt.md` Step 2 has an Anchor claim verification paragraph: literature anchor claims are checked against the primary paper via the `arxiv` MCP server, arXiv ID recorded, else downgraded to [inference] with a note. Deviation from the outcome text: a paper not on arXiv is verified at its DOI, and anchor claims from non-academic primary sources (docs, specs, datasets) are verified at that source, so non-academic items are not downgraded wholesale. Test: `test_prompt_has_arxiv_anchor_claim_verification`.
 
 ---
 
