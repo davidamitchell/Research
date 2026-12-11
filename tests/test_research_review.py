@@ -396,13 +396,13 @@ def _verdict(tmp_path, report):
         ("REVIEW_TARGET: x\nOVERALL: PASS\n", "PASS"),
         ("REVIEW_TARGET: x\nOVERALL: PASS\r\nNOTE: cap\n", "PASS"),
         ("REVIEW_TARGET: x\nOVERALL: FAIL\n", "FAIL"),
-        ("REVIEW_TARGET: x\ncitation-discipline: PASS\n", "FAIL"),
+        ("REVIEW_TARGET: x\ncitation-discipline: PASS\n", "UNAUDITED"),
         ("OVERALL: FAIL\nOVERALL: PASS\n", "PASS"),
         ("OVERALL: PASS\nOVERALL: FAIL\n", "FAIL"),
-        ("citation-discipline: CANNOT_AUDIT\nOVERALL: PASS\n", "FAIL"),
-        ("citation-discipline: ITEM_INCOMPLETE\nOVERALL: FAIL\n", "FAIL"),
-        ("**OVERALL: PASS**\n", "FAIL"),
-        (None, "FAIL"),
+        ("citation-discipline: CANNOT_AUDIT\nOVERALL: PASS\n", "UNAUDITED"),
+        ("citation-discipline: ITEM_INCOMPLETE\nOVERALL: FAIL\n", "UNAUDITED"),
+        ("**OVERALL: PASS**\n", "UNAUDITED"),
+        (None, "UNAUDITED"),
     ],
 )
 def test_review_verdict_script(tmp_path, report, expected) -> None:
@@ -415,3 +415,12 @@ def test_prompt_exempts_workflow_metadata() -> None:
     content = PROMPT_PATH.read_text(encoding="utf-8")
     assert "`prediction:` / `refuter:` / `held:`" in content
     assert "`Access note:` bullets are workflow metadata" in content
+
+
+def test_workflow_does_not_count_unaudited_reviews() -> None:
+    workflow = (REPO_ROOT / ".github" / "workflows" / "research-review.yml").read_text(encoding="utf-8")
+    assert "UNAUDITED" in workflow
+    default_branch = workflow.split("*)", 1)[1].split("esac", 1)[0]
+    assert "continue" in default_branch
+    after_case = workflow.split("esac", 1)[1]
+    assert "review_count" in after_case

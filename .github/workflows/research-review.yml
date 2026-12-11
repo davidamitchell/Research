@@ -160,21 +160,25 @@ jobs:
                 cat /tmp/research-review-report.txt
                 echo "====================="
                 echo ""
-                if [ "$(scripts/review_verdict.sh /tmp/research-review-report.txt)" != "PASS" ]; then
-                  # Fail closed: see scripts/review_verdict.sh
-                  REVIEW_STATUS="FAIL"
-                  echo "::warning::Research quality review FAILED for: $ITEM (pass $((REVIEW_COUNT + 1)) of $MAX_REVIEWS — no issue raised)"
-                else
-                  echo "Research quality review PASSED for: $ITEM"
-                fi
-              else
-                echo "::warning::Review report was not generated for: $ITEM"
-                REVIEW_STATUS="FAIL"
               fi
+              # Fail closed: see scripts/review_verdict.sh
+              REVIEW_STATUS="$(scripts/review_verdict.sh /tmp/research-review-report.txt)"
             else
               echo "::warning::Copilot review agent failed for: $ITEM"
-              REVIEW_STATUS="FAIL"
+              REVIEW_STATUS="UNAUDITED"
             fi
+
+            case "$REVIEW_STATUS" in
+              PASS) echo "Research quality review PASSED for: $ITEM" ;;
+              FAIL) echo "::warning::Research quality review FAILED for: $ITEM (pass $((REVIEW_COUNT + 1)) of $MAX_REVIEWS; no issue raised)" ;;
+              *)
+                # Not reviewed (no report, no OVERALL line, CANNOT_AUDIT or
+                # ITEM_INCOMPLETE): do not count it toward the review cap,
+                # so an unaudited item can never reach the cap's auto-pass.
+                echo "::warning::Research quality review UNAUDITED for: $ITEM; review_count not incremented"
+                continue
+                ;;
+            esac
 
             # ---------------------------------------------------------------- #
             # Increment review_count in item frontmatter                       #

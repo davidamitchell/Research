@@ -794,11 +794,12 @@ REVIEW_COUNT=$(grep -m1 '^review_count:' Research/in-progress/<filename> | awk '
 
   - **OVERALL: PASS** (or `review_count >= 2`, which auto-passes): proceed to
     Step 9.
-  - **Unaudited review:** if the latest log shows `CANNOT_AUDIT` or
-    `ITEM_INCOMPLETE`, or has no `OVERALL:` line, the item was not reviewed.
-    Do not complete it, whatever `review_count` is. Fix the cause (initialise
-    the submodule, or finish the item) and trigger Step 7 again; if the cause
-    is outside the item, stop and open an issue.
+  - **Unaudited review:** if the latest log shows `UNAUDITED`, `CANNOT_AUDIT`
+    or `ITEM_INCOMPLETE`, or has no `OVERALL:` line, the item was not
+    reviewed. Do not complete it. The workflow does not count an unaudited
+    pass toward `review_count`, so the cap cannot auto-pass it. Fix the cause
+    (finish the item) and trigger Step 7 again; if the cause is outside the
+    item (the agent failed, a skill could not load), stop and open an issue.
   - **OVERALL: FAIL and `review_count` is 1:** fix the flagged violations in
     the item, apply the Step 6 self-review, then loop back to Step 7 to trigger
     one final review pass. After that second pass the item will auto-pass
