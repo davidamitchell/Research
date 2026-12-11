@@ -234,6 +234,8 @@ def test_prompt_has_sceptic_pass_with_sequential_thinking() -> None:
     assert "`sequential_thinking`" in step4
     assert "at least two objections" in step4
     assert "Risks, Gaps, and Uncertainties" in step4
+    assert "sceptic" in step4
+    assert "if that server is unavailable" in step4
 
 
 def test_prompt_has_arxiv_anchor_claim_verification() -> None:
@@ -244,6 +246,7 @@ def test_prompt_has_arxiv_anchor_claim_verification() -> None:
     assert "`arxiv`" in step2
     assert "arXiv ID" in step2
     assert "downgrade" in step2.lower()
+    assert "A missing tool is never a reason to downgrade" in step2
 
 
 def test_prompt_instructs_single_item_only() -> None:

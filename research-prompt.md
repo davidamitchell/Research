@@ -107,10 +107,12 @@ treat it as a claim needing a label or source.
 directly depend on. For each anchor claim that comes from research literature,
 use the `arxiv` MCP server (`arxiv_mcp_server`) to find the primary paper
 that makes it, read the passage, and confirm the paper says what the claim
-asserts. Record the arXiv ID in the source entry. If the primary paper is not
-on arXiv, verify it at its DOI or publisher page instead. If no primary source
+asserts. Record the arXiv ID in the source entry. If the `arxiv` server is
+unavailable, fetch the paper's arxiv.org page with the available fetch tools.
+If the primary paper is not on arXiv, verify it at its DOI or publisher page
+instead. A missing tool is never a reason to downgrade. If no primary source
 can be found, or it does not say what the claim asserts, downgrade the claim
-from **[fact]** to **[inference]** and add a note giving the reason. Anchor
+from **[fact]** to **[inference]** and add a note giving the reason in §2. Anchor
 claims from non-academic primary sources (official documentation,
 specifications, datasets) are verified at that source.
 
@@ -286,11 +288,13 @@ speculation-control, remove-ai-slop). All must pass before proceeding. Fix any
 violations in the item before moving on. Do not run `peer-reviewer` here: the
 review workflow runs it once, in Step 7.
 
-**Sceptic pass (run first).** Call the `sequential_thinking` MCP tool and,
+**Sceptic pass (run first).** Use the tool from the `sequential_thinking` MCP
+server (inline step-by-step reasoning if that server is unavailable) and,
 taking the position of a sceptic or an adjacent-domain expert, generate
 at least two objections to the draft `## Findings`. Resolve each objection in
 the item with evidence, or record it as unresolved under
-`### Risks, Gaps, and Uncertainties`.
+`### Risks, Gaps, and Uncertainties`. Mirror any change to `## Findings` into
+`### §6 Synthesis`, as Step 3 requires.
 
 In addition, apply the pre-output checklists from:
 - `.github/skills/citation-discipline/SKILL.md` -- verifies all factual claims

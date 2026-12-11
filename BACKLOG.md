@@ -687,7 +687,7 @@ The research loop runs a monologue, not a dialogue. STORM's simulated expert con
 
 ### Notes
 
-- 2026-12-12: Done. `research-prompt.md` Step 4 opens with a sceptic pass that calls `sequential_thinking` for at least two objections; unresolved ones go to `### Risks, Gaps, and Uncertainties` (the template's heading). Placed in Step 4 because Step 3 seeds Findings. Test: `test_prompt_has_sceptic_pass_with_sequential_thinking`.
+- 2026-12-12: Done. `research-prompt.md` Step 4 opens with a sceptic pass that uses the `sequential_thinking` server (inline reasoning where it is unavailable, as on the Copilot runner) for at least two objections; unresolved ones go to `### Risks, Gaps, and Uncertainties` (the template's heading). Placed in Step 4 because Step 3 seeds Findings. Test: `test_prompt_has_sceptic_pass_with_sequential_thinking`.
 
 ---
 
@@ -733,7 +733,7 @@ The `@modelcontextprotocol/server-memory` MCP server is already configured in `.
 
 ### Notes
 
-- 2026-12-12: Returned. The outcome cannot persist across sessions as written: `.github/mcp.json` starts `@modelcontextprotocol/server-memory` with no `MEMORY_FILE_PATH`, so the graph is written to `memory.jsonl` in the npx package directory (package README), which is discarded with each Actions runner. A refined outcome must name where the graph is stored (for example a committed `state/memory.jsonl`) and how concurrent loop runs avoid conflicting writes to it.
+- 2026-12-12: Returned. The outcome cannot persist across sessions as written: `.github/mcp.json` starts `@modelcontextprotocol/server-memory` with no `MEMORY_FILE_PATH`, so the graph is written to `memory.jsonl` in the npx package directory (package README), which is discarded with each Actions runner. A refined outcome must name where the graph is stored (for example a committed `state/memory.jsonl`) and how concurrent loop runs avoid conflicting writes to it. It must also account for `.github/copilot-instructions.md` listing `memory` as typically unavailable on the Copilot cloud runner, where the loop runs.
 
 ---
 
@@ -753,7 +753,7 @@ The `arxiv_mcp_server` MCP is configured in `.mcp.json` but the research prompt 
 
 ### Notes
 
-- 2026-12-12: Done. `research-prompt.md` Step 2 has an Anchor claim verification paragraph: literature anchor claims are checked against the primary paper via the `arxiv` MCP server, arXiv ID recorded, else downgraded to [inference] with a note. Deviation from the outcome text: a paper not on arXiv is verified at its DOI, and anchor claims from non-academic primary sources (docs, specs, datasets) are verified at that source, so non-academic items are not downgraded wholesale. Test: `test_prompt_has_arxiv_anchor_claim_verification`.
+- 2026-12-12: Done. `research-prompt.md` Step 2 has an Anchor claim verification paragraph: literature anchor claims are checked against the primary paper via the `arxiv` MCP server, arXiv ID recorded, else downgraded to [inference] with a note. Deviation from the outcome text: a paper not on arXiv is verified at its DOI, and anchor claims from non-academic primary sources (docs, specs, datasets) are verified at that source, so non-academic items are not downgraded wholesale. `arxiv` is typically unavailable on the Copilot runner (`.github/copilot-instructions.md`), so the step falls back to fetching arxiv.org and never downgrades for a missing tool. Test: `test_prompt_has_arxiv_anchor_claim_verification`.
 
 ---
 
