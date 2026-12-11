@@ -771,15 +771,21 @@ back to the file):
 git pull --rebase origin main
 ```
 
-Read the `review_count` field from the item's YAML frontmatter, then the
-verdict the workflow printed for this item in the run you triggered in Step 7
-(in a resumed session where `RUN_ID` is not set, set it with the Step 7
-query):
+Read the `review_count` field from the item's YAML frontmatter, then find
+the newest review run that printed a verdict for this item and read that
+verdict. Search the recent runs instead of taking the latest one, because the
+latest run can belong to another item or still be registering. The agent
+works one item at a time and Step 7 waits for its run, so this item's run is
+among the newest few; 20 is a margin, not a measured limit:
 
 ```bash
 REVIEW_COUNT=$(grep -m1 '^review_count:' Research/in-progress/<filename> | awk '{print $2}')
-gh run view "$RUN_ID" --log \
-  | grep -E "Research quality review (PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>|Review cap .* reached for: Research/in-progress/<filename>|OVERALL:|VIOLATION:" || true
+VERDICT_RE="Research quality review (PASSED|FAILED|UNAUDITED) for: Research/in-progress/<filename>|Review cap .* reached for: Research/in-progress/<filename>"
+RUN_ID=""
+for id in $(gh run list --workflow=research-review.yml --branch=main --limit=20 --json databaseId --jq '.[].databaseId'); do
+  if gh run view "$id" --log | grep -qE "$VERDICT_RE"; then RUN_ID="$id"; break; fi
+done
+[ -n "$RUN_ID" ] && gh run view "$RUN_ID" --log | grep -E "$VERDICT_RE|OVERALL:|VIOLATION:" || true
 ```
 
 **Do not trust the workflow conclusion alone.** The run can succeed while the
@@ -797,7 +803,9 @@ Apply the first rule that matches:
 2. **`PASSED`, `Review cap ... reached`, or `review_count` is 2 or more:**
    proceed to Step 9. A count of 2 means two audited reviews ran, and the cap
    auto-passes the item.
-3. **`FAILED` and `review_count` is 1:** fix the flagged violations in the
+3. **`FAILED` and `review_count` is 0:** the workflow printed a verdict but
+   did not save the count (its push failed). Stop and open an issue.
+4. **`FAILED` and `review_count` is 1:** fix the flagged violations in the
    item, apply the Step 6 self-review, then loop back to Step 7 to trigger one
    final review pass. After that second pass the item will auto-pass
    regardless.

@@ -345,22 +345,22 @@ def _pick_context(item: ResearchItem, path: Path, root: Path) -> dict:  # type: 
             action = (
                 "Begin at **Step 8** — status is `reviewing` but `review_count` "
                 "is 0: no audited review has run. Read the verdict line for this "
-                "item in the latest review run before re-triggering; if it is "
-                "`UNAUDITED`, follow Step 8 rule 1."
+                "item (Step 8) and apply its rules before re-triggering."
             )
         elif review_count == 1:
             action = (
                 "Begin at **Step 8** — one audited review pass has run. Read "
-                "the verdict line for this item in the latest review run. If "
+                "the newest verdict line for this item (Step 8). If "
                 "`PASSED`, proceed to Step 9. If `FAILED`, fix the violations "
                 "and re-trigger. If `UNAUDITED` or no verdict line, do not "
-                "complete; follow Step 8."
+                "complete; follow Step 8 rule 1."
             )
         else:
             action = (
                 f"Begin at **Step 8** — `review_count` is {review_count} (≥ 2). "
                 f"The workflow counts only audited passes, so two reviews ran "
-                f"and the cap auto-passes: run "
+                f"and the cap auto-passes unless the newest verdict for this "
+                f"item is `UNAUDITED` (Step 8 rule 1). Otherwise run "
                 f"`python -m src.main research complete {path.name}` and "
                 f"proceed with Steps 10\u201312."
             )
