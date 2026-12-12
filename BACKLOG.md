@@ -1152,9 +1152,9 @@ When new or modified process steps (such as §0.5b Perspective Discovery) are pr
 
 ## W-0060
 
-status: open
+status: done
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1169,6 +1169,10 @@ Each completed research item has a dedicated GH Pages page that renders its meta
 ### Context
 
 Current individual item pages show only the Markdown body. Readers cannot see relationship metadata (cites, related, superseded_by) or quality signals (confidence, item_type) without reading the raw frontmatter. Making these fields visible on rendered pages enables readers to assess item quality, trace citation chains, and navigate the corpus without accessing GitHub directly. Companion to W-0061 (synthesis candidates page).
+
+### Notes
+
+- 2026-12-12: Done. Most of it already existed on item pages: `cites` and `related` render as linked lists, `superseded_by` as a linked deprecation banner, and empty fields are omitted. Added the missing part: labelled badges for every item (`Type: primary` or `Type: synthesis`, `Confidence: high|medium|low`), where only synthesis items had a type badge and confidence showed a bare word. Tests: `tests/test_build_site.py` Item page metadata section (labels, links, omission, deprecation).
 
 ---
 

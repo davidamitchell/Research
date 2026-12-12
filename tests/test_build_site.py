@@ -1999,3 +1999,41 @@ def test_make_display_title_short_colon_prefix_not_truncated() -> None:
     assert (
         make_display_title("Exactly twenty chars: subtitle detail here") == "Exactly twenty chars"
     )
+
+
+# ---------------------------------------------------------------------------
+# Item page metadata (W-0060)
+# ---------------------------------------------------------------------------
+
+
+def _page_with(**fields: object) -> str:
+    item = _make_item_for_page("2026-01-01-foo")
+    item.update(fields)
+    other = _make_item_for_page("2026-01-02-bar")
+    other["title"] = "Bar item"
+    other["page_url"] = "/Research/research/2026-01-02-bar.html"
+    return build_item_page(item, None, None, slug_to_item={"2026-01-02-bar": other})
+
+
+def test_item_page_labels_confidence_and_type() -> None:
+    html = _page_with(confidence="high", item_type="primary")
+    assert "Confidence: high" in html
+    assert "Type: primary" in html
+    assert "badge-confidence-high" in html
+
+
+def test_item_page_links_cites_and_related_slugs() -> None:
+    html = _page_with(cites=["2026-01-02-bar"], related_slugs=["2026-01-02-bar"])
+    assert html.count('href="/Research/research/2026-01-02-bar.html">Bar item</a>') >= 2
+
+
+def test_item_page_omits_empty_cites_related_and_superseded() -> None:
+    html = _page_with(cites=[], related_slugs=[], superseded_by=None)
+    assert 'class="cites-section"' not in html
+    assert 'class="superseded-banner"' not in html
+
+
+def test_item_page_superseded_shows_deprecation_link() -> None:
+    html = _page_with(superseded_by="2026-01-02-bar")
+    assert 'class="superseded-banner"' in html
+    assert 'href="/Research/research/2026-01-02-bar.html"' in html

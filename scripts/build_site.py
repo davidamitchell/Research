@@ -710,6 +710,7 @@ main {
 /* Item type / confidence badges */
 .badge { display: inline-block; padding: 0.1rem 0.45rem; font-size: var(--text-xs); letter-spacing: 0.05em; text-transform: lowercase; border: 1px solid transparent; font-family: 'IBM Plex Mono', monospace; }
 .badge-synthesis { background: transparent; border-color: var(--dusk); color: var(--dusk); }
+.badge-primary { background: transparent; border-color: var(--text-muted); color: var(--text-muted); }
 .badge-confidence-high { background: transparent; border-color: #52c496; color: #52c496; }
 .badge-confidence-medium { background: transparent; border-color: var(--text-muted); color: var(--text-muted); }
 .badge-confidence-low { background: transparent; border-color: #e05252; color: #e05252; }
@@ -2531,9 +2532,8 @@ def build_item_page(
 
     # Synthesis badge
     item_type = item.get("item_type", "primary")
-    synthesis_badge = (
-        '<span class="badge badge-synthesis">synthesis</span> ' if item_type == "synthesis" else ""
-    )
+    type_class = "badge badge-synthesis" if item_type == "synthesis" else "badge badge-primary"
+    synthesis_badge = f'<span class="{type_class}">Type: {escape(item_type)}</span> '
 
     # Confidence badge
     confidence = item.get("confidence", "medium")
@@ -2542,7 +2542,7 @@ def build_item_page(
         "medium": "badge-confidence-medium",
         "low": "badge-confidence-low",
     }.get(confidence, "badge-confidence-medium")
-    confidence_badge = f'<span class="badge {conf_class}">{escape(confidence)}</span> '
+    confidence_badge = f'<span class="badge {conf_class}">Confidence: {escape(confidence)}</span> '
 
     # Build source refs for autolinking and citation label lookup
     source_refs = parse_source_refs(item.get("_sources_text", ""))
