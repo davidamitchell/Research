@@ -1787,7 +1787,7 @@ Identified 2026-05-29 during search consistency audit. A user searching for `"ar
 
 ### Notes
 
-- 2026-12-12: Done. One scorer, `scripts/search/src/search-match.js`: `search-runtime.js` imports it and `build_site.py` inlines the same file into `BROWSE_JS`, so they cannot drift again (ADR-0017 said they were shared; they had diverged). It has the phrase bonus, `ing`/`ed` stems, diacritic folding, and aliases incl. `rag`, `iam`, `apm`, `itsm`. Browse now orders visible cards by score while searching. Fixed two matcher bugs found by the new UI test: a multi-word alias prefix-matched single words (`llm` matched "large"), and a 1-2 letter text token counted as a prefix of the query (`ai` matched any text containing "a"). Tests: `tests/test_search_match.py` (node), Playwright `browse and search pages expand the same acronym`.
+- 2026-12-12: Done. One scorer, `scripts/search/src/search-match.js`: `search-runtime.js` imports it and `build_site.py` inlines the same file into `BROWSE_JS`, so they cannot drift again (ADR-0017 said they were shared; they had diverged). It has the phrase bonus, `ing`/`ed` stems, diacritic folding, and aliases incl. `rag`, `iam`, `apm`, `itsm`. Browse now orders visible cards by score while searching. Fixed two matcher bugs found by the new UI test: a multi-word alias prefix-matched single words (`llm` matched "large"), and a 1-2 letter text token counted as a prefix of the query (`ai` matched any text containing "a"). Tests: `tests/test_search_match.py` (node), Playwright `browse and search pages expand the same acronym`. After review: stems keep at least 3 characters (`is` had become `i` and matched almost everything); `ci.yml` sets up Node so the scorer tests cannot skip in CI.
 
 ---
 

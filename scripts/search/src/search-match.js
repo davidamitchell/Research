@@ -30,11 +30,12 @@ export function expandTokenForms(token) {
   if (!t) return [];
   forms[t] = true;
 
-  if (t.endsWith('ies') && t.length > 3) forms[t.slice(0, -3) + 'y'] = true;
-  if (t.endsWith('es') && t.length > 2) forms[t.slice(0, -2)] = true;
-  if (t.endsWith('s') && t.length > 1) forms[t.slice(0, -1)] = true;
-  if (t.endsWith('ing') && t.length > 4) forms[t.slice(0, -3)] = true;
-  if (t.endsWith('ed') && t.length > 3) forms[t.slice(0, -2)] = true;
+  // Every stem keeps at least 3 characters, so "is" never becomes "i".
+  if (t.endsWith('ies') && t.length > 4) forms[t.slice(0, -3) + 'y'] = true;
+  if (t.endsWith('es') && t.length > 4) forms[t.slice(0, -2)] = true;
+  if (t.endsWith('s') && t.length > 3) forms[t.slice(0, -1)] = true;
+  if (t.endsWith('ing') && t.length > 5) forms[t.slice(0, -3)] = true;
+  if (t.endsWith('ed') && t.length > 4) forms[t.slice(0, -2)] = true;
 
   (SEARCH_ALIASES[t] || []).forEach(function (a) {
     forms[normalizeSearchText(a)] = true;

@@ -110,3 +110,9 @@ def test_alias_does_not_prefix_match_single_words() -> None:
 @needs_node
 def test_short_text_token_is_not_a_prefix_of_the_query() -> None:
     assert _score("ai", "a study of governance") == 0
+
+
+@needs_node
+def test_stems_keep_three_characters() -> None:
+    assert _score("is", "a study of governance") == 0
+    assert _score("policies", "one policy") > 0

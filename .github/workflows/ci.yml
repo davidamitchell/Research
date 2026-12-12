@@ -24,6 +24,11 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Set up Node (search scorer tests)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Install dependencies
         run: pip install -e ".[dev]"
 
