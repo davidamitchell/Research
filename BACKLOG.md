@@ -1025,9 +1025,9 @@ W-0043 defines the canonical tag vocabulary as the goal; W-0053 provides the evi
 
 ## W-0054
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1045,6 +1045,10 @@ ADR required (picker behaviour change — items can now be excluded from picking
 ### Context
 
 The current picker uses the `blocks` field only as a priority sort tiebreaker — items with non-empty `blocks` lists are sorted higher, but items listed in `blocks` are not prevented from being picked before their prerequisites complete. Synthesis items that depend on multiple primary items being done first can be auto-started before their sources are available. The `depends_on` field provides actual gating: if prerequisites are not complete, the item is invisible to the picker.
+
+### Notes
+
+- 2026-12-12: Done. `depends_on: []` in the template and `ResearchItem`; `cmd_pick` drops backlog items with an uncompleted dependency and logs them; `copilot-instructions.md` field table documents both fields; ADR-0019. In-progress items are resumed without a dependency check. Tests in `tests/test_research_cli.py` (unsatisfied, satisfied, empty, all blocked, model, template).
 
 ---
 

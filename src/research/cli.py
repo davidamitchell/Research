@@ -253,6 +253,9 @@ def cmd_pick(research_root: Path | None = None) -> None:
       3. Tie-break: non-empty ``blocks`` list first.
       4. Final tie-break: oldest filename (earliest date).
 
+    A backlog item is eligible only when every slug in its ``depends_on`` list
+    names a file in ``completed/``.
+
     Outputs a JSON object with keys:
       filename      -- basename of the selected file
       path          -- repo-relative path the agent should use (always the
@@ -285,6 +288,16 @@ def cmd_pick(research_root: Path | None = None) -> None:
             backlog.append(ResearchItem.from_file(p))
         except (ValueError, OSError) as exc:
             logger.warning("Skipping %s: %s", p.name, exc)
+
+    completed = {p.stem for p in (root / "completed").glob("*.md")}
+    eligible = []
+    for item in backlog:
+        missing = [d for d in item.depends_on if d not in completed]
+        if missing:
+            logger.info("Skipping %s: depends_on not completed: %s", item.path.name, missing)
+        else:
+            eligible.append(item)
+    backlog = eligible
 
     if not backlog:
         print(_json.dumps({}))

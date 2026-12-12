@@ -394,3 +394,67 @@ def test_cmd_complete_leaves_no_unstaged_changes(git_research_dir: Path) -> None
     assert dirty == "", (
         f"Working tree must be clean after cmd_complete, but git diff --stat shows:\n{dirty}"
     )
+
+
+# ---------------------------------------------------------------------------
+# cmd_pick: depends_on (W-0054)
+# ---------------------------------------------------------------------------
+
+
+def _pick_item(research_dir: Path, subdir: str, name: str, extra: str = "") -> Path:
+    content = SAMPLE_FRONTMATTER.replace("output: []\n", f"output: []\n{extra}")
+    return _make_item(research_dir, subdir, name, content)
+
+
+def _picked(research_dir: Path, capsys: pytest.CaptureFixture[str]) -> str:
+    import json
+
+    from src.research.cli import cmd_pick
+
+    capsys.readouterr()
+    cmd_pick(research_dir)
+    return json.loads(capsys.readouterr().out).get("filename", "")
+
+
+def test_pick_skips_item_with_unsatisfied_dependency(
+    research_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: [2026-01-05-dep]\n")
+    _pick_item(research_dir, "backlog", "2026-01-02-b.md")
+    assert _picked(research_dir, capsys) == "2026-01-02-b.md"
+
+
+def test_pick_allows_item_with_satisfied_dependency(
+    research_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _pick_item(research_dir, "completed", "2026-01-05-dep.md")
+    _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: [2026-01-05-dep]\n")
+    _pick_item(research_dir, "backlog", "2026-01-02-b.md")
+    assert _picked(research_dir, capsys) == "2026-01-01-a.md"
+
+
+def test_pick_allows_item_with_empty_depends_on(
+    research_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: []\n")
+    assert _picked(research_dir, capsys) == "2026-01-01-a.md"
+
+
+def test_pick_returns_empty_when_all_items_blocked(
+    research_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: [missing]\n")
+    assert _picked(research_dir, capsys) == ""
+
+
+def test_item_model_reads_depends_on(research_dir: Path) -> None:
+    from src.research.item import ResearchItem
+
+    path = _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: [x, y]\n")
+    assert ResearchItem.from_file(path).depends_on == ["x", "y"]
+
+
+def test_template_has_depends_on_field() -> None:
+    template = Path(__file__).parent.parent / "Research" / "_template.md"
+    frontmatter = template.read_text(encoding="utf-8").split("---", 2)[1]
+    assert any(line.startswith("depends_on: []") for line in frontmatter.splitlines())

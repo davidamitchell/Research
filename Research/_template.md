@@ -4,6 +4,7 @@ added: YYYY-MM-DDTHH:MM:SS+00:00
 status: backlog  # backlog | in-progress | reviewing | completed
 priority: medium  # low | medium | high
 blocks: []  # slugs (filename without .md) of backlog items that cannot start until this one is complete
+depends_on: []  # slugs of items that must be in Research/completed/ before this one can be picked
 themes: []  # 3–5 canonical slugs from docs/themes-vocabulary.md — e.g. [agentic-ai, governance-policy, tools-infrastructure]
 started: ~
 completed: ~

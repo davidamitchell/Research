@@ -221,6 +221,7 @@ Populate from the `research-question` skill output:
 | `status` | `backlog` |
 | `priority` | Infer from issue content (`high` / `medium` / `low`) |
 | `blocks` | List slugs of backlog items this must precede; otherwise `[]` |
+| `depends_on` | List slugs of items that must be completed before this one; otherwise `[]`. `blocks` only raises an item's priority; `depends_on` stops `research pick` from selecting the item until every listed slug is in `Research/completed/` |
 | `tags` | Extract from topic area |
 | `output` | Leave as `[]` — populated when the item completes |
 | `## Research Question` | Validated question verbatim |
