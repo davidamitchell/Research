@@ -259,6 +259,8 @@ def test_prompt_writes_gaps_and_checks_gap_registry() -> None:
     assert "state/gap_registry.json" in preselected
     assert '"promote": true' in preselected
     assert "never commit it" in preselected
+    step1 = content.split("### 1. Read the item", 1)[1].split("### 2.", 1)[0]
+    assert "`theme_gaps:`" in step1 and "`gaps:`" not in step1
     assert "copy\nits `text` exactly" in synthesis or "copy its `text` exactly" in synthesis
 
 
