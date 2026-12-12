@@ -1,6 +1,119 @@
 {
-  "extracted_at": "2026-12-12T09:25:04Z",
+  "extracted_at": "2026-12-12T09:30:42Z",
   "items": {
+    "2026-12-12-grateful-dead-setlist-visualization": {
+      "named_concepts": [
+        "design default",
+        "martini glass",
+        "free exploration",
+        "venue date",
+        "named projects",
+        "question types",
+        "bundled storytelling",
+        "raised accuracy",
+        "optional extra",
+        "extra annotation",
+        "news visualizations",
+        "phone view",
+        "counting rule",
+        "review layer",
+        "fixed-coordinate svg",
+        "radial bars",
+        "setlist explorer",
+        "two counters",
+        "project documentation",
+        "direct labels"
+      ],
+      "source_urls": [
+        "https://github.com/MichaelAdamBerry/darkstar-project",
+        "https://grateful-data.com/",
+        "https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf",
+        "https://usefuldatatips.com/tips/visualization/visual-encoding-hierarchy",
+        "https://usefuldatatips.com/tips/visualization/lie-factor",
+        "https://www.designatlas.org/en/disciplines/information-design/data-ink-ratio/",
+        "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/",
+        "https://pubmed.ncbi.nlm.nih.gov/20975129/",
+        "https://europepmc.org/article/MED/34907835",
+        "https://plotset.com/blog/legends-direct-labels-beat-keys",
+        "https://link.springer.com/content/pdf/10.1007/978-3-642-21551-3_13",
+        "https://link.springer.com/book/10.1007/0-387-28695-0",
+        "https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf",
+        "https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf",
+        "https://arxiv.org/abs/2402.12634",
+        "https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf",
+        "https://arxiv.org/abs/2104.07724",
+        "https://hal.science/hal-03524091",
+        "https://www.cs.au.dk/~elm/pdf/david-goliath.pdf",
+        "https://support.google.com/accessibility/android/answer/7101858?hl=en",
+        "https://govtnz.github.io/web-a11y-guidance/ka/accessible-ux-best-practices/mobile-apps/mobile-app-a11y-by-feature-type/touch-and-pointer-target-sizing.html",
+        "https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf",
+        "https://archive.org/details/gd1977-05-08.137571.mtx-2aud.dusborne.flac24",
+        "https://www.gratefulsets.net/song/UJBReprise/",
+        "https://dead.show/songs/dark-star/",
+        "https://www.setlist.fm/song/grateful-dead/dark-star-33d7e4b5.html",
+        "https://thodrek.github.io/CS839_spring18/papers/Fellegi69.pdf",
+        "https://www.noahgorstein.com/blog/truckin-through-time",
+        "https://grateful.deadiverse.com/",
+        "https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md",
+        "https://github.com/Conair94/Grateful-Dead-Setlist-Dynamics",
+        "https://github.com/Conair94/Grateful-Dead-Setlist-Dynamics/blob/main/research/IMPLEMENTATION_STATUS.md",
+        "https://github.com/docxology/grateful_data",
+        "https://deadlists.com/"
+      ],
+      "key_claims": [
+        {
+          "text": "Position on a common scale was judged more accurately than length or angle in Cleveland and McGill's two experiments. (; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf) Counts and rankings of songs should therefore use aligned dots or bars as a design default",
+          "sources": [
+            "https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf"
+          ]
+        },
+        {
+          "text": "Separate small-multiple panels were more efficient than shared-space line charts for series with a large visual span, while shared lines remained better for small spans, so the panel choice depends on series overlap",
+          "sources": [
+            "https://pubmed.ncbi.nlm.nih.gov/20975129/"
+          ]
+        },
+        {
+          "text": "The mapping from five question types to encodings (magnitude, trend, part-to-whole, distribution, coverage) is derived from three sources and no source states it, so it is a reasoned design default",
+          "sources": [
+            "https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf",
+            "https://pubmed.ncbi.nlm.nih.gov/20975129/"
+          ]
+        },
+        {
+          "text": "Bundled storytelling elements raised accuracy across question types in a 103-participant study without an overall speed gain, and 26 participants found emphasis elements helpful while 16 found them distracting. (; medium confidence; source: https://arxiv.org/abs/2402.12634) Because the split is uneven but not one-sided, a headline annotation with optional extra annotation is a reasonable design default",
+          "sources": [
+            "https://arxiv.org/abs/2402.12634"
+          ]
+        },
+        {
+          "text": "In 231 responsive news visualizations, portrait views removed elements more often (87, or 37.7 percent) than they added them (26, or 11.3 percent), and large-to-small adaptation trades density against message loss. (; medium confidence; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724) A phone view should therefore keep few tasks and drop the rest deliberately",
+          "sources": [
+            "https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf",
+            "https://arxiv.org/abs/2104.07724"
+          ]
+        },
+        {
+          "text": "A sandwich lists one song twice in one show, and no published counting rule was found, so reporting both instances and show appearances is a design inference",
+          "sources": [
+            "https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf"
+          ]
+        },
+        {
+          "text": "Documented projects show venue, title and duplicate-show variants and rely on manual verification or merge workflows. (; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md) An alias and review layer is therefore a data precondition for any visualization built on them",
+          "sources": [
+            "https://www.noahgorstein.com/blog/truckin-through-time",
+            "https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md"
+          ]
+        },
+        {
+          "text": "The Darkstar Project README records scaling problems with layered Scalable Vector Graphics (SVG), a late mobile redesign and doubts about its radial bar chart. (; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project) Avoiding fixed-coordinate SVG and radial bars follows as a design default",
+          "sources": [
+            "https://github.com/MichaelAdamBerry/darkstar-project"
+          ]
+        }
+      ]
+    },
     "2026-12-08-continuous-harness-addressable-self-improvement": {
       "named_concepts": [
         "saved reference",
