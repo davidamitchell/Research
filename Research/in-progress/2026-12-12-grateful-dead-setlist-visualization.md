@@ -308,7 +308,7 @@ A song-statistics site lists "Uncle John's reprise" as its own song with 11 play
 
 A per-song page on dead.show counts 276 known performances of Dark Star and tallies segues into and out of it separately, which implies that segues are counted per performance rather than per show. [inference; source: https://dead.show/songs/dark-star/]
 
-The setlist.fm Dark Star page reports 2569 total plays by 210 artists, so a song page on that service mixes Grateful Dead performances with tribute-band performances. [fact; source: https://www.setlist.fm/song/grateful-dead/dark-star-33d7e4b5.html]
+The setlist.fm Dark Star page reports 2569 total plays by 210 artists. [fact; source: https://www.setlist.fm/song/grateful-dead/dark-star-33d7e4b5.html] A song page on that service therefore mixes Grateful Dead performances with tribute-band performances. [inference; source: https://www.setlist.fm/song/grateful-dead/dark-star-33d7e4b5.html]
 
 Failed search: the query "Grateful Dead sandwich song split by another song counted twice setlist statistics" found no published rule for counting sandwiches, so the two-counter rule is a design inference. [inference; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf]
 
@@ -350,7 +350,7 @@ The Darkstar Project README lists, as things it would do differently, layering o
 
 The same README reports that a design contact suggested the radial bar chart is considered by many to represent data inaccurately, and that adding per-show interactivity could cause performance problems because the data would grow. [fact; source: https://github.com/MichaelAdamBerry/darkstar-project]
 
-The Darkstar README says its data came from the setlist.fm Application Programming Interface (API), and the setlist.fm song page mixes artists. [fact; source: https://github.com/MichaelAdamBerry/darkstar-project; https://www.setlist.fm/song/grateful-dead/dark-star-33d7e4b5.html]
+The Darkstar README says its data came from the setlist.fm Application Programming Interface (API). [fact; source: https://github.com/MichaelAdamBerry/darkstar-project]
 
 Truckin' Through Time documents venue and title inconsistency failures (above) and concludes that automated tools need manual verification for critical data. [fact; source: https://www.noahgorstein.com/blog/truckin-through-time]
 
@@ -371,7 +371,7 @@ The checklist appears in §6 Synthesis and Findings, with each row marked as sou
 3. Small multiples help with wide visual spans and shared-space lines help with narrow spans, so the choice depends on how many setlist series overlap. [fact; source: https://pubmed.ncbi.nlm.nih.gov/20975129/]
 4. The five-way decision partition is derived from three sources, and no source states it. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]
 5. Storytelling elements raised accuracy in one bundled study, and a minority found annotation distracting. [fact; source: https://arxiv.org/abs/2402.12634]
-6. Mobile practice removes elements more often than it adds them (37.7 versus 11.3 percent), and the stated cost is message loss. [fact; source: https://arxiv.org/abs/2104.07724]
+6. Mobile practice removes elements more often than it adds them (37.7 versus 11.3 percent in news visualizations), and the stated cost is message loss. [fact; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724]
 7. Counting a song once per show and once per performance gives different totals whenever a sandwich occurs. [inference; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf]
 8. Source disagreement on show counts, venue strings and titles is documented, so the entity-resolution layer is a precondition rather than an optional step. [inference; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
 
