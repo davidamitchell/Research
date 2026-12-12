@@ -1202,9 +1202,9 @@ Blocked on W-0069 (ai_themes backfill) and W-0070 (ai_themes wired into site).
 
 ## W-0062
 
-status: open
+status: archived
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1219,6 +1219,10 @@ All tags across `Research/completed/` and `Research/backlog/` conform to the can
 ### Context
 
 W-0043 (canonical vocabulary) and W-0053 (tag report script) are done but the corpus has not been fully re-canonicalised since the vocabulary was defined. Tags accumulate with every new completed item. This slice closes the loop: running canonicalisation to completion so that the tag report is a green signal rather than an ongoing list of candidates. Blocked on W-0043 and W-0053 (both done).
+
+### Notes
+
+- 2026-12-12: Archived as superseded. ADR-0018 retired `tags:` in favour of `themes:` governed by `docs/themes-vocabulary.md`; 480 of 481 completed items carry `themes:`, no workflow runs `tag_report.py` or `canonicalise_tags.py`, and `tag-review.yml` no longer exists. 18 completed items still hold a legacy `tags:` field; removing it would edit existing items, so it is left for a separate decision.
 
 ---
 
