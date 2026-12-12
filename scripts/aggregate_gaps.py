@@ -8,7 +8,8 @@ backlog item.
 
 Two gap strings count as the same gap when they are equal after lowercasing,
 removing punctuation and collapsing whitespace. A gap is promoted when
-PROMOTE_THRESHOLD or more completed items raise it.
+PROMOTE_THRESHOLD or more completed items raise it. Entries that are not
+strings are skipped. The output is git-ignored: regenerate it before reading.
 
 Usage:
     python scripts/aggregate_gaps.py [--root /path/to/repo]
@@ -19,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -42,12 +44,15 @@ def _read_gaps(path: Path) -> list[str]:
         return []
     try:
         meta = yaml.safe_load(match.group(1)) or {}
-    except yaml.YAMLError:
+    except yaml.YAMLError as exc:
+        print(f"warning: skipped {path.name}: frontmatter does not parse ({exc})", file=sys.stderr)
         return []
     gaps = meta.get("gaps") if isinstance(meta, dict) else None
+    if isinstance(gaps, str):
+        gaps = [gaps]
     if not isinstance(gaps, list):
         return []
-    return [str(g).strip() for g in gaps if str(g).strip()]
+    return [g.strip() for g in gaps if isinstance(g, str) and g.strip()]
 
 
 def build_gap_registry(root: Path) -> dict[str, dict[str, Any]]:

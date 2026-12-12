@@ -17,13 +17,13 @@ Begin exactly at the step indicated in the **Action** line above. Do not
 re-run earlier steps unless the Action explicitly says to.
 
 **Gap check (every session, before that step):** run
-`python scripts/aggregate_gaps.py` and read `state/gap_registry.json`. For each
-gap with `"promote": true`, search `Research/backlog/`, `Research/in-progress/`
-and `Research/completed/` for an item that already asks that question. If none
-does, create one in `Research/backlog/` from `Research/_template.md`, following
-the rules for new backlog items, and list the raising items' slugs in its
-`related:` field. Commit `state/gap_registry.json` and any new items with the
-session's work.
+`python scripts/aggregate_gaps.py` and read `state/gap_registry.json` (it is
+git-ignored; never commit it). For each gap with `"promote": true`, search
+`Research/backlog/`, `Research/in-progress/` and `Research/completed/` for an
+item that already asks that question. If none does, create one in
+`Research/backlog/` from `Research/_template.md`, following the rules for new
+backlog items, list the raising items' slugs in its `related:` field, and
+commit it with the session's work.
 
 ---
 
@@ -75,7 +75,7 @@ other governance surfaces your conclusions touch.
   slugs that are near-synonyms of existing ones — use the alias map to find the correct
   canonical form. For example: use `agentic-ai` not `ai`; use `llm-reasoning` not
   `prompt-engineering`; use `tools-infrastructure` not `workflow`. If no canonical theme
-  fits, record the concept in `gaps:` frontmatter rather than creating a new slug.
+  fits, record the concept in `theme_gaps:` frontmatter rather than creating a new slug.
 
 ### 2. Research the item -- follow the research skill in full
 
@@ -195,10 +195,11 @@ insights. Write into `### §5 Depth and Breadth Expansion`.
 `### §6 Synthesis` in the Research Skill Output section.
 
 Then extract 1–5 open questions this research could not answer (from Risks,
-Gaps, and Uncertainties and Open Questions) and write them as short strings
-into the item's `gaps:` frontmatter list. Write each as a self-contained
-question, so the same gap raised by another item reads the same way.
-`scripts/aggregate_gaps.py` counts them across completed items.
+Gaps, and Uncertainties and Open Questions) and write them into the item's
+`gaps:` frontmatter as a block list, each string double-quoted. Write each as a
+self-contained question. Run `python scripts/aggregate_gaps.py` and read
+`state/gap_registry.json`: where an existing gap asks the same question, copy
+its `text` exactly, so the two are counted as one gap.
 
 **§7 Recursive Review:** Validate that every section is justified, all threads
 synthesised, every claim sourced or labelled, all uncertainties explicit.

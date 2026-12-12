@@ -86,3 +86,24 @@ def test_written_registry_schema(tmp_path: Path) -> None:
             "promote": False,
         }
     }
+
+
+def test_bare_string_gap_is_read_as_one_gap(tmp_path: Path) -> None:
+    _completed(tmp_path, "a", 'gaps: "Open question"')
+    assert build_gap_registry(tmp_path)["open question"]["items"] == ["a"]
+
+
+def test_non_string_entries_are_skipped(tmp_path: Path) -> None:
+    _completed(tmp_path, "a", 'gaps: [~, 42, 2026-01-01, yes, {k: v}, [x], "Real gap"]')
+    assert list(build_gap_registry(tmp_path)) == ["real gap"]
+
+
+def test_unparseable_frontmatter_warns(tmp_path: Path, capsys) -> None:
+    _completed(tmp_path, "bad", "gaps: [What is X: really?]\n  bad: [")
+    assert build_gap_registry(tmp_path) == {}
+    assert "bad.md" in capsys.readouterr().err
+
+
+def test_gap_registry_is_not_committed() -> None:
+    gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "state/gap_registry.json" in gitignore.splitlines()

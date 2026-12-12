@@ -258,6 +258,8 @@ def test_prompt_writes_gaps_and_checks_gap_registry() -> None:
     assert "scripts/aggregate_gaps.py" in preselected
     assert "state/gap_registry.json" in preselected
     assert '"promote": true' in preselected
+    assert "never commit it" in preselected
+    assert "copy\nits `text` exactly" in synthesis or "copy its `text` exactly" in synthesis
 
 
 def test_prompt_instructs_single_item_only() -> None:

@@ -11,7 +11,7 @@ enriched across the corpus by W-0069.
 When writing or completing a research item, consult this vocabulary and assign **only
 canonical theme slugs** from the table below. Do not invent new slugs that are
 near-synonyms of existing canonical themes — use the alias map to find the correct
-canonical form. If a genuine concept is missing, record it in `gaps:` frontmatter and
+canonical form. If a genuine concept is missing, record it in `theme_gaps:` frontmatter and
 raise it for review against the ≥3-item growth-policy threshold.
 
 ## How to read this file
@@ -29,7 +29,7 @@ A new canonical slug may be added to this vocabulary **only when**:
    token Jaccard similarity < 0.6 against every existing canonical slug.
 3. A human reviewer confirms the addition during a `theme-review.yml` workflow run (W-0080).
 
-Do not add new themes during research sessions. Record the gap in `gaps:` frontmatter
+Do not add new themes during research sessions. Record the gap in `theme_gaps:` frontmatter
 instead. The monthly review workflow surfaces candidates automatically.
 
 ## Canonical themes
