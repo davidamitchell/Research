@@ -1728,9 +1728,9 @@ Analysis (2026-05-29) found that `make_display_title` applied an unconstrained r
 
 ## W-0083
 
-status: open
+status: done
 created: 2026-05-29
-updated: 2026-05-29
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1750,13 +1750,17 @@ The chosen approach must be documented and applied consistently. A regression te
 
 Identified 2026-05-29 during search consistency audit. The discrepancy means a search for "UELGF" on Browse will match the (already-bad) display title `'UELGF'`, but a search on the full search page will match the complete title text. Conversely, searching for a term in the subtitle that `make_display_title` discards will produce results on the full search page but zero results on Browse/all-items. Blocked on W-0082 to understand what `display_title` will contain after the fix.
 
+### Notes
+
+- 2026-12-12: Done. Every surface now searches the full front-matter title: browse cards put `title` in `data-title` (display still uses `display_title`), and `search-runtime.js` builds its blob from `full_title` (its `title` field is the shortened display title). Test: `test_runtime_and_browse_search_the_full_title`.
+
 ---
 
 ## W-0084
 
-status: open
+status: done
 created: 2026-05-29
-updated: 2026-05-29
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1780,6 +1784,10 @@ Tests cover: phrase bonus applies on all surfaces, alias expansion consistent ac
 ### Context
 
 Identified 2026-05-29 during search consistency audit. A user searching for `"artificial intelligence"` on Browse gets results (alias expands `ai` to match); the same search on the full search page gets zero results unless the literal string `"artificial intelligence"` appears in the title or question excerpt. The phrase bonus means Browse rewards exact phrase matches with a much higher score threshold than the full search page. The stem-form gap (`ing`, `ed`) means `"governing"` matches on Browse but not on the full search page.
+
+### Notes
+
+- 2026-12-12: Done. One scorer, `scripts/search/src/search-match.js`: `search-runtime.js` imports it and `build_site.py` inlines the same file into `BROWSE_JS`, so they cannot drift again (ADR-0017 said they were shared; they had diverged). It has the phrase bonus, `ing`/`ed` stems, diacritic folding, and aliases incl. `rag`, `iam`, `apm`, `itsm`. Browse now orders visible cards by score while searching. Fixed two matcher bugs found by the new UI test: a multi-word alias prefix-matched single words (`llm` matched "large"), and a 1-2 letter text token counted as a prefix of the query (`ai` matched any text containing "a"). Tests: `tests/test_search_match.py` (node), Playwright `browse and search pages expand the same acronym`.
 
 ---
 

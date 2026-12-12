@@ -97,8 +97,7 @@ def test_search_runtime_uses_shared_score_matcher() -> None:
     runtime = (
         Path(__file__).parent.parent / "scripts" / "search" / "src" / "search-runtime.js"
     ).read_text(encoding="utf-8")
-    assert "function scoreSearchMatch(" in runtime
-    assert "function normalizeForSearch(" in runtime
+    assert "import { scoreSearchMatch } from './search-match.js'" in runtime
 
 
 def test_search_runtime_does_not_require_worker_bootstrap() -> None:
