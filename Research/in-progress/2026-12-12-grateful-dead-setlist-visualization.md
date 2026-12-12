@@ -166,7 +166,7 @@ Cleveland and McGill (1984) report two experiments in which subjects judged what
 
 Their paper reports that judgment error grew as the distance between compared elements along the axis perpendicular to the common scale increased, so position on a common scale degrades when compared items sit far apart. [fact; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf]
 
-The widely reproduced full ordering (position on a common scale, position on non-aligned scales, length with direction and angle, area, volume with curvature, shading with colour saturation) is described by a secondary summary as their 1984 ranking. [inference; source: https://usefuldatatips.com/tips/visualization/visual-encoding-hierarchy] The two experiments tested only position, length and angle, so the lower ranks (area, volume, curvature, shading) rest on the authors' theory and conjecture rather than on those experiments. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf]
+The full ordering (position on a common scale, position on non-aligned scales, length with direction and angle, area, volume with curvature, shading with colour saturation) is described by a secondary summary as their 1984 ranking. [inference; source: https://usefuldatatips.com/tips/visualization/visual-encoding-hierarchy] The two experiments tested only position, length and angle, so the lower ranks (area, volume, curvature, shading) rest on the authors' theory and conjecture rather than on those experiments. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf]
 
 Access note: scanned primary Portable Document Format (PDF) file yielded little extractable text; full ranking list confirmed only through the secondary summary.
 
@@ -371,7 +371,7 @@ The checklist appears in §6 Synthesis and Findings, with each row marked as sou
 3. Small multiples help with wide visual spans and shared-space lines help with narrow spans, so the choice depends on how many setlist series overlap. [fact; source: https://pubmed.ncbi.nlm.nih.gov/20975129/]
 4. The five-way decision partition is derived from three sources, and no source states it. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]
 5. Storytelling elements raised accuracy in one bundled study, and a minority found annotation distracting. [fact; source: https://arxiv.org/abs/2402.12634]
-6. Mobile practice removes more than it adds, and the stated cost is message loss. [fact; source: https://arxiv.org/abs/2104.07724]
+6. Mobile practice removes elements more often than it adds them (37.7 versus 11.3 percent), and the stated cost is message loss. [fact; source: https://arxiv.org/abs/2104.07724]
 7. Counting a song once per show and once per performance gives different totals whenever a sandwich occurs. [inference; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf]
 8. Source disagreement on show counts, venue strings and titles is documented, so the entity-resolution layer is a precondition rather than an optional step. [inference; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
 
@@ -395,7 +395,7 @@ Behavioural lens: because 16 Shao et al. participants found annotations distract
 
 Economic lens: hand-curated merge workflows such as the Grateful Dead-iverse merge keys cost maintainer time, which favours a deterministic alias table that is reviewed once. [inference; source: https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
 
-Accessibility lens: Apple guidance of 44 by 44 points and the Web Content Accessibility Guidelines (WCAG) minimum of 24 by 24 CSS pixels give a floor below the 48 dp Android recommendation. [fact; source: https://govtnz.github.io/web-a11y-guidance/ka/accessible-ux-best-practices/mobile-apps/mobile-app-a11y-by-feature-type/touch-and-pointer-target-sizing.html]
+Accessibility lens: a government summary reports Apple guidance of 44 by 44 points and a Web Content Accessibility Guidelines (WCAG) minimum of 24 by 24 CSS pixels, which sit below the 48 dp Android recommendation. [inference; source: https://govtnz.github.io/web-a11y-guidance/ka/accessible-ux-best-practices/mobile-apps/mobile-app-a11y-by-feature-type/touch-and-pointer-target-sizing.html]
 
 ### §6 Synthesis
 
@@ -403,21 +403,22 @@ Accessibility lens: Apple guidance of 44 by 44 points and the Web Content Access
 
 **Executive summary:**
 
-Setlist exploration is best served by position-based encodings from a zero baseline, small multiples for many overlapping series, a reader-driven narrative with limited annotation, and a mobile view that keeps only a few core tasks. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/; https://arxiv.org/abs/2104.07724]
+The evidence supports, as a derived design default, position-based encodings from a zero baseline, small multiples where series span a wide visual range, an author-chosen opening followed by free exploration, and a mobile view that keeps only a few core tasks. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/; https://arxiv.org/abs/2104.07724; https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf]
 The checklist derived from this evidence is a design inference, because no cited source maps encodings to setlist questions directly. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]
 Data preconditions matter as much as encoding: venue, date and title variants and sandwiched songs need an explicit resolution and counting layer. [inference; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
 The legend, over-annotation and sandwich failures named in the question are unconfirmed in the three named projects. [inference; source: https://github.com/MichaelAdamBerry/darkstar-project]
 
-**Key findings:** see the numbered list in Findings below (Key Findings 1 to 8 are mirrored unchanged).
+**Key findings:** see the numbered list in Findings below (Key Findings 1 to 9 are mirrored unchanged).
 
-1. Position on a common scale was judged more accurately than length or angle in Cleveland and McGill's two experiments, so counts and rankings of songs should use aligned dots or bars. ([fact]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf)
+1. Position on a common scale was judged more accurately than length or angle in Cleveland and McGill's two experiments. ([fact]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf) Counts and rankings of songs should therefore use aligned dots or bars as a design default. ([inference]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf)
 2. Separate small-multiple panels were more efficient than shared-space line charts for series with a large visual span, while shared lines remained better for small spans, so the panel choice depends on series overlap. ([fact]; medium confidence; source: https://pubmed.ncbi.nlm.nih.gov/20975129/)
 3. The mapping from five question types to encodings (magnitude, trend, part-to-whole, distribution, coverage) is derived from three sources and no source states it, so it is a reasoned design default. ([inference]; medium confidence; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/)
-4. Bundled storytelling elements raised accuracy in a 103-participant study without an overall speed gain, and 16 participants found some of them distracting, so annotation should be limited and optional. ([fact]; medium confidence; source: https://arxiv.org/abs/2402.12634)
-5. Responsive news visualizations mostly remove elements on small screens, and large-to-small adaptation trades density against message loss, so a phone view should keep few tasks and drop the rest deliberately. ([fact]; medium confidence; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724)
+4. Bundled storytelling elements raised accuracy across question types in a 103-participant study without an overall speed gain, and 26 participants found emphasis elements helpful while 16 found them distracting. ([fact]; medium confidence; source: https://arxiv.org/abs/2402.12634) Because the split is uneven but not one-sided, a headline annotation with optional extra annotation is a reasonable design default. ([inference]; medium confidence; source: https://arxiv.org/abs/2402.12634)
+5. In 231 responsive news visualizations, portrait views removed elements more often (87, or 37.7 percent) than they added them (26, or 11.3 percent), and large-to-small adaptation trades density against message loss. ([fact]; medium confidence; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724) A phone view should therefore keep few tasks and drop the rest deliberately. ([inference]; medium confidence; source: https://arxiv.org/abs/2104.07724)
 6. A sandwich lists one song twice in one show, and no published counting rule was found, so reporting both instances and show appearances is a design inference. ([inference]; medium confidence; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf)
-7. Documented projects show venue, title and duplicate-show variants and rely on manual verification or merge workflows, which makes an alias and review layer a data precondition. ([fact]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md)
-8. The Darkstar Project README records scaling problems with layered Scalable Vector Graphics (SVG), a late mobile redesign and doubts about its radial bar chart, which supports avoiding fixed-coordinate SVG and radial bars. ([fact]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project)
+7. Documented projects show venue, title and duplicate-show variants and rely on manual verification or merge workflows. ([fact]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md) An alias and review layer is therefore a data precondition for any visualization built on them. ([inference]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time)
+8. The Darkstar Project README records scaling problems with layered Scalable Vector Graphics (SVG), a late mobile redesign and doubts about its radial bar chart. ([fact]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project) Avoiding fixed-coordinate SVG and radial bars follows as a design default. ([inference]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project)
+9. Segel and Heer describe Martini Glass, Interactive Slideshow and Drill-Down structures that differ in how much the author or the reader steers, and a setlist explorer that opens on one author-chosen show before free exploration is a design inference from the Martini Glass structure. ([inference]; medium confidence; source: https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf)
 
 **Evidence map:** see the table in Findings below.
 
@@ -474,21 +475,22 @@ confidence: medium
 
 ### Executive Summary
 
-Setlist exploration is best served by position-based encodings from a zero baseline, small multiples for many overlapping series, a reader-driven narrative with limited annotation, and a mobile view that keeps only a few core tasks. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/; https://arxiv.org/abs/2104.07724]
+The evidence supports, as a derived design default, position-based encodings from a zero baseline, small multiples where series span a wide visual range, an author-chosen opening followed by free exploration, and a mobile view that keeps only a few core tasks. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/; https://arxiv.org/abs/2104.07724; https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf]
 The checklist derived from this evidence is a design inference, because no cited source maps encodings to setlist questions directly. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]
 Data preconditions matter as much as encoding: venue, date and title variants and sandwiched songs need an explicit resolution and counting layer. [inference; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
 The legend, over-annotation and sandwich failures named in the question are unconfirmed in the three named projects. [inference; source: https://github.com/MichaelAdamBerry/darkstar-project]
 
 ### Key Findings
 
-1. Position on a common scale was judged more accurately than length or angle in Cleveland and McGill's two experiments, so counts and rankings of songs should use aligned dots or bars. ([fact]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf)
+1. Position on a common scale was judged more accurately than length or angle in Cleveland and McGill's two experiments. ([fact]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf) Counts and rankings of songs should therefore use aligned dots or bars as a design default. ([inference]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf)
 2. Separate small-multiple panels were more efficient than shared-space line charts for series with a large visual span, while shared lines remained better for small spans, so the panel choice depends on series overlap. ([fact]; medium confidence; source: https://pubmed.ncbi.nlm.nih.gov/20975129/)
 3. The mapping from five question types to encodings (magnitude, trend, part-to-whole, distribution, coverage) is derived from three sources and no source states it, so it is a reasoned design default. ([inference]; medium confidence; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/)
-4. Bundled storytelling elements raised accuracy in a 103-participant study without an overall speed gain, and 16 participants found some of them distracting, so annotation should be limited and optional. ([fact]; medium confidence; source: https://arxiv.org/abs/2402.12634)
-5. Responsive news visualizations mostly remove elements on small screens, and large-to-small adaptation trades density against message loss, so a phone view should keep few tasks and drop the rest deliberately. ([fact]; medium confidence; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724)
+4. Bundled storytelling elements raised accuracy across question types in a 103-participant study without an overall speed gain, and 26 participants found emphasis elements helpful while 16 found them distracting. ([fact]; medium confidence; source: https://arxiv.org/abs/2402.12634) Because the split is uneven but not one-sided, a headline annotation with optional extra annotation is a reasonable design default. ([inference]; medium confidence; source: https://arxiv.org/abs/2402.12634)
+5. In 231 responsive news visualizations, portrait views removed elements more often (87, or 37.7 percent) than they added them (26, or 11.3 percent), and large-to-small adaptation trades density against message loss. ([fact]; medium confidence; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724) A phone view should therefore keep few tasks and drop the rest deliberately. ([inference]; medium confidence; source: https://arxiv.org/abs/2104.07724)
 6. A sandwich lists one song twice in one show, and no published counting rule was found, so reporting both instances and show appearances is a design inference. ([inference]; medium confidence; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf)
-7. Documented projects show venue, title and duplicate-show variants and rely on manual verification or merge workflows, which makes an alias and review layer a data precondition. ([fact]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md)
-8. The Darkstar Project README records scaling problems with layered Scalable Vector Graphics (SVG), a late mobile redesign and doubts about its radial bar chart, which supports avoiding fixed-coordinate SVG and radial bars. ([fact]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project)
+7. Documented projects show venue, title and duplicate-show variants and rely on manual verification or merge workflows. ([fact]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md) An alias and review layer is therefore a data precondition for any visualization built on them. ([inference]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time)
+8. The Darkstar Project README records scaling problems with layered Scalable Vector Graphics (SVG), a late mobile redesign and doubts about its radial bar chart. ([fact]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project) Avoiding fixed-coordinate SVG and radial bars follows as a design default. ([inference]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project)
+9. Segel and Heer describe Martini Glass, Interactive Slideshow and Drill-Down structures that differ in how much the author or the reader steers, and a setlist explorer that opens on one author-chosen show before free exploration is a design inference from the Martini Glass structure. ([inference]; medium confidence; source: https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf)
 
 ### Evidence Map
 
@@ -501,6 +503,7 @@ The legend, over-annotation and sandwich failures named in the question are unco
 | [fact] Mobile adaptation removes more than it adds | https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724 | medium | News visualizations |
 | [inference] Two counters for sandwiches | https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf | medium | No published rule found |
 | [fact] Variants need alias and review layer | https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md | medium | Project documentation |
+| [inference] Martini Glass style opening for a setlist explorer | https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf | medium | Narrative structures not tested on setlists |
 | [fact] Darkstar scaling and radial chart issues | https://github.com/MichaelAdamBerry/darkstar-project | medium | Single README |
 
 ### Assumptions
@@ -525,9 +528,9 @@ The Deadlists schema was not parsed. [assumption; source: https://deadlists.com/
 
 ### Open Questions
 
-- Do legend or over-annotation failures appear in Grateful Dead visualization projects? [assumption; source: https://github.com/MichaelAdamBerry/darkstar-project]
-- Is there a published sandwich-counting rule? [assumption; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf]
-- What is the measured effect size of direct labels versus legends? [assumption; source: https://plotset.com/blog/legends-direct-labels-beat-keys]
+- Do legend or over-annotation failures appear in Grateful Dead visualization projects?
+- Is there a published sandwich-counting rule?
+- What is the measured effect size of direct labels versus legends?
 
 Design checklist (source-supported versus design inference):
 
