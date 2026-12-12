@@ -1254,9 +1254,9 @@ The corpus has grown to ~287 completed items, many produced before current quali
 
 ## W-0064
 
-status: open
+status: needing_refinement
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1271,6 +1271,10 @@ The site generator, item template, and research prompt are inspected for the roo
 ### Context
 
 Repeated content across completed items or site pages reduces the signal-to-noise ratio of the corpus and makes the published site appear low-quality. It also inflates the synthesis candidates page with false clusters (items that share text rather than concepts). Identifying and fixing the root cause prevents new items from reproducing the pattern. This is a maintenance slice that enables reliable quality signals downstream.
+
+### Notes
+
+- 2026-12-12: Returned with findings. `scripts/similarity_report.py` (pure-Python TF-IDF, threshold 0.85) writes `state/similarity_report.md`: across 480 completed items only one Findings pair exceeds 0.85 (`2026-04-26-ms-copilot-cowork` and `2026-04-30-claude-vs-m365-copilot-cowork-comparison`, 0.92, a comparison item reusing its predecessor). Root causes checked: (a) prompt boilerplate copied into Findings: not found at Findings level. (b) template text surviving: the italic Research Skill Output note survives in about 300 items (not rendered on the site); fixed in the template by making it an HTML comment, existing items untouched. (c) site duplication: 209 of 480 item pages repeat sentences, because the Key claims panel at the top quotes the Key Findings shown again under Findings, and source access notes appear in both the evidence map and Sources. The panel is a deliberate lead for skimmers, so removing or collapsing it is a site design decision, not a bug fix. Refine: decide whether item pages keep the Key claims panel; the rest of the outcome rests on a premise (widespread near-duplicate Findings) the report does not support.
 
 ---
 

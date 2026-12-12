@@ -61,7 +61,7 @@ Starting points — papers, articles, videos, repos, docs.
 
 ## Research Skill Output
 
-*(Full output from running the research skill — retained verbatim in the completed item. §§0–5 are the investigation; §6 seeds the Findings section below.)*
+<!-- Full output from running the research skill — retained verbatim in the completed item. §§0–5 are the investigation; §6 seeds the Findings section below. -->
 
 ### §0 Initialise
 
