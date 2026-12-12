@@ -2,7 +2,7 @@
 review_count: 2
 title: "Grateful Dead Setlist Visualization Design"
 added: 2026-12-12T05:01:59+00:00
-status: reviewing
+status: completed
 priority: medium  # low | medium | high
 blocks: []  # slugs (filename without .md) of backlog items that cannot start until this one is complete
 themes: [human-ai-interaction, knowledge-management, benchmarks-eval]
@@ -12,7 +12,7 @@ gaps:
   - "Which published rule, if any, defines how a sandwich song (a song split by another song) should be counted when ranking setlist statistics across sources?"
   - "How large is the measured effect of direct labels versus legends on comprehension accuracy in controlled experiments with peer-reviewed protocols?"
 started: 2026-12-12T09:17:17+00:00
-completed: ~
+completed: 2026-12-12T09:28:43+00:00
 output: []  # skill | tool | agent | knowledge | backlog-item
 cites: []          # slugs of items this item directly depends on or quotes
 related: []        # slugs of thematically connected items
