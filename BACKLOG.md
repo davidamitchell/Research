@@ -1048,7 +1048,7 @@ The current picker uses the `blocks` field only as a priority sort tiebreaker â€
 
 ### Notes
 
-- 2026-12-12: Done. `depends_on: []` in the template and `ResearchItem`; `cmd_pick` drops backlog items with an uncompleted dependency and logs them; `copilot-instructions.md` field table documents both fields; ADR-0019. In-progress items are resumed without a dependency check. Tests in `tests/test_research_cli.py` (unsatisfied, satisfied, empty, all blocked, model, template).
+- 2026-12-12: Done. `depends_on: []` in the template and `ResearchItem`; `cmd_pick` drops backlog items with an uncompleted dependency and logs them; `copilot-instructions.md` field table documents both fields; ADR-0019. In-progress items are resumed without a dependency check. Tests in `tests/test_research_cli.py` (unsatisfied, satisfied, empty, all blocked, model, template). After review: a bare-string `depends_on` is one slug (it was split into characters), `.md` is stripped, a mapping makes the item unparseable; ADR notes Knowledge/ slugs never satisfy it; the research prompt tells the agent when to set it.
 
 ---
 

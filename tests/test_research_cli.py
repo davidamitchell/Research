@@ -458,3 +458,36 @@ def test_template_has_depends_on_field() -> None:
     template = Path(__file__).parent.parent / "Research" / "_template.md"
     frontmatter = template.read_text(encoding="utf-8").split("---", 2)[1]
     assert any(line.startswith("depends_on: []") for line in frontmatter.splitlines())
+
+
+def test_item_model_reads_bare_string_depends_on_and_strips_md(research_dir: Path) -> None:
+    from src.research.item import ResearchItem
+
+    path = _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: dep-slug.md\n")
+    assert ResearchItem.from_file(path).depends_on == ["dep-slug"]
+
+
+def test_item_model_rejects_mapping_depends_on(research_dir: Path) -> None:
+    from src.research.item import ResearchItem
+
+    path = _pick_item(research_dir, "backlog", "2026-01-01-a.md", "depends_on: {a: 1}\n")
+    with pytest.raises(ValueError):
+        ResearchItem.from_file(path)
+
+
+def test_pick_skips_item_with_partly_satisfied_dependencies(
+    research_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _pick_item(research_dir, "completed", "2026-01-05-dep.md")
+    _pick_item(
+        research_dir, "backlog", "2026-01-01-a.md", "depends_on:\n  - 2026-01-05-dep\n  - other\n"
+    )
+    _pick_item(research_dir, "backlog", "2026-01-02-b.md")
+    assert _picked(research_dir, capsys) == "2026-01-02-b.md"
+
+
+def test_pick_resumes_in_progress_item_without_dependency_check(
+    research_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _pick_item(research_dir, "in-progress", "2026-01-01-a.md", "depends_on: [missing]\n")
+    assert _picked(research_dir, capsys) == "2026-01-01-a.md"

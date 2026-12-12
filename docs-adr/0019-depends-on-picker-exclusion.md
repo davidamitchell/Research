@@ -28,6 +28,11 @@ check, because they have already started.
   the picker logs the skipped item and its missing slugs at info level.
 - If every backlog item is excluded, `research pick` prints `{}` and the loop
   stops as it does for an empty backlog.
+- Only `Research/completed/` is checked. A slug naming a `Knowledge/` synthesis
+  item, or written with a typo, never satisfies the filter. A bare string is read
+  as one slug and a trailing `.md` is dropped; any other non-list value makes
+  the item unparseable, and the picker skips it with a warning.
+- `research start <filename>` run by hand is not checked.
 - Existing items have no `depends_on` field and stay eligible; no migration.
 - `blocks` and `depends_on` can describe the same edge from both ends. They are
   not cross-checked; `depends_on` is the one that is enforced.

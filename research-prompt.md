@@ -953,6 +953,9 @@ the date-and-slug portion of the filename (e.g.
   - `low` -- exploratory, no clear downstream dependency, nice-to-have.
   Set `blocks: []` unless the new item is a clear prerequisite for one or more
   other backlog items, in which case list their slugs (filename without `.md`).
+  Set `depends_on` to the slugs of completed-or-planned research items whose
+  findings the new item needs; `research pick` will not select it until each one
+  is in `Research/completed/`. Otherwise leave `depends_on: []`.
 - **New backlog items must be created in `Research/backlog/`**, never in
   `Research/in-progress/` or the repo root. Use the filename format
   `YYYY-MM-DD-<slug>.md`.
