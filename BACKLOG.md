@@ -55,9 +55,9 @@ Python project tooling defined in `pyproject.toml` as the single source of truth
 
 ## W-0004
 
-status: open
+status: done
 created: 2026-02-27
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -66,6 +66,8 @@ updated: 2026-03-28
 ### Notes
 
 `.devcontainer/devcontainer.json` is absent — confirmed 2026-03-28. W-0004 was incorrectly marked done. Reopened. See W-0036 for the full environment consistency work that will deliver this.
+
+2026-12-12: Done. `.devcontainer/devcontainer.json`, `Makefile` and `.env.example` are present; the dev container now runs `make dev-install`, initialises `.github/skills` and copies `.env.example` on creation (W-0036). Not run in a Codespace from here.
 
 ---
 
@@ -583,9 +585,9 @@ All three share the goal of making the research corpus navigable, connected, and
 
 ## W-0035
 
-status: open
+status: done
 created: 2026-03-28
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -600,13 +602,17 @@ Findings stored in `Research/completed/2026-03-28-agent-instruction-loading.md`.
 
 ADR-0006 removed `AGENTS.md` on the assumption that `.github/copilot-instructions.md` was sufficient for all agents. If either the Copilot coding agent or Claude iOS requires `AGENTS.md` to locate instructions reliably, that assumption is wrong. The research item `Research/backlog/2026-03-28-agent-instruction-loading-and-skills-access.md` investigates this.
 
+### Notes
+
+2026-12-12: Done before this check. Findings are in `Research/completed/2026-03-28-agent-instruction-loading-and-skills-access.md` (a different filename from the one this Outcome names); ADR-0006 stands.
+
 ---
 
 ## W-0036
 
-status: open
+status: done
 created: 2026-03-28
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -618,13 +624,17 @@ Three agent entry points exist: (1) Copilot coding agent via assigned GitHub iss
 
 Blocked on W-0035 (need to know what each agent reads before specifying what to write).
 
+### Notes
+
+2026-12-12: Done. Dev container `postCreateCommand` is `make dev-install && git submodule update --init .github/skills && cp -n .env.example .env`; `copilot-setup-steps.yml` checks out pinned submodules and now sets up Python 3.11 and runs `make dev-install`; `.github/copilot-instructions.md` opens with the two setup commands for agents without a container; `research-loop.yml` installs with `make dev-install` instead of its own pip line. `make check` passes; pytest 652 passed, 1 failed only because TAVILY_API_KEY is unset here.
+
 ---
 
 ## W-0037
 
-status: open
+status: done
 created: 2026-03-28
-updated: 2026-03-28
+updated: 2026-12-12
 
 ### Outcome
 
@@ -638,6 +648,10 @@ Findings stored in `Research/completed/2026-03-28-agent-env-setup-schema.md`. Di
 ### Context
 
 Before writing `.devcontainer/devcontainer.json` and `copilot-setup-steps.yml`, the schema and runtime behaviour of each must be verified. The research item `Research/backlog/2026-03-28-environment-setup-consistency.md` covers this as Q1–Q3.
+
+### Notes
+
+2026-12-12: Done before this check. Findings are in `Research/completed/2026-03-28-environment-setup-consistency.md` (a different filename from the one this Outcome names), which answers all three questions.
 
 ---
 
@@ -659,9 +673,9 @@ STORM (NAACL 2024) demonstrated a +10% improvement in coverage breadth against b
 
 ## W-0039
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -671,13 +685,17 @@ updated: 2026-04-27
 
 The research loop runs a monologue, not a dialogue. STORM's simulated expert conversation surfaces gaps that single-pass question decomposition misses. The `sequential_thinking` MCP server is already configured in `.mcp.json` and is the nearest available equivalent. Adding an adversarial challenge step after drafting findings — before finalising — catches shallow reasoning before the item is committed.
 
+### Notes
+
+- 2026-12-12: Done. `research-prompt.md` Step 4 opens with a sceptic pass that uses the `sequential_thinking` server (inline reasoning where it is unavailable, as on the Copilot runner) for at least two objections; unresolved ones go to `### Risks, Gaps, and Uncertainties` (the template's heading). Placed in Step 4 because Step 3 seeds Findings. Test: `test_prompt_has_sceptic_pass_with_sequential_thinking`.
+
 ---
 
 ## W-0040
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -695,13 +713,17 @@ Tests cover: template field presence, script output schema, promotion threshold 
 
 ~280 instances of gap/risk language exist across completed items but all are inside body text — none are structured data. There is no mechanism to turn "outstanding question X" into a backlog item, and no way to query the gap corpus. This is the biggest structural gap in the research system. The Knowledge Explorer pattern (structured gap register with automatic promotion) is the design to follow. Lightweight: YAML list in frontmatter + a Python aggregator script.
 
+### Notes
+
+- 2026-12-12: Done. (a) `gaps: []` in `Research/_template.md`. (b) `scripts/aggregate_gaps.py` writes `state/gap_registry.json`; near-identical means equal after lowercasing, removing punctuation and collapsing whitespace (no fuzzy threshold), and an item repeating a gap counts once. (c) Step 2 §6 tells the agent to write 1–5 gaps. (d) Promotion at 3 items; the gap check runs in the Pre-Selected Item section because sessions start at the step their Action names, not at Step 1. Tests: `tests/test_aggregate_gaps.py`, `test_prompt_writes_gaps_and_checks_gap_registry`. The 480 existing completed items were not backfilled, so the registry starts empty and fills only from new items. After review: the registry is git-ignored and regenerated on read (a committed copy left the tree dirty before Step 8's `git pull --rebase`); the theme rule that also wrote to `gaps:` now writes to `theme_gaps:` (`research-prompt.md` Step 1, `docs/themes-vocabulary.md`); the script skips non-string entries and warns on unparseable frontmatter; agents copy an existing gap's exact wording, since matching is exact after normalisation.
+
 ---
 
 ## W-0041
 
-status: open
+status: needing_refinement
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -713,13 +735,17 @@ A corresponding instruction at §0 Initialise: query the memory graph for entiti
 
 The `@modelcontextprotocol/server-memory` MCP server is already configured in `.mcp.json` but is not used by the research loop. The loop currently accumulates knowledge in files but does not build a cross-session knowledge graph. The pattern from Letta and persistent memory systems: as each item completes, key concepts and relations are written into the graph; subsequent sessions query the graph first. This converts the corpus from passive storage into an active, queryable knowledge base. Implementation is ~10 lines of prompt instruction using existing infrastructure.
 
+### Notes
+
+- 2026-12-12: Returned. The outcome cannot persist across sessions as written: `.github/mcp.json` starts `@modelcontextprotocol/server-memory` with no `MEMORY_FILE_PATH`, so the graph is written to `memory.jsonl` in the npx package directory (package README), which is discarded with each Actions runner. A refined outcome must name where the graph is stored (for example a committed `state/memory.jsonl`) and how concurrent loop runs avoid conflicting writes to it. It must also account for `.github/copilot-instructions.md` listing `memory` as typically unavailable on the Copilot cloud runner, where the loop runs.
+
 ---
 
 ## W-0042
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -728,6 +754,10 @@ updated: 2026-04-27
 ### Context
 
 The `arxiv_mcp_server` MCP is configured in `.mcp.json` but the research prompt does not instruct the agent to use it for claim verification. Academic research systems use citation verification (claim → find the paper → check what the paper actually says) rather than multi-source frequency agreement. This is a higher-fidelity verification heuristic. The step applies only to anchor claims — those that Key Findings directly depend on — to keep session time bounded.
+
+### Notes
+
+- 2026-12-12: Done. `research-prompt.md` Step 2 has an Anchor claim verification paragraph: literature anchor claims are checked against the primary paper via the `arxiv` MCP server, arXiv ID recorded, else downgraded to [inference] with a note. Deviation from the outcome text: a paper not on arXiv is verified at its DOI, and anchor claims from non-academic primary sources (docs, specs, datasets) are verified at that source, so non-academic items are not downgraded wholesale. `arxiv` is typically unavailable on the Copilot runner (`.github/copilot-instructions.md`), so the step falls back to fetching arxiv.org and never downgrades for a missing tool. Test: `test_prompt_has_arxiv_anchor_claim_verification`.
 
 ---
 
@@ -995,9 +1025,9 @@ W-0043 defines the canonical tag vocabulary as the goal; W-0053 provides the evi
 
 ## W-0054
 
-status: open
+status: done
 created: 2026-04-27
-updated: 2026-04-27
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1015,6 +1045,10 @@ ADR required (picker behaviour change — items can now be excluded from picking
 ### Context
 
 The current picker uses the `blocks` field only as a priority sort tiebreaker — items with non-empty `blocks` lists are sorted higher, but items listed in `blocks` are not prevented from being picked before their prerequisites complete. Synthesis items that depend on multiple primary items being done first can be auto-started before their sources are available. The `depends_on` field provides actual gating: if prerequisites are not complete, the item is invisible to the picker.
+
+### Notes
+
+- 2026-12-12: Done. `depends_on: []` in the template and `ResearchItem`; `cmd_pick` drops backlog items with an uncompleted dependency and logs them; `copilot-instructions.md` field table documents both fields; ADR-0019. In-progress items are resumed without a dependency check. Tests in `tests/test_research_cli.py` (unsatisfied, satisfied, empty, all blocked, model, template). After review: a bare-string `depends_on` is one slug (it was split into characters), `.md` is stripped, a mapping makes the item unparseable; ADR notes Knowledge/ slugs never satisfy it; the research prompt tells the agent when to set it.
 
 ---
 
@@ -1118,9 +1152,9 @@ When new or modified process steps (such as §0.5b Perspective Discovery) are pr
 
 ## W-0060
 
-status: open
+status: done
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1135,6 +1169,10 @@ Each completed research item has a dedicated GH Pages page that renders its meta
 ### Context
 
 Current individual item pages show only the Markdown body. Readers cannot see relationship metadata (cites, related, superseded_by) or quality signals (confidence, item_type) without reading the raw frontmatter. Making these fields visible on rendered pages enables readers to assess item quality, trace citation chains, and navigate the corpus without accessing GitHub directly. Companion to W-0061 (synthesis candidates page).
+
+### Notes
+
+- 2026-12-12: Done. Most of it already existed on item pages: `cites` and `related` render as linked lists, `superseded_by` as a linked deprecation banner, and empty fields are omitted. Added the missing part: labelled badges for every item (`Type: primary` or `Type: synthesis`, `Confidence: high|medium|low`), where only synthesis items had a type badge and confidence showed a bare word. Tests: `tests/test_build_site.py` Item page metadata section (labels, links, omission, deprecation).
 
 ---
 
@@ -1168,9 +1206,9 @@ Blocked on W-0069 (ai_themes backfill) and W-0070 (ai_themes wired into site).
 
 ## W-0062
 
-status: open
+status: archived
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1185,6 +1223,10 @@ All tags across `Research/completed/` and `Research/backlog/` conform to the can
 ### Context
 
 W-0043 (canonical vocabulary) and W-0053 (tag report script) are done but the corpus has not been fully re-canonicalised since the vocabulary was defined. Tags accumulate with every new completed item. This slice closes the loop: running canonicalisation to completion so that the tag report is a green signal rather than an ongoing list of candidates. Blocked on W-0043 and W-0053 (both done).
+
+### Notes
+
+- 2026-12-12: Archived as superseded. ADR-0018 retired `tags:` in favour of `themes:` governed by `docs/themes-vocabulary.md`; 480 of 481 completed items carry `themes:`, no workflow runs `tag_report.py` or `canonicalise_tags.py`, and `tag-review.yml` no longer exists. 18 completed items still hold a legacy `tags:` field; removing it would edit existing items, so it is left for a separate decision.
 
 ---
 
@@ -1212,9 +1254,9 @@ The corpus has grown to ~287 completed items, many produced before current quali
 
 ## W-0064
 
-status: open
+status: needing_refinement
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1229,6 +1271,10 @@ The site generator, item template, and research prompt are inspected for the roo
 ### Context
 
 Repeated content across completed items or site pages reduces the signal-to-noise ratio of the corpus and makes the published site appear low-quality. It also inflates the synthesis candidates page with false clusters (items that share text rather than concepts). Identifying and fixing the root cause prevents new items from reproducing the pattern. This is a maintenance slice that enables reliable quality signals downstream.
+
+### Notes
+
+- 2026-12-12: Returned with findings. `scripts/similarity_report.py` (pure-Python TF-IDF, threshold 0.85) writes `state/similarity_report.md`: across 480 completed items only one Findings pair exceeds 0.85 (`2026-04-26-ms-copilot-cowork` and `2026-04-30-claude-vs-m365-copilot-cowork-comparison`, 0.92, a comparison item reusing its predecessor). Root causes checked: (a) prompt boilerplate copied into Findings: not found at Findings level. (b) template text surviving: the italic Research Skill Output note survives in about 300 items (not rendered on the site); fixed in the template by making it an HTML comment, existing items untouched. (c) site duplication: 209 of 480 generated item pages repeat a sentence of over 80 characters (ad hoc count over `docs/research/*.html`, script not kept), because the Key claims panel at the top quotes the Key Findings shown again under Findings, and source access notes appear in both the evidence map and Sources. The panel is a deliberate lead for skimmers, so removing or collapsing it is a site design decision, not a bug fix. Refine: decide whether item pages keep the Key claims panel; the rest of the outcome rests on a premise (widespread near-duplicate Findings) the report does not support.
 
 ---
 
@@ -1324,9 +1370,9 @@ W-0051 (synthesis workflow) and W-0052 (authoring workflow) exist but have never
 
 ## W-0069
 
-status: ready
+status: done
 created: 2026-05-11
-updated: 2026-05-11
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1340,6 +1386,10 @@ All completed research items carry an `ai_themes` frontmatter field drawn from t
 ### Context
 
 `src/pipeline/_gemini.py` implements the Gemini client factory, adaptive rate limiter (`_RateLimiter`), and model cascade (`_ModelCascade`) ported from `davidamitchell/Latest-developments-`. `scripts/enrich_items.py` adds `ai_themes` to completed items idempotently. The branch has 47 passing unit tests, a clean ruff check, ADR-0015, and the `GEMINI_API_KEY` secret is confirmed present in the repository. This is the prerequisite for W-0070 and W-0061.
+
+### Notes
+
+2026-12-12: Done before this check. The enrichment code (`src/pipeline/_gemini.py`, `scripts/enrich_items.py`, `.github/workflows/enrich-items.yml`) is on `main`; the backfill ran five times on 2026-05-23, all successful. The field was later renamed from `ai_themes` to `themes` (the script still reads the legacy name), and 480 of 480 completed items carry `themes:`. CI on `main` is green.
 
 ---
 
@@ -1686,9 +1736,9 @@ Analysis (2026-05-29) found that `make_display_title` applied an unconstrained r
 
 ## W-0083
 
-status: open
+status: done
 created: 2026-05-29
-updated: 2026-05-29
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1708,13 +1758,17 @@ The chosen approach must be documented and applied consistently. A regression te
 
 Identified 2026-05-29 during search consistency audit. The discrepancy means a search for "UELGF" on Browse will match the (already-bad) display title `'UELGF'`, but a search on the full search page will match the complete title text. Conversely, searching for a term in the subtitle that `make_display_title` discards will produce results on the full search page but zero results on Browse/all-items. Blocked on W-0082 to understand what `display_title` will contain after the fix.
 
+### Notes
+
+- 2026-12-12: Done. Every surface now searches the full front-matter title: browse cards put `title` in `data-title` (display still uses `display_title`), and `search-runtime.js` builds its blob from `full_title` (its `title` field is the shortened display title). Test: `test_runtime_and_browse_search_the_full_title`.
+
 ---
 
 ## W-0084
 
-status: open
+status: done
 created: 2026-05-29
-updated: 2026-05-29
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1739,13 +1793,17 @@ Tests cover: phrase bonus applies on all surfaces, alias expansion consistent ac
 
 Identified 2026-05-29 during search consistency audit. A user searching for `"artificial intelligence"` on Browse gets results (alias expands `ai` to match); the same search on the full search page gets zero results unless the literal string `"artificial intelligence"` appears in the title or question excerpt. The phrase bonus means Browse rewards exact phrase matches with a much higher score threshold than the full search page. The stem-form gap (`ing`, `ed`) means `"governing"` matches on Browse but not on the full search page.
 
+### Notes
+
+- 2026-12-12: Done. One scorer, `scripts/search/src/search-match.js`: `search-runtime.js` imports it and `build_site.py` inlines the same file into `BROWSE_JS`, so they cannot drift again (ADR-0017 said they were shared; they had diverged). It has the phrase bonus, `ing`/`ed` stems, diacritic folding, and aliases incl. `rag`, `iam`, `apm`, `itsm`. Browse now orders visible cards by score while searching. Fixed two matcher bugs found by the new UI test: a multi-word alias prefix-matched single words (`llm` matched "large"), and a 1-2 letter text token counted as a prefix of the query (`ai` matched any text containing "a"). Tests: `tests/test_search_match.py` (node), Playwright `browse and search pages expand the same acronym`. After review: stems keep at least 3 characters (`is` had become `i` and matched almost everything); `ci.yml` sets up Node so the scorer tests cannot skip in CI.
+
 ---
 
 ## W-0085
 
-status: open
+status: done
 created: 2026-08-21
-updated: 2026-08-21
+updated: 2026-12-12
 
 ### Outcome
 
@@ -1759,3 +1817,7 @@ The fix requires:
 ### Context
 
 Identified 2026-08-21 while researching `2026-08-20-flat-vector-rag-context-collision`, which cites the same Belief-R paper and needed to verify its venue directly against the ACL Anthology and arXiv pages before use.
+
+### Notes
+
+2026-12-12: Done before this check. The older item no longer says "EACL 2023"; it cites Wilie et al. (2024) with the arXiv link.

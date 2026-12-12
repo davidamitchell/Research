@@ -18,6 +18,7 @@ class ResearchItem:
     priority: str  # low | medium | high
     tags: list[str] = field(default_factory=list)
     blocks: list[str] = field(default_factory=list)
+    depends_on: list[str] = field(default_factory=list)
     output: list[str] = field(default_factory=list)
     cites: list[str] = field(default_factory=list)
     related: list[str] = field(default_factory=list)
@@ -66,6 +67,7 @@ class ResearchItem:
             priority=meta.get("priority", "medium"),
             tags=meta.get("tags") or [],
             blocks=meta.get("blocks") or [],
+            depends_on=_slug_list(meta.get("depends_on"), path),
             output=meta.get("output") or [],
             cites=meta.get("cites") or [],
             related=meta.get("related") or [],
@@ -85,3 +87,14 @@ class ResearchItem:
             "completed": "completed",
         }
         return mapping.get(self.status, "backlog")
+
+
+def _slug_list(value: object, path: Path) -> list[str]:
+    """Normalise a slug-list field: a bare string is one slug; ``.md`` is dropped."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        raise ValueError(f"depends_on in {path} must be a list of slugs")
+    return [s.strip().removesuffix(".md") for s in (str(v) for v in value) if s.strip()]

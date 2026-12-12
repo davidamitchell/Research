@@ -16,6 +16,15 @@ Work on this item only:
 Begin exactly at the step indicated in the **Action** line above. Do not
 re-run earlier steps unless the Action explicitly says to.
 
+**Gap check (every session, before that step):** run
+`python scripts/aggregate_gaps.py` and read `state/gap_registry.json` (it is
+git-ignored; never commit it). For each gap with `"promote": true`, search
+`Research/backlog/`, `Research/in-progress/` and `Research/completed/` for an
+item that already asks that question. If none does, create one in
+`Research/backlog/` from `Research/_template.md`, following the rules for new
+backlog items, list the raising items' slugs in its `related:` field, and
+commit it with the session's work.
+
 ---
 
 ## Steps
@@ -66,7 +75,7 @@ other governance surfaces your conclusions touch.
   slugs that are near-synonyms of existing ones — use the alias map to find the correct
   canonical form. For example: use `agentic-ai` not `ai`; use `llm-reasoning` not
   `prompt-engineering`; use `tools-infrastructure` not `workflow`. If no canonical theme
-  fits, record the concept in `gaps:` frontmatter rather than creating a new slug.
+  fits, record the concept in `theme_gaps:` frontmatter rather than creating a new slug.
 
 ### 2. Research the item -- follow the research skill in full
 
@@ -102,6 +111,19 @@ held: <yes | no: which belief was wrong>
 
 The block is workflow metadata, like `Access note:` bullets: reviewers do not
 treat it as a claim needing a label or source.
+
+**Anchor claim verification:** an anchor claim is one that a Key Finding will
+directly depend on. For each anchor claim that comes from research literature,
+use the `arxiv` MCP server (`arxiv_mcp_server`) to find the primary paper
+that makes it, read the passage, and confirm the paper says what the claim
+asserts. Record the arXiv ID in the source entry. If the `arxiv` server is
+unavailable, fetch the paper's arxiv.org page with the available fetch tools.
+If the primary paper is not on arXiv, verify it at its DOI or publisher page
+instead. A missing tool is never a reason to downgrade. If no primary source
+can be found, or it does not say what the claim asserts, downgrade the claim
+from **[fact]** to **[inference]** and add a note giving the reason in §2. Anchor
+claims from non-academic primary sources (official documentation,
+specifications, datasets) are verified at that source.
 
 **Evidence discipline:**
 - Label every claim as **[fact]**, **[inference]**, or **[assumption]**.
@@ -171,6 +193,13 @@ insights. Write into `### §5 Depth and Breadth Expansion`.
 
 **§6 Synthesis:** Produce the structured synthesis output and write it into
 `### §6 Synthesis` in the Research Skill Output section.
+
+Then extract 1–5 open questions this research could not answer (from Risks,
+Gaps, and Uncertainties and Open Questions) and write them into the item's
+`gaps:` frontmatter as a block list, each string double-quoted. Write each as a
+self-contained question. Run `python scripts/aggregate_gaps.py` and read
+`state/gap_registry.json`: where an existing gap asks the same question, copy
+its `text` exactly, so the two are counted as one gap.
 
 **§7 Recursive Review:** Validate that every section is justified, all threads
 synthesised, every claim sourced or labelled, all uncertainties explicit.
@@ -274,6 +303,14 @@ Apply the companion skill pre-output checks listed in
 speculation-control, remove-ai-slop). All must pass before proceeding. Fix any
 violations in the item before moving on. Do not run `peer-reviewer` here: the
 review workflow runs it once, in Step 7.
+
+**Sceptic pass (run first).** Use the tool from the `sequential_thinking` MCP
+server (inline step-by-step reasoning if that server is unavailable) and,
+taking the position of a sceptic or an adjacent-domain expert, generate
+at least two objections to the draft `## Findings`. Resolve each objection in
+the item with evidence, or record it as unresolved under
+`### Risks, Gaps, and Uncertainties`. Mirror any change to `## Findings` into
+`### §6 Synthesis`, as Step 3 requires.
 
 In addition, apply the pre-output checklists from:
 - `.github/skills/citation-discipline/SKILL.md` -- verifies all factual claims
@@ -916,6 +953,9 @@ the date-and-slug portion of the filename (e.g.
   - `low` -- exploratory, no clear downstream dependency, nice-to-have.
   Set `blocks: []` unless the new item is a clear prerequisite for one or more
   other backlog items, in which case list their slugs (filename without `.md`).
+  Set `depends_on` to the slugs of completed-or-planned research items whose
+  findings the new item needs; `research pick` will not select it until each one
+  is in `Research/completed/`. Otherwise leave `depends_on: []`.
 - **New backlog items must be created in `Research/backlog/`**, never in
   `Research/in-progress/` or the repo root. Use the filename format
   `YYYY-MM-DD-<slug>.md`.

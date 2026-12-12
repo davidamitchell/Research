@@ -4,6 +4,7 @@ added: YYYY-MM-DDTHH:MM:SS+00:00
 status: backlog  # backlog | in-progress | reviewing | completed
 priority: medium  # low | medium | high
 blocks: []  # slugs (filename without .md) of backlog items that cannot start until this one is complete
+depends_on: []  # slugs of items that must be in Research/completed/ before this one can be picked
 themes: []  # 3–5 canonical slugs from docs/themes-vocabulary.md — e.g. [agentic-ai, governance-policy, tools-infrastructure]
 started: ~
 completed: ~
@@ -14,6 +15,7 @@ superseded_by: ~   # slug of a later item that overrides this one (null if not s
 supersedes: ~      # slug of an older item this one replaces (null if not applicable)
 item_type: primary # primary | synthesis
 confidence: medium # high | medium | low
+gaps: []           # open questions this item could not answer (1–5 short strings, set at §6 Synthesis)
 versions: []       # entries: {version: "1.0", sha: "<commit-hash>", changed: YYYY-MM-DD, progress: "<path>", summary: "<one-line>"}
 ---
 
@@ -59,7 +61,7 @@ Starting points — papers, articles, videos, repos, docs.
 
 ## Research Skill Output
 
-*(Full output from running the research skill — retained verbatim in the completed item. §§0–5 are the investigation; §6 seeds the Findings section below.)*
+<!-- Full output from running the research skill — retained verbatim in the completed item. §§0–5 are the investigation; §6 seeds the Findings section below. -->
 
 ### §0 Initialise
 

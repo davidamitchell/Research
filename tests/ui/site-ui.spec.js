@@ -48,3 +48,16 @@ test('search behavior is consistent between landing and search pages', async ({ 
 
   expect(firstSearchTitle).toBe(firstLandingTitle);
 });
+
+test('browse and search pages expand the same acronym (W-0084)', async ({ page }) => {
+  await page.goto('/Research/search.html?q=llm');
+  await expect(page.locator('#search-results .card').first()).toBeVisible({ timeout: 20_000 });
+
+  await page.goto('/Research/browse.html?q=llm');
+  const visible = page.locator('.card-grid .card:visible');
+  await expect(visible.first()).toBeVisible({ timeout: 20_000 });
+  const firstBlob = await visible.first().evaluate(
+    (el) => `${el.dataset.title} ${el.dataset.question} ${el.dataset.tags}`,
+  );
+  expect(firstBlob).toMatch(/llm|large language model/);
+});

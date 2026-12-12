@@ -1,7 +1,7 @@
 {
   "name": "Research",
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
-  "postCreateCommand": "pip install -e '.[dev]' && cp -n .env.example .env",
+  "postCreateCommand": "make dev-install && git submodule update --init .github/skills && cp -n .env.example .env",
   "customizations": {
     "vscode": {
       "extensions": [

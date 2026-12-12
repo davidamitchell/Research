@@ -81,7 +81,7 @@ jobs:
           cache: "pip"
 
       - name: Install project dependencies
-        run: pip install -e ".[dev]"
+        run: make dev-install
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

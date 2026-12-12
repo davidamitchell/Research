@@ -710,6 +710,7 @@ main {
 /* Item type / confidence badges */
 .badge { display: inline-block; padding: 0.1rem 0.45rem; font-size: var(--text-xs); letter-spacing: 0.05em; text-transform: lowercase; border: 1px solid transparent; font-family: 'IBM Plex Mono', monospace; }
 .badge-synthesis { background: transparent; border-color: var(--dusk); color: var(--dusk); }
+.badge-primary { background: transparent; border-color: var(--text-muted); color: var(--text-muted); }
 .badge-confidence-high { background: transparent; border-color: #52c496; color: #52c496; }
 .badge-confidence-medium { background: transparent; border-color: var(--text-muted); color: var(--text-muted); }
 .badge-confidence-low { background: transparent; border-color: #e05252; color: #e05252; }
@@ -1702,7 +1703,7 @@ def render_card(item: dict) -> str:
     href = _item_url(item)
     return (
         f'<a class="card" href="{href}"'
-        f' data-title="{escape(item["display_title"].lower())}"'
+        f' data-title="{escape(item.get("title", item["display_title"]).lower())}"'
         f' data-question="{escape(item["question_excerpt"].lower())}"'
         f' data-tags="{escape(",".join(display_slugs))}"'
         f"{superseded_attr}>\n"
@@ -1745,94 +1746,11 @@ def render_backlog_card(item: dict) -> str:
 # Shared JS snippets
 # ---------------------------------------------------------------------------
 
-SEARCH_MATCH_UTILS_JS = """
-function normalizeSearchText(value) {
-  return String(value || '')
-    .toLowerCase()
-    .replace(/[_-]+/g, ' ')
-    .replace(/[^a-z0-9\\s]/g, ' ')
-    .replace(/\\s+/g, ' ')
-    .trim();
-}
-
-function expandTokenForms(token) {
-  var forms = {};
-  var t = normalizeSearchText(token);
-  if (!t) return [];
-  forms[t] = true;
-
-  if (t.endsWith('ies') && t.length > 3) forms[t.slice(0, -3) + 'y'] = true;
-  if (t.endsWith('es') && t.length > 2) forms[t.slice(0, -2)] = true;
-  if (t.endsWith('s') && t.length > 1) forms[t.slice(0, -1)] = true;
-  if (t.endsWith('ing') && t.length > 4) forms[t.slice(0, -3)] = true;
-  if (t.endsWith('ed') && t.length > 3) forms[t.slice(0, -2)] = true;
-
-  var aliases = {
-    ai: ['artificial intelligence'],
-    ml: ['machine learning'],
-    llm: ['large language model', 'large language models'],
-    nlp: ['natural language processing'],
-    ux: ['user experience'],
-    ui: ['user interface'],
-  };
-  (aliases[t] || []).forEach(function(a) { forms[normalizeSearchText(a)] = true; });
-  return Object.keys(forms);
-}
-
-function scoreSearchMatch(query, haystack) {
-  var q = normalizeSearchText(query);
-  var text = normalizeSearchText(haystack);
-  if (!q || !text) return 0;
-
-  var textTokens = text.split(' ').filter(Boolean);
-  var textTokenSet = {};
-  textTokens.forEach(function(t) { textTokenSet[t] = true; });
-
-  var score = text.indexOf(q) !== -1 ? 80 : 0;
-  var queryTokens = q.split(' ').filter(Boolean);
-  if (!queryTokens.length) return score;
-
-  var matched = 0;
-  queryTokens.forEach(function(token) {
-    var forms = expandTokenForms(token);
-    var tokenMatched = false;
-    var best = 0;
-
-    for (var i = 0; i < forms.length; i += 1) {
-      var form = forms[i];
-      if (!form) continue;
-      if (textTokenSet[form]) {
-        tokenMatched = true;
-        best = Math.max(best, 18);
-        break;
-      }
-      if (text.indexOf(form) !== -1) {
-        tokenMatched = true;
-        best = Math.max(best, 14);
-      } else {
-        for (var j = 0; j < textTokens.length; j += 1) {
-          var tokenInText = textTokens[j];
-          if (tokenInText.indexOf(form) === 0 || form.indexOf(tokenInText) === 0) {
-            tokenMatched = true;
-            best = Math.max(best, 10);
-            break;
-          }
-        }
-      }
-      if (best >= 18) break;
-    }
-
-    if (tokenMatched) {
-      matched += 1;
-      score += best;
-    }
-  });
-
-  if (matched === 0) return 0;
-  if (matched < queryTokens.length && score < 80) return 0;
-  return score;
-}
-
+SEARCH_MATCH_UTILS_JS = (
+    (Path(__file__).parent / "search" / "src" / "search-match.js")
+    .read_text(encoding="utf-8")
+    .replace("export ", "")
+    + """
 function debounce(fn, waitMs) {
   var timer = null;
   return function() {
@@ -1843,6 +1761,8 @@ function debounce(fn, waitMs) {
   };
 }
 """
+)
+
 
 BROWSE_JS = (
     SEARCH_MATCH_UTILS_JS
@@ -1875,6 +1795,7 @@ BROWSE_JS = (
   function applyFilters() {
     var q = searchInput.value.trim();
     var anyVisible = false;
+    var scores = new Map();
     cards.forEach(function(card) {
       var cardTags = card.dataset.tags ? card.dataset.tags.split(',') : [];
       var tagMatch = activeTags.size === 0 || Array.from(activeTags).some(function(t) {
@@ -1883,11 +1804,20 @@ BROWSE_JS = (
       var searchBlob = (card.dataset.title || '') + ' '
         + (card.dataset.question || '') + ' '
         + cardTags.join(' ');
-      var textMatch = !q || scoreSearchMatch(q, searchBlob) > 0;
+      var score = q ? scoreSearchMatch(q, searchBlob) : 0;
+      scores.set(card, score);
+      var textMatch = !q || score > 0;
       var visible = tagMatch && textMatch;
       card.style.display = visible ? '' : 'none';
       if (visible) anyVisible = true;
     });
+    // Highest score first while searching; original (date) order otherwise.
+    cards
+      .map(function(card, index) { return { card: card, index: index }; })
+      .sort(function(a, b) {
+        return (scores.get(b.card) - scores.get(a.card)) || (a.index - b.index);
+      })
+      .forEach(function(entry) { entry.card.parentNode.appendChild(entry.card); });
     var filtersActive = activeTags.size > 0 || q.length > 0;
     if (noResults) noResults.style.display = (filtersActive && !anyVisible) ? '' : 'none';
     if (clearBtn) clearBtn.style.display = activeTags.size > 0 ? '' : 'none';
@@ -2602,9 +2532,8 @@ def build_item_page(
 
     # Synthesis badge
     item_type = item.get("item_type", "primary")
-    synthesis_badge = (
-        '<span class="badge badge-synthesis">synthesis</span> ' if item_type == "synthesis" else ""
-    )
+    type_class = "badge badge-synthesis" if item_type == "synthesis" else "badge badge-primary"
+    synthesis_badge = f'<span class="{type_class}">Type: {escape(item_type)}</span> '
 
     # Confidence badge
     confidence = item.get("confidence", "medium")
@@ -2613,7 +2542,7 @@ def build_item_page(
         "medium": "badge-confidence-medium",
         "low": "badge-confidence-low",
     }.get(confidence, "badge-confidence-medium")
-    confidence_badge = f'<span class="badge {conf_class}">{escape(confidence)}</span> '
+    confidence_badge = f'<span class="badge {conf_class}">Confidence: {escape(confidence)}</span> '
 
     # Build source refs for autolinking and citation label lookup
     source_refs = parse_source_refs(item.get("_sources_text", ""))

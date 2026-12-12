@@ -227,6 +227,43 @@ def test_prompt_has_required_sections() -> None:
         assert section in content, f"Prompt missing required content: {section!r}"
 
 
+def test_prompt_has_sceptic_pass_with_sequential_thinking() -> None:
+    """Step 4 must require a sceptic pass via the sequential_thinking MCP tool (W-0039)."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    step4 = content.split("### 4. Companion skill checks", 1)[1].split("### 5.", 1)[0]
+    assert "`sequential_thinking`" in step4
+    assert "at least two objections" in step4
+    assert "Risks, Gaps, and Uncertainties" in step4
+    assert "sceptic" in step4
+    assert "if that server is unavailable" in step4
+
+
+def test_prompt_has_arxiv_anchor_claim_verification() -> None:
+    """Step 2 must verify anchor claims against primary papers via arXiv (W-0042)."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    step2 = content.split("### 2. Research the item", 1)[1].split("### 3.", 1)[0]
+    assert "anchor claim" in step2
+    assert "`arxiv`" in step2
+    assert "arXiv ID" in step2
+    assert "downgrade" in step2.lower()
+    assert "A missing tool is never a reason to downgrade" in step2
+
+
+def test_prompt_writes_gaps_and_checks_gap_registry() -> None:
+    """The prompt must fill gaps: after §6 and promote registry gaps (W-0040)."""
+    content = PROMPT_PATH.read_text(encoding="utf-8")
+    synthesis = content.split("**§6 Synthesis:**", 1)[1].split("**§7", 1)[0]
+    assert "`gaps:`" in synthesis
+    preselected = content.split("## Pre-Selected Item", 1)[1].split("## Steps", 1)[0]
+    assert "scripts/aggregate_gaps.py" in preselected
+    assert "state/gap_registry.json" in preselected
+    assert '"promote": true' in preselected
+    assert "never commit it" in preselected
+    step1 = content.split("### 1. Read the item", 1)[1].split("### 2.", 1)[0]
+    assert "`theme_gaps:`" in step1 and "`gaps:`" not in step1
+    assert "copy\nits `text` exactly" in synthesis or "copy its `text` exactly" in synthesis
+
+
 def test_prompt_instructs_single_item_only() -> None:
     """The prompt must instruct the agent to process exactly one item per session."""
     content = PROMPT_PATH.read_text(encoding="utf-8")

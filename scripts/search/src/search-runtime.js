@@ -1,3 +1,5 @@
+import { scoreSearchMatch } from './search-match.js';
+
 function escapeHtml(value) {
   return String(value || '')
     .replaceAll('&', '&amp;')
@@ -5,80 +7,6 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
-}
-
-function normalizeForSearch(value) {
-  return String(value || '')
-    .normalize('NFKD')
-    .replaceAll(/\p{M}+/gu, '')
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-function tokenizeSearchText(value) {
-  const normalized = normalizeForSearch(value);
-  return normalized ? normalized.split(/\s+/) : [];
-}
-
-function scoreSearchMatch(query, searchableText) {
-  const queryTokens = tokenizeSearchText(query);
-  if (!queryTokens.length) return 0;
-
-  const text = normalizeForSearch(searchableText);
-  if (!text) return 0;
-
-  const textTokens = text.split(/\s+/);
-  const textTokenSet = new Set(textTokens);
-
-  let score = 0;
-  let matched = 0;
-
-  queryTokens.forEach((token) => {
-    if (!token) return;
-
-    const forms = [token];
-    if (token.endsWith('ies') && token.length > 3) forms.push(`${token.slice(0, -3)}y`);
-    if (token.endsWith('es') && token.length > 3) forms.push(token.slice(0, -2));
-    if (token.endsWith('s') && token.length > 3) forms.push(token.slice(0, -1));
-
-    let best = 0;
-    let tokenMatched = false;
-
-    for (const form of forms) {
-      if (!form) continue;
-
-      if (textTokenSet.has(form)) {
-        tokenMatched = true;
-        best = Math.max(best, 18);
-        break;
-      }
-
-      if (text.includes(form)) {
-        tokenMatched = true;
-        best = Math.max(best, 14);
-      } else {
-        for (const tokenInText of textTokens) {
-          if (tokenInText.startsWith(form) || form.startsWith(tokenInText)) {
-            tokenMatched = true;
-            best = Math.max(best, 10);
-            break;
-          }
-        }
-      }
-
-      if (best >= 18) break;
-    }
-
-    if (tokenMatched) {
-      matched += 1;
-      score += best;
-    }
-  });
-
-  if (matched === 0) return 0;
-  if (matched < queryTokens.length && score < 80) return 0;
-  return score;
 }
 
 function debounce(fn, waitMs) {
@@ -155,7 +83,7 @@ class SearchController {
 
     const scored = this.items
       .map((item, index) => {
-        const searchBlob = `${item.title || ''} ${item.question_excerpt || ''} ${String(item.tags || []).replaceAll(',', ' ')}`;
+        const searchBlob = `${item.full_title || item.title || ''} ${item.question_excerpt || ''} ${String(item.tags || []).replaceAll(',', ' ')}`;
         return { item, score: scoreSearchMatch(query, searchBlob), index };
       })
       .filter((entry) => entry.score > 0)
