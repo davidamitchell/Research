@@ -670,7 +670,133 @@ main {
   </div>
   <div class="research-master-content item-content">
     <h1>Research Master Document</h1>
-<p>Generated on: 2026-12-11 01:09 UTC</p>
+<p>Generated on: 2026-12-12 09:29 UTC</p>
+<p><a id="2026-12-12-grateful-dead-setlist-visualization-md"></a></p>
+<h2>Grateful Dead Setlist Visualization Design</h2>
+<p><strong>Origin:</strong> https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-12-12-grateful-dead-setlist-visualization.md</p>
+<h2>Research Question</h2>
+<p>Which evidence-supported visualization encodings, narrative techniques, and mobile adaptations best support accurate, low-cognitive-load exploration of Grateful Dead setlist and performance data, and what data preconditions and documented project failures should a design checklist address?</p>
+<h2>Findings</h2>
+<p><em>(Populated from §6 Synthesis above.)</em></p>
+<h3>Executive Summary</h3>
+<p>The evidence supports, as a derived design default, position-based encodings from a zero baseline, small multiples where series span a wide visual range, an author-chosen opening followed by free exploration, and a mobile view that keeps only a few core tasks. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/; https://arxiv.org/abs/2104.07724; https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf]
+The checklist derived from this evidence is a design inference, because no cited source maps encodings to setlist questions directly. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]
+Data preconditions matter as much as encoding: venue, date and title variants and sandwiched songs need an explicit resolution and counting layer. [inference; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
+The legend, over-annotation and sandwich failures named in the question are unconfirmed in the three named projects. [inference; source: https://github.com/MichaelAdamBerry/darkstar-project]</p>
+<h3>Key Findings</h3>
+<ol>
+<li>Position on a common scale was judged more accurately than length or angle in Cleveland and McGill's two experiments. ([fact]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf) Counts and rankings of songs should therefore use aligned dots or bars as a design default. ([inference]; medium confidence; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf)</li>
+<li>Separate small-multiple panels were more efficient than shared-space line charts for series with a large visual span, while shared lines remained better for small spans, so the panel choice depends on series overlap. ([fact]; medium confidence; source: https://pubmed.ncbi.nlm.nih.gov/20975129/)</li>
+<li>The mapping from five question types to encodings (magnitude, trend, part-to-whole, distribution, coverage) is derived from three sources and no source states it, so it is a reasoned design default. ([inference]; medium confidence; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/)</li>
+<li>Bundled storytelling elements raised accuracy across question types in a 103-participant study without an overall speed gain, and 26 participants found emphasis elements helpful while 16 found them distracting. ([fact]; medium confidence; source: https://arxiv.org/abs/2402.12634) Because the split is uneven but not one-sided, a headline annotation with optional extra annotation is a reasonable design default. ([inference]; medium confidence; source: https://arxiv.org/abs/2402.12634)</li>
+<li>In 231 responsive news visualizations, portrait views removed elements more often (87, or 37.7 percent) than they added them (26, or 11.3 percent), and large-to-small adaptation trades density against message loss. ([fact]; medium confidence; source: https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724) A phone view should therefore keep few tasks and drop the rest deliberately. ([inference]; medium confidence; source: https://arxiv.org/abs/2104.07724)</li>
+<li>A sandwich lists one song twice in one show, and no published counting rule was found, so reporting both instances and show appearances is a design inference. ([inference]; medium confidence; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf)</li>
+<li>Documented projects show venue, title and duplicate-show variants and rely on manual verification or merge workflows. ([fact]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md) An alias and review layer is therefore a data precondition for any visualization built on them. ([inference]; medium confidence; source: https://www.noahgorstein.com/blog/truckin-through-time)</li>
+<li>The Darkstar Project README records scaling problems with layered Scalable Vector Graphics (SVG), a late mobile redesign and doubts about its radial bar chart. ([fact]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project) Avoiding fixed-coordinate SVG and radial bars follows as a design default. ([inference]; medium confidence; source: https://github.com/MichaelAdamBerry/darkstar-project)</li>
+<li>Segel and Heer describe Martini Glass, Interactive Slideshow and Drill-Down structures that differ in how much the author or the reader steers, and a setlist explorer that opens on one author-chosen show before free exploration is a design inference from the Martini Glass structure. ([inference]; medium confidence; source: https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf)</li>
+</ol>
+<h3>Evidence Map</h3>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Source</th>
+<th>Confidence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[fact] Position beat length and angle</td>
+<td>https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf</td>
+<td>medium</td>
+<td>Lower ranks only via secondary summary</td>
+</tr>
+<tr>
+<td>[fact] Small multiples suit large visual spans</td>
+<td>https://pubmed.ncbi.nlm.nih.gov/20975129/</td>
+<td>medium</td>
+<td>Line graphs better for small spans</td>
+</tr>
+<tr>
+<td>[inference] Five-way encoding partition</td>
+<td>https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf; https://pubmed.ncbi.nlm.nih.gov/20975129/</td>
+<td>medium</td>
+<td>Derived, not stated by any source</td>
+</tr>
+<tr>
+<td>[fact] Bundled storytelling raised accuracy</td>
+<td>https://arxiv.org/abs/2402.12634</td>
+<td>medium</td>
+<td>Elements not isolated</td>
+</tr>
+<tr>
+<td>[fact] Mobile adaptation removes more than it adds</td>
+<td>https://idl.cs.washington.edu/files/2020-ResponsiveVis-CHI.pdf; https://arxiv.org/abs/2104.07724</td>
+<td>medium</td>
+<td>News visualizations</td>
+</tr>
+<tr>
+<td>[inference] Two counters for sandwiches</td>
+<td>https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf</td>
+<td>medium</td>
+<td>No published rule found</td>
+</tr>
+<tr>
+<td>[fact] Variants need alias and review layer</td>
+<td>https://www.noahgorstein.com/blog/truckin-through-time; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md</td>
+<td>medium</td>
+<td>Project documentation</td>
+</tr>
+<tr>
+<td>[inference] Martini Glass style opening for a setlist explorer</td>
+<td>https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf</td>
+<td>medium</td>
+<td>Narrative structures not tested on setlists</td>
+</tr>
+<tr>
+<td>[fact] Darkstar scaling and radial chart issues</td>
+<td>https://github.com/MichaelAdamBerry/darkstar-project</td>
+<td>medium</td>
+<td>Single README</td>
+</tr>
+</tbody>
+</table>
+<h3>Assumptions</h3>
+<p>Direct labels beat legends for few series in setlist charts. [assumption; source: https://plotset.com/blog/legends-direct-labels-beat-keys]
+The justification is that only practitioner guidance was found and it is consistent with the working-memory principle in a research review. [assumption; source: https://europepmc.org/article/MED/34907835]
+Findings from climate and news charts transfer to setlist charts. [assumption; source: https://arxiv.org/abs/2402.12634]
+The justification is that no study of music-performance data was found, and the transfer rests on the shared task types. [assumption; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]</p>
+<h3>Analysis</h3>
+<p>Primary experiments carry the encoding and narrative claims, while the data-quality claims rest on project documentation, so the item weights the former more but treats both as medium confidence. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf; https://github.com/circlecube/grateful-dead-iverse/blob/main/CONTRIBUTING.md]
+A rival remedy for clutter is to drop annotation entirely, and Shao et al. do not test that against selective annotation. [inference; source: https://arxiv.org/abs/2402.12634]
+The sceptic objection that 1984 experiments do not transfer to touch screens is recorded as unresolved. [inference; source: https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf]
+The sceptic objection that the partition is unsourced is resolved by labelling it a design inference. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]</p>
+<h3>Risks, Gaps, and Uncertainties</h3>
+<p>No controlled direct-label study, no sandwich counting rule and no documented legend or over-annotation failure were found in the named projects. [inference; source: https://plotset.com/blog/legends-direct-labels-beat-keys; https://github.com/MichaelAdamBerry/darkstar-project]
+Tufte's and Cleveland's lower-rank claims are known only through secondary summaries. [inference; source: https://usefuldatatips.com/tips/visualization/visual-encoding-hierarchy]
+The Deadlists schema was not parsed. [assumption; source: https://deadlists.com/]</p>
+<h3>Open Questions</h3>
+<ul>
+<li>Do legend or over-annotation failures appear in Grateful Dead visualization projects?</li>
+<li>Is there a published sandwich-counting rule?</li>
+<li>What is the measured effect size of direct labels versus legends?</li>
+</ul>
+<p>Design checklist (source-supported versus design inference):</p>
+<ul>
+<li>Zero-baseline bars for counts (inference from lie factor). [inference; source: https://usefuldatatips.com/tips/visualization/lie-factor]</li>
+<li>Avoid radial bars (reported doubt in one project). [fact; source: https://github.com/MichaelAdamBerry/darkstar-project]</li>
+<li>Responsive layout instead of fixed-coordinate SVG (project report). [fact; source: https://github.com/MichaelAdamBerry/darkstar-project]</li>
+<li>Two counters, instances and show appearances (design inference). [inference; source: https://archive.org/details/gd1977-05-08.sbd.cantor.sacks.266.shnf]</li>
+<li>Venue, date and title alias tables with a review band (design inference from Fellegi and Sunter). [inference; source: https://thodrek.github.io/CS839_spring18/papers/Fellegi69.pdf]</li>
+<li>Filter out tribute-band plays on shared services. [inference; source: https://www.setlist.fm/song/grateful-dead/dark-star-33d7e4b5.html]</li>
+<li>One headline insight, optional extra annotation (design inference). [inference; source: https://arxiv.org/abs/2402.12634]</li>
+<li>Touch targets of at least 48 dp on phones. [fact; source: https://support.google.com/accessibility/android/answer/7101858?hl=en]</li>
+<li>Phone view keeps Retrieve Value, Filter and Find Extremum. [inference; source: https://faculty.cc.gatech.edu/~stasko/papers/infovis05.pdf]</li>
+<li>Mark shows with no setlist rows (332 of 2,300 in one audit). [fact; source: https://github.com/Conair94/Grateful-Dead-Setlist-Dynamics/blob/main/research/IMPLEMENTATION_STATUS.md]</li>
+</ul>
+<hr />
+<hr />
 <p><a id="2026-12-08-continuous-harness-addressable-self-improvement-md"></a></p>
 <h2>Continuous self-improvement of agent harnesses and addressable content</h2>
 <p><strong>Origin:</strong> https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-12-08-continuous-harness-addressable-self-improvement.md</p>
