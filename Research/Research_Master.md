@@ -1,9 +1,10 @@
 # Research Master Document
 
-Generated on: 2026-12-12 09:29 UTC
+Generated on: 2026-12-17 07:11 UTC
 
 ## Table of Contents
 
+* [Do specialised AI assistants create smaller organisational context silos, and what counteracts it?](#2026-12-17-enterprise-ai-context-silos-md)
 * [Grateful Dead Setlist Visualization Design](#2026-12-12-grateful-dead-setlist-visualization-md)
 * [Continuous self-improvement of agent harnesses and addressable content](#2026-12-08-continuous-harness-addressable-self-improvement-md)
 * [Generative AI output and organizational value](#2026-11-28-generative-ai-output-organizational-value-md)
@@ -482,6 +483,105 @@ Generated on: 2026-12-12 09:29 UTC
 * [Interface and delivery: how to surface research outputs](#2026-02-27-interface-and-delivery-md)
 * [Information synthesis: non-lossy compression, entropy, and information theory](#2026-02-27-information-synthesis-entropy-md)
 * [Indexing and tracking method for research content](#2026-02-27-indexing-and-tracking-method-md)
+
+---
+
+<a id="2026-12-17-enterprise-ai-context-silos-md"></a>
+
+## Do specialised AI assistants create smaller organisational context silos, and what counteracts it?
+
+**Tags:** [ai-context-silos, knowledge-fragmentation, shared-context-layer, enterprise-ai]
+
+**Origin:** https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-12-17-enterprise-ai-context-silos.md
+
+## Research Question
+
+How and to what extent does the proliferation of specialised Artificial Intelligence (AI) assistants and agents, each grounded primarily in its own application, data domain, or team workflow, increase the fragmentation of organisational knowledge and context (creating smaller, less permeable "AI/context silos"), and under what conditions do shared context layers, orchestration mechanisms, or platform standards successfully counteract that fragmentation?
+
+## Findings
+
+### Executive Summary
+
+Specialised AI assistants fragment organisational context along product and vendor boundaries, while fragmentation along team boundaries is predicted by Conway's law but untested for assistants, and the size of the resulting cost in inconsistent decisions and duplicated work has not been measured in any source found, so the claim rests on mechanism evidence and vendor-run surveys. [inference; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/; https://learn.microsoft.com/en-us/plugins/overview-copilot-connector]
+
+A 1,050-leader Salesforce survey reports that 50% of enterprise agents operate in isolated silos and that only 27% of applications are integrated. [fact; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/]
+
+Open protocols such as the Model Context Protocol (MCP) restore access to context across surfaces, semantic standards such as the Open Semantic Interchange (OSI) target shared meaning, and neither is shown by a cited outcome study to produce consistent answers. [inference; source: https://modelcontextprotocol.io/specification/2025-06-18; https://www.snowflake.com/en/blog/open-semantic-interchanges-specs-finalized/]
+
+The supportable minimum is a thin shared layer: an inventory of assistants and their context stores, query-time federation that preserves source permissions, a small governed vocabulary for cross-team entities, provenance on shared outputs, and a named owner. [inference; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector; https://davidamitchell.github.io/Research/research/2026-10-01-thinnest-viable-internal-platform-standard.html]
+
+The main uncertainty is that effect sizes and the conditions under which these counter-mechanisms succeed remain unmeasured. [inference; source: https://arxiv.org/abs/2503.13657; https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/]
+
+### Key Findings
+
+1. Salesforce's 2026 survey of 1,050 enterprise information technology leaders reports that 50% of agents operate in isolated silos, that organisations average 12 agents, and that only 27% of 957 applications are integrated, which documents perceived agent fragmentation from one vendor-run source. ([fact]; medium confidence; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/)
+2. Seventy percent of agents in that survey were built as prebuilt Software as a Service agents (36%) or agents embedded in enterprise platforms (34%), which implies that vendor products, not the organisation's information architecture, set the context boundary for most agents. ([inference]; medium confidence; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/)
+3. Microsoft Copilot grounds answers in Microsoft Graph content the user can access and reaches outside content only through synced or federated connectors, which makes the suite edge a deliberate boundary that needs bridging source by source. ([inference]; medium confidence; source: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy; https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)
+4. Conway's law, as quoted by Fowler, predicts that team-scoped assistants will mirror team communication structure in what they index and remember, although no cited source tests this prediction for AI assistants directly. ([inference]; low confidence; source: https://martinfowler.com/bliki/ConwaysLaw.html)
+5. No source found quantifies decision inconsistency or duplicated work caused by separate assistant contexts; the nearest measured evidence is the multi-agent failure taxonomy of Cemri et al., which names inter-agent misalignment as one of three failure categories across more than 1,600 traces. ([inference]; low confidence; source: https://arxiv.org/abs/2503.13657; https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/)
+6. Practitioner and survey literature supports the mechanism by which unshared context yields inconsistent output: Cognition argues that agents without each other's full traces produce conflicting work, and Xu et al. classify inter-context conflict as a distinct knowledge-conflict category. ([inference]; medium confidence; source: https://cognition.com/blog/dont-build-multi-agents; https://arxiv.org/abs/2403.08319)
+7. The MCP specification standardises how hosts request resources, prompts, and tools from servers and defines no shared business vocabulary, so protocol adoption restores access to context and does not by itself align meaning across surfaces. ([inference]; medium confidence; source: https://modelcontextprotocol.io/specification/2025-06-18)
+8. Microsoft's federated connectors keep data in the source system and fetch it through MCP at query time, while synced connectors copy and semantically index it, so the choice trades permission and residency control against semantic indexing. ([fact]; medium confidence; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)
+9. Orchestration evidence is conditional: Anthropic reports a 90.2% gain from a lead-agent and subagent design on its internal research evaluation, while Cognition reports fragility when subtasks carry implicit shared decisions, so orchestration helps where context is shared in full and does not repair separately owned silos. ([inference]; medium confidence; source: https://www.anthropic.com/research/multi-agent-research-system; https://cognition.com/blog/dont-build-multi-agents)
+10. A shared layer inherits the quality of its content: the repository's retrieval and ServiceNow items conclude that retrieval and grounding quality are bounded by governed source knowledge, so a shared layer over ungoverned content spreads wrong answers instead of fixing them. ([inference]; medium confidence; source: https://davidamitchell.github.io/Research/research/2026-03-15-context-compression-rag-enterprise-knowledge.html; https://davidamitchell.github.io/Research/research/2026-03-08-servicenow-ai-knowledge-rag-agents.html)
+11. The thinnest-viable-platform test supports a minimal shared-context practice set, namely an inventory, query-time federation, a small governed vocabulary, provenance, and an owner, justified only where several teams currently reconcile the same context by hand. ([inference]; medium confidence; source: https://davidamitchell.github.io/Research/research/2026-10-01-thinnest-viable-internal-platform-standard.html; https://modelcontextprotocol.io/specification/2025-06-18)
+
+### Evidence Map
+
+| Claim | Source | Confidence | Notes |
+|---|---|---|---|
+| [fact] 50% of agents in silos; 12 agents average; 27% of 957 applications integrated | https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/ | medium | vendor survey, 1,050 leaders |
+| [inference] Vendor products set the context boundary for most agents | https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/ | medium | 36% plus 34% share |
+| [inference] Suite edge is a boundary bridged per source | https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy; https://learn.microsoft.com/en-us/plugins/overview-copilot-connector | medium | one vendor |
+| [inference] Team-scoped assistants mirror team structure | https://martinfowler.com/bliki/ConwaysLaw.html | low | untested for AI |
+| [inference] No measured effect size; nearest is failure taxonomy | https://arxiv.org/abs/2503.13657; https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/ | low | gap |
+| [inference] Unshared context yields inconsistent output | https://cognition.com/blog/dont-build-multi-agents; https://arxiv.org/abs/2403.08319 | medium | mechanism only |
+| [inference] MCP restores access, not shared meaning | https://modelcontextprotocol.io/specification/2025-06-18 | medium | specification scope |
+| [fact] Federated vs synced connector trade-off | https://learn.microsoft.com/en-us/plugins/overview-copilot-connector | medium | one vendor |
+| [inference] Orchestration is conditional on full context sharing | https://www.anthropic.com/research/multi-agent-research-system; https://cognition.com/blog/dont-build-multi-agents | medium | internal evaluation |
+| [inference] Shared layer inherits content quality | https://davidamitchell.github.io/Research/research/2026-03-15-context-compression-rag-enterprise-knowledge.html; https://davidamitchell.github.io/Research/research/2026-03-08-servicenow-ai-knowledge-rag-agents.html | medium | repository items |
+| [inference] Minimal practice set follows thinnest-viable test | https://davidamitchell.github.io/Research/research/2026-10-01-thinnest-viable-internal-platform-standard.html; https://modelcontextprotocol.io/specification/2025-06-18 | medium | design synthesis |
+
+### Assumptions
+
+The item assumes that a vendor survey's self-reported silo share reflects a real fragmentation pattern even though the sponsor sells integration products. [assumption; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/] The justification is that the figure is the only quantified cross-vendor estimate found and is used here only as a perception indicator. [assumption; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/]
+
+Mechanisms observed in multi-agent systems on one task are taken to transfer, in weaker form, to separately owned assistants. [assumption; source: https://arxiv.org/abs/2503.13657] The justification is that both involve agents acting on context the other cannot see, though no cited study tests the transfer. [assumption; source: https://cognition.com/blog/dont-build-multi-agents]
+
+Microsoft's connector design is treated as one instance of a general suite-boundary pattern. [assumption; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector] The justification is that the scope asks for platforms to be treated as instances and the same two-model trade-off (copy versus fetch) applies to any retrieval layer. [assumption; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector]
+
+### Analysis
+
+The evidence separates into a well-supported mechanism and an unmeasured effect. [inference; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector; https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/] The mechanism is documented in vendor architecture pages and in the failure taxonomy of multi-agent traces, while effect sizes rest on a single vendor survey of perception. [inference; source: https://arxiv.org/abs/2503.13657; https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/]
+
+A rival explanation is that agent silos are a transitional symptom of rapid adoption and will close as suites consolidate, which would make a shared layer unnecessary. [inference; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/] The Salesforce data cut against full consolidation, since respondents report a mix of prebuilt, embedded, and custom agents and a projected 67% rise in the average agent count within two years, and the repository's comparison of two vendors shows that each suite has its own boundary. [inference; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/; https://davidamitchell.github.io/Research/research/2026-04-30-claude-vs-m365-copilot-cowork-comparison.html]
+
+A second rival remedy is a thick central platform that copies all context into one index. [inference; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector] Synced connectors implement that remedy for suite content and give semantic indexing, and the cost is copying data and carrying the quality bound of every source corpus, so the thin option is preferred where permissions and currency matter. [inference; source: https://learn.microsoft.com/en-us/plugins/overview-copilot-connector; https://davidamitchell.github.io/Research/research/2026-03-15-context-compression-rag-enterprise-knowledge.html]
+
+Orchestration is a third remedy and the evidence on it is conditional, because the strongest reported gain comes from one vendor's internal evaluation inside a single system. [inference; source: https://www.anthropic.com/research/multi-agent-research-system] Competing claims from Cognition resolve as a use-case split in which shared full context is the deciding condition. [inference; source: https://cognition.com/blog/dont-build-multi-agents; https://davidamitchell.github.io/Research/research/2026-03-02-agent-memory-management-context-injection.html]
+
+Local context is not purely a defect, since a scoped context window keeps an agent's behaviour predictable, so the target is permeability for the context that crosses teams and not removal of all local context. [inference; source: https://davidamitchell.github.io/Research/research/2026-03-08-context-engineering-first-principles.html; https://davidamitchell.github.io/Research/research/2026-03-02-agent-memory-management-context-injection.html]
+
+The typed-link index pattern in the repository's knowledge-linking item and the layered representation in its knowledge-representation item show how a shared layer can be derived from, and leave control with, source owners. [inference; source: https://davidamitchell.github.io/Research/research/2026-03-03-knowledge-linking-connected-corpus.html; https://davidamitchell.github.io/Research/research/2026-03-03-knowledge-representation-agent-context.html]
+
+Platform-local data models such as the ServiceNow Common Service Data Model give precise grounding inside the platform and need an explicit mapping to be read elsewhere, which is the job a shared vocabulary performs. [inference; source: https://davidamitchell.github.io/Research/research/2026-03-08-servicenow-csdm-data-modelling.html; https://davidamitchell.github.io/Research/research/2026-03-08-servicenow-platform-strategy.html]
+
+### Risks, Gaps, and Uncertainties
+
+- No source found measures decision inconsistency, duplicated work, or reliability loss attributable to separate assistant contexts; the cost claim is therefore unverified. [inference; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/; https://arxiv.org/abs/2503.13657]
+- The principal quantified source is a survey run by a vendor that sells integration products, so sponsor incentive may inflate the silo share. [inference; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/]
+- MCP and OSI evidence is limited to a specification and vendor announcements, with no adoption or outcome data. [inference; source: https://modelcontextprotocol.io/specification/2025-06-18; https://www.snowflake.com/en/blog/open-semantic-interchanges-specs-finalized/]
+- Conway's law is cited through Fowler's quotation and the 1968 primary paper was not independently opened, and the law has not been tested for AI assistants. [inference; source: https://martinfowler.com/bliki/ConwaysLaw.html]
+- The Anthropic and Cognition positions come from practitioner writing and one internal evaluation, not independent replication. [inference; source: https://www.anthropic.com/research/multi-agent-research-system; https://cognition.com/blog/dont-build-multi-agents]
+- Two sceptic objections remain partly unresolved: that fragmentation may fall as suites consolidate, and that a survey of IT leaders may overstate silos relative to user experience. [inference; source: https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/]
+
+### Open Questions
+
+- What is the measured cost, in inconsistent answers and duplicated work, of separate team-owned assistant contexts compared with a shared context layer?
+- Do MCP-based federation and semantic-layer standards such as OSI produce consistent answers across assistants in production, and under what governance conditions do they fail?
+- Which context should stay local to an assistant by design, and which must be shared across teams?
+
+---
 
 ---
 
