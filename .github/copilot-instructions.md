@@ -200,6 +200,8 @@ The skill's interaction protocol asks three questions before starting. **Do not 
 - *Are there known constraints?* → extract any mentioned limits, time horizons, or scope hints
 - *What output type is expected?* → default to `knowledge` unless the issue says otherwise
 
+**Never ask for confirmation in this flow — including confirmation of file paths or permission to create files.** Nobody is available to reply in an issue-assigned session, so a question ends the session with nothing delivered (see PR #708). Derive the slug from the issue title, use today's date, create both files, and open the PR. Record any uncertainty in the item's Scope → Constraints instead.
+
 Then:
 - Run the five-test quality check (Specific, Answerable, Scoped, Motivated, Decomposable)
 - Rewrite the question if it fails any test
@@ -222,7 +224,8 @@ Populate from the `research-question` skill output:
 | `priority` | Infer from issue content (`high` / `medium` / `low`) |
 | `blocks` | List slugs of backlog items this must precede; otherwise `[]` |
 | `depends_on` | List slugs of items that must be completed before this one; otherwise `[]`. `blocks` only raises an item's priority; `depends_on` stops `research pick` from selecting the item until every listed slug is in `Research/completed/` |
-| `tags` | Extract from topic area |
+| `themes` | 3–5 canonical slugs from `docs/themes-vocabulary.md` |
+| `tags` | Extract from topic area (kept alongside `themes` because the CLI still reads `tags`) |
 | `output` | Leave as `[]` — populated when the item completes |
 | `## Research Question` | Validated question verbatim |
 | `## Scope` | In scope / Out of scope / Constraints from skill output |
