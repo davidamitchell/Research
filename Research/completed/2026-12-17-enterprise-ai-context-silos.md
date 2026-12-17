@@ -2,14 +2,14 @@
 review_count: 2
 title: "Do specialised AI assistants create smaller organisational context silos, and what counteracts it?"
 added: 2026-12-17T00:00:00+00:00
-status: reviewing
+status: completed
 priority: medium
 blocks: []
 depends_on: []
 themes: [memory-context, knowledge-management, enterprise-adoption, ai-architecture, multi-agent]
 tags: [ai-context-silos, knowledge-fragmentation, shared-context-layer, enterprise-ai]
 started: 2026-12-17T07:05:23+00:00
-completed: ~
+completed: 2026-12-17T07:11:18+00:00
 output: [knowledge]
 cites: [2026-03-03-knowledge-linking-connected-corpus, 2026-03-03-knowledge-representation-agent-context, 2026-03-02-agent-memory-management-context-injection, 2026-03-15-context-compression-rag-enterprise-knowledge, 2026-03-08-servicenow-ai-knowledge-rag-agents, 2026-10-01-thinnest-viable-internal-platform-standard]
 related: [2026-03-08-context-engineering-first-principles, 2026-03-08-servicenow-platform-strategy, 2026-03-08-servicenow-csdm-data-modelling, 2026-04-30-claude-vs-m365-copilot-cowork-comparison, 2026-03-08-ai-coding-harnesses-agent-philosophy]
