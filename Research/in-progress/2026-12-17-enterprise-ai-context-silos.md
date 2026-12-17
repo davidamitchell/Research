@@ -1,5 +1,5 @@
 ---
-review_count: 1
+review_count: 2
 title: "Do specialised AI assistants create smaller organisational context silos, and what counteracts it?"
 added: 2026-12-17T00:00:00+00:00
 status: reviewing
