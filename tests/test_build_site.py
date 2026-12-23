@@ -23,6 +23,7 @@ from build_site import (
     _item_url,
     _validate_graph,
     build_all_items_page,
+    build_browse,
     build_graph_json,
     build_graph_page,
     build_item_page,
@@ -31,6 +32,7 @@ from build_site import (
     build_research_master_page,
     build_search_index,
     build_search_page,
+    build_tag_page,
     build_theme_page,
     build_themes_index,
     detect_concept_threads,
@@ -1780,39 +1782,69 @@ def test_render_card_empty_themes_renders_no_badges() -> None:
     assert 'class="tag"' not in html or html.count('class="tag"') == 0
 
 
-def _assert_no_nested_anchors(html: str) -> None:
+_VOID_TAGS = {"meta", "link", "br", "hr", "img", "input", "path", "circle", "line", "rect"}
+
+
+def _assert_well_formed_html(html: str) -> None:
+    """Fail on nested <a>, mismatched/unclosed tags: browsers silently repair these."""
     from html.parser import HTMLParser
 
+    problems: list[str] = []
+
     class _Checker(HTMLParser):
-        depth = 0
-        nested = False
+        def __init__(self) -> None:
+            super().__init__()
+            self.stack: list[str] = []
 
         def handle_starttag(self, tag: str, attrs: list) -> None:
-            if tag == "a":
-                if self.depth:
-                    self.nested = True
-                self.depth += 1
+            if tag in _VOID_TAGS:
+                return
+            if tag == "a" and "a" in self.stack:
+                problems.append("nested <a>")
+            self.stack.append(tag)
+
+        def handle_startendtag(self, tag: str, attrs: list) -> None:
+            pass
 
         def handle_endtag(self, tag: str) -> None:
-            if tag == "a":
-                self.depth = max(0, self.depth - 1)
+            if tag in _VOID_TAGS:
+                return
+            if not self.stack or self.stack[-1] != tag:
+                problems.append(f"unexpected </{tag}> (open: {self.stack[-3:]})")
+                if tag in self.stack:
+                    while self.stack and self.stack.pop() != tag:
+                        pass
+            else:
+                self.stack.pop()
 
     checker = _Checker()
     checker.feed(html)
-    assert not checker.nested, "nested <a> elements break card rendering in browsers"
+    checker.close()
+    if checker.stack:
+        problems.append(f"unclosed: {checker.stack[-3:]}")
+    assert not problems, f"invalid HTML, browsers will repair it: {problems[:5]}"
 
 
 def test_render_card_has_no_nested_anchors() -> None:
     """Theme badges inside the card link must not be anchors (nested <a> hides the title)."""
     item = _make_theme_item("item-a", ["agentic-ai", "governance-policy"])
-    _assert_no_nested_anchors(render_card(item))
+    _assert_well_formed_html(render_card(item))
 
 
-def test_all_items_page_has_no_nested_anchors() -> None:
-    """The all-items page renders every card title inside an intact card link."""
+@pytest.mark.parametrize(
+    "builder",
+    [
+        build_all_items_page,
+        build_browse,
+        build_knowledge_index_page,
+        lambda items: build_tag_page("agentic-ai", items),
+        lambda items: build_theme_page("agentic-ai", items),
+    ],
+)
+def test_card_list_pages_are_well_formed_html(builder) -> None:
+    """Every page that renders cards emits well-formed HTML."""
     items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
-    page = build_all_items_page(items)
-    _assert_no_nested_anchors(page)
+    _assert_well_formed_html(builder(items))
 
 
 # ---------------------------------------------------------------------------
