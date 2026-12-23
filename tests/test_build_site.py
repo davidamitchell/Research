@@ -1780,6 +1780,41 @@ def test_render_card_empty_themes_renders_no_badges() -> None:
     assert 'class="tag"' not in html or html.count('class="tag"') == 0
 
 
+def _assert_no_nested_anchors(html: str) -> None:
+    from html.parser import HTMLParser
+
+    class _Checker(HTMLParser):
+        depth = 0
+        nested = False
+
+        def handle_starttag(self, tag: str, attrs: list) -> None:
+            if tag == "a":
+                if self.depth:
+                    self.nested = True
+                self.depth += 1
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag == "a":
+                self.depth = max(0, self.depth - 1)
+
+    checker = _Checker()
+    checker.feed(html)
+    assert not checker.nested, "nested <a> elements break card rendering in browsers"
+
+
+def test_render_card_has_no_nested_anchors() -> None:
+    """Theme badges inside the card link must not be anchors (nested <a> hides the title)."""
+    item = _make_theme_item("item-a", ["agentic-ai", "governance-policy"])
+    _assert_no_nested_anchors(render_card(item))
+
+
+def test_all_items_page_has_no_nested_anchors() -> None:
+    """The all-items page renders every card title inside an intact card link."""
+    items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
+    page = build_all_items_page(items)
+    _assert_no_nested_anchors(page)
+
+
 # ---------------------------------------------------------------------------
 # W-0081 — Synthesis Candidates Page
 # ---------------------------------------------------------------------------

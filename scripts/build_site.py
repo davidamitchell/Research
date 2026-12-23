@@ -1687,10 +1687,9 @@ def render_card(item: dict) -> str:
     # Prefer themes (canonical vocabulary) for badges; fall back to tags for
     # legacy items that pre-date the themes migration.
     display_slugs = item_themes(item) or item["tags"]
-    tags_html = "".join(
-        f'<a class="tag" href="/Research/themes/{escape(t)}.html">{escape(t)}</a>'
-        for t in display_slugs
-    )
+    # Spans, not anchors: the whole card is already an <a>, and nested anchors are
+    # invalid HTML (browsers split the card and drop its title).
+    tags_html = "".join(f'<span class="tag">{escape(t)}</span>' for t in display_slugs)
     excerpt = item["question_excerpt"]
     if len(item["question"]) > 200:
         excerpt = excerpt.rstrip() + "…"
