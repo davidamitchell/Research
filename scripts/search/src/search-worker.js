@@ -45,7 +45,6 @@ async function initEngine(indexUrl) {
     id: 'string',
     slug: 'string',
     title: 'string',
-    full_title: 'string',
     added: 'string',
     question_excerpt: 'string',
     findings_excerpt: 'string',

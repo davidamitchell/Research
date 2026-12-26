@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
+- Titles are shown in full on every page and in search results. They used to be cut at the first colon or at 80 characters. An item page shows its title once, and the search index no longer has a separate `full_title`.
+- Grey text is lighter (`#8c8c8c`, was `#666`), so it meets the WCAG AA contrast minimum of 4.5 to 1. Graph filters that are switched off are now grey with a dashed border, not faded.
 - Item titles are back in their cards on `all-items.html` and `browse.html`. Theme badges on cards were links inside the card's own link, which HTML forbids, so browsers split each card. The badges are now plain labels and no longer link to theme pages.
 - `scripts/build_site.py`, `scripts/extract_metadata.py`: web addresses in research items no longer pick up a trailing `]` or cut a character reference in half, and text that is not a valid address is no longer linked. About 150 links now lead to the right page.
 - Copilot cloud agent setup now checks out and verifies the pinned skills submodule before agent work.

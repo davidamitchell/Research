@@ -38,8 +38,7 @@ def build_vector_search_index(
             {
                 "id": slug,
                 "slug": slug,
-                "title": item["display_title"],
-                "full_title": item["title"],
+                "title": item["title"],
                 "tags": item["tags"],
                 "added": item["added_str"],
                 "question_excerpt": item["question_excerpt"],

@@ -50,7 +50,6 @@ from build_site import (
     html_nav,
     load_items,
     load_knowledge_items,
-    make_display_title,
     page_file,
     render_card,
     strip_evidence_labels,
@@ -82,7 +81,6 @@ def _make_item(
         "added": added_dt,
         "added_str": added_dt.date().isoformat(),
         "title": slug,
-        "display_title": slug,
         "question": "",
         "question_excerpt": "",
         "sections": {},
@@ -140,7 +138,6 @@ def test_build_search_index_enriches_items_before_vector_indexing(
         {
             "slug": "sample",
             "title": "Sample",
-            "display_title": "Sample",
             "tags": ["tag"],
             "added_str": "2026-01-01",
             "question_excerpt": "Question",
@@ -802,7 +799,7 @@ def _make_full_item(slug: str, kind: str = "research") -> dict:
         "tags": ["ai"],
         "question": "A question",
         "question_excerpt": "A question",
-        "display_title": slug,
+        "title": slug,
         "added_str": "2026-01-01",
         "item_type": "synthesis" if kind == "knowledge" else "primary",
         "superseded_by": None,
@@ -1572,7 +1569,6 @@ def _make_item_for_page(slug: str) -> dict:
     return {
         "slug": slug,
         "title": slug,
-        "display_title": slug,
         "tags": ["ai"],
         "added_str": "2026-01-01",
         "sections": {},
@@ -1710,7 +1706,6 @@ def _make_theme_item(
         "added": added_dt,
         "added_str": added_dt.date().isoformat(),
         "title": f"Title for {slug}",
-        "display_title": f"Title for {slug}",
         "question": "",
         "question_excerpt": "",
         "sections": {},
@@ -2068,7 +2063,6 @@ def _make_conf_item(
         "added": added_dt,
         "added_str": added_dt.date().isoformat(),
         "title": f"Title for {slug}",
-        "display_title": f"Title for {slug}",
         "question": "",
         "question_excerpt": "",
         "sections": {},
@@ -2186,86 +2180,49 @@ def test_build_synthesis_candidates_page_links_to_items() -> None:
 
 
 # ---------------------------------------------------------------------------
-# make_display_title — acronym handling (W-0082)
+# Titles in full (W-0096) and readable grey text (W-0097)
 # ---------------------------------------------------------------------------
 
-
-def test_make_display_title_coined_acronym_uelgf_preserved() -> None:
-    """Coined acronym defined in-text: full expansion kept, colon-subtitle stripped."""
-
-    title = "Universal Entity Lifecycle Governance Framework (UELGF): decommission lifecycle"
-    result = make_display_title(title)
-    assert result == "Universal Entity Lifecycle Governance Framework (UELGF)"
+LONG_TITLE = (
+    "Universal Entity Lifecycle Governance Framework (UELGF): decommission lifecycle, "
+    "trigger taxonomy and procedural requirements by confidentiality, integrity and availability"
+)
 
 
-def test_make_display_title_coined_acronym_xai_preserved() -> None:
-    """XAI: library falls back to paren-pattern check; expansion preserved."""
-
-    title = "Explainable Artificial Intelligence (XAI): current research state"
-    result = make_display_title(title)
-    assert result == "Explainable Artificial Intelligence (XAI)"
+def test_item_page_shows_its_full_title_once() -> None:
+    body = _page_with(title=LONG_TITLE).split("<main>")[1]
+    assert body.count("Universal Entity Lifecycle") == 1
+    assert f"{LONG_TITLE}</h1>" in body
 
 
-def test_make_display_title_coined_acronym_apba_preserved() -> None:
-    """APBA: expansion preserved even when Schwartz-Hearst cannot match all letters."""
-
-    title = "Adaptive Policy-Based Authorization (APBA): compliance alignment"
-    result = make_display_title(title)
-    assert result == "Adaptive Policy-Based Authorization (APBA)"
-
-
-def test_make_display_title_coined_acronym_ai_in_context_preserved() -> None:
-    """AI defined in-text: full expansion kept, colon-subtitle stripped."""
-
-    title = "Implicit rate-limiting controls removed by agentic Artificial Intelligence (AI): blast radius"
-    result = make_display_title(title)
-    assert (
-        result == "Implicit rate-limiting controls removed by agentic Artificial Intelligence (AI)"
+def test_titles_of_other_items_are_shown_in_full() -> None:
+    """Cards, and the previous and next links."""
+    item = _make_item_for_page("2026-01-01-foo")
+    long = _make_item_for_page("2026-01-02-bar") | {"title": LONG_TITLE}
+    page = build_item_page(item, long, long)
+    assert page.count(f">{LONG_TITLE}</a>") == 2
+    assert f'<div class="card-title">{LONG_TITLE}</div>' in render_card(
+        _make_full_item("bar") | {"title": LONG_TITLE}
     )
 
 
-def test_make_display_title_plain_title_no_acronym_unchanged() -> None:
-    """Title with no acronym definition passes through colon-cut only."""
+def _contrast(first: str, second: str) -> float:
+    """WCAG 2.2 contrast ratio of two #rrggbb colours."""
 
-    result = make_display_title("Multi-AI Provider Control Planes: Governance and Architecture")
-    assert result == "Multi-AI Provider Control Planes"
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
-
-def test_make_display_title_long_coined_acronym_title_truncated() -> None:
-    """Coined acronym title longer than 80 chars after colon-cut is word-truncated."""
-
-    # 85 chars — over the 80-char limit
-    long_title = "A Very Long Expansion That Goes Way Beyond The Eighty Character Display Limit (AVLETGWBTDL)"
-    result = make_display_title(long_title)
-    assert len(result) <= 83  # 80 chars + "…"
-    assert result.endswith("…")
+    light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
 
 
-def test_make_display_title_no_colon_coined_acronym() -> None:
-    """Coined acronym with no subtitle: full title returned as-is (within length)."""
-
-    title = "Policy Information Point (PIP) anomaly detection"
-    result = make_display_title(title)
-    assert "(PIP)" in result
-
-
-def test_make_display_title_short_colon_prefix_not_truncated() -> None:
-    """Before-colon fragment shorter than 20 chars: kept joined with subtitle."""
-
-    # "AI agents" is 9 chars — must not be stripped to just "AI agents"
-    assert (
-        make_display_title("AI agents: exploring autonomy in decision-making")
-        == "AI agents: exploring autonomy in decision-making"
-    )
-    # "UELGF extension" is 15 chars — must not be stripped
-    assert (
-        make_display_title("UELGF extension: feature A enhancements")
-        == "UELGF extension: feature A enhancements"
-    )
-    # Exactly 20 chars before colon — boundary: should truncate at colon
-    assert (
-        make_display_title("Exactly twenty chars: subtitle detail here") == "Exactly twenty chars"
-    )
+@pytest.mark.parametrize("background", ["bg", "surface", "surface-2"])
+def test_muted_text_is_readable_on_every_background(background: str) -> None:
+    """WCAG AA asks for 4.5 to 1 for small text."""
+    colours = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6});", build_site.CSS))
+    assert _contrast(colours["text-muted"], colours[background]) >= 4.5
 
 
 # ---------------------------------------------------------------------------

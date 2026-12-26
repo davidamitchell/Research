@@ -2023,7 +2023,7 @@ Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his a
 
 ## W-0096
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -2038,12 +2038,13 @@ Requested by the owner on 2026-12-26, for the open PR #711. `make_display_title`
 ### Notes
 
 - 2026-12-26: Reading taken: "full titles" covers the colon cuts too, not only the ones that end in "…". Review: independent, combined with W-0097.
+- 2026-12-26: Built the whole site: all 484 cards on All Items show the full title, and the strict check passes. The breadcrumb now shows only the link back to Research.
 
 ---
 
 ## W-0097
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -2058,3 +2059,4 @@ Requested by the owner on 2026-12-26, for the open PR #711. The shared grey (`--
 ### Notes
 
 - 2026-12-26: Review: independent, combined with W-0096.
+- 2026-12-26: Measured in a browser on 14 built pages at phone and desktop width: no text is below 4.5 to 1. The test covers the shared grey only.

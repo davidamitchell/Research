@@ -112,7 +112,7 @@ CSS = """
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -615,6 +615,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -625,20 +628,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -874,34 +863,6 @@ def escape(text: str) -> str:
 # ---------------------------------------------------------------------------
 # Title helpers
 # ---------------------------------------------------------------------------
-
-
-def make_display_title(title: str) -> str:
-    """Shorten title for display: colon-truncate long prefixes, length limit.
-
-    Acronym collapsing is omitted entirely.  The ``Long Form (ABBR)`` pattern
-    signals that the acronym is domain-coined and meaningless without its
-    expansion (NLP: expansion-in-text heuristic — Charbonnier & Wartena 2018).
-    Well-known acronyms that appear without being defined in the title have
-    nothing to collapse anyway.
-
-    Colon-truncation only fires when the before-colon segment is a
-    self-contained phrase (≥ 20 chars).  Short prefixes like ``AI agents:``
-    or ``UELGF extension:`` (< 20 chars) are kept joined with their subtitle
-    so each item remains meaningful and distinguishable.
-    """
-    result = title
-    if ":" in result:
-        before_colon = result.split(":", 1)[0].strip()
-        if 20 <= len(before_colon) < 80:
-            result = before_colon
-    if len(result) > 80:
-        truncated = result[:80]
-        last_space = truncated.rfind(" ")
-        if last_space > 0:
-            truncated = truncated[:last_space]
-        result = truncated + "…"
-    return result
 
 
 # ---------------------------------------------------------------------------
@@ -1445,7 +1406,6 @@ def load_items() -> tuple[list[dict], dict[str, int]]:
                 "slug": slug,
                 "filename": name,
                 "title": title,
-                "display_title": make_display_title(title),
                 "added": added_dt,
                 "added_str": added_dt.date().isoformat(),
                 "tags": tags,
@@ -1533,7 +1493,6 @@ def load_knowledge_items() -> list[dict]:
                 "slug": slug,
                 "filename": name,
                 "title": title,
-                "display_title": make_display_title(title),
                 "added": added_dt,
                 "added_str": added_dt.date().isoformat(),
                 "tags": tags,
@@ -1824,11 +1783,11 @@ def render_card(item: dict) -> str:
     href = _item_url(item)
     return (
         f'<a class="card" href="{href}"'
-        f' data-title="{escape(item.get("title", item["display_title"]).lower())}"'
+        f' data-title="{escape(item["title"].lower())}"'
         f' data-question="{escape(item["question_excerpt"].lower())}"'
         f' data-tags="{escape(",".join(display_slugs))}"'
         f"{superseded_attr}>\n"
-        f'  <div class="card-title">{escape(item["display_title"])}{synthesis_badge}</div>\n'
+        f'  <div class="card-title">{escape(item["title"])}{synthesis_badge}</div>\n'
         f'  <div class="card-meta">{item["added_str"]}</div>\n'
         f'  <div class="card-tags">{tags_html}</div>\n'
         f'  <div class="card-excerpt">{escape(excerpt)}</div>\n'
@@ -2648,8 +2607,7 @@ def build_item_page(
     """Generate docs/research/<slug>.html."""
     md = _item_markdown()
 
-    display_title = item["display_title"]
-    full_title = item["title"]
+    title = item["title"]
     wiki_slug = item["slug"]
 
     tags_html = "".join(
@@ -2725,11 +2683,6 @@ def build_item_page(
                 f"{escape(superseded_by)}. Findings may be out of date.</div>\n"
             )
 
-    # Subtitle line shown when display_title has been shortened
-    subtitle_html = ""
-    if display_title != full_title:
-        subtitle_html = f'<p class="full-title-subtitle">{escape(full_title)}</p>\n'
-
     # Prev / Next
     prev_html = ""
     next_html = ""
@@ -2738,7 +2691,7 @@ def build_item_page(
             f'<div class="item-nav-prev">'
             f'<span class="item-nav-label">← newer</span>'
             f'<a href="{_item_url(prev_item)}">'
-            f"{escape(prev_item['display_title'])}</a>"
+            f"{escape(prev_item['title'])}</a>"
             f"</div>"
         )
     if next_item:
@@ -2746,22 +2699,20 @@ def build_item_page(
             f'<div class="item-nav-next">'
             f'<span class="item-nav-label">older →</span>'
             f'<a href="{_item_url(next_item)}">'
-            f"{escape(next_item['display_title'])}</a>"
+            f"{escape(next_item['title'])}</a>"
             f"</div>"
         )
 
     return (
-        html_head(f"{escape(display_title)} — Research", extra_head=_MINI_GRAPH_CSS)
+        html_head(f"{escape(title)} — Research", extra_head=_MINI_GRAPH_CSS)
         + html_nav()
         + f"""\
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>{escape(display_title)}</span>
   </div>
-  <h1 class="item-title">{ICON_NOTE_H1}{escape(display_title)}</h1>
-  {subtitle_html}  <div class="meta-bar">
+  <h1 class="item-title">{ICON_NOTE_H1}{escape(title)}</h1>
+  <div class="meta-bar">
     <span>{item["added_str"]}</span>
     <span class="meta-sep">·</span>
     {tags_html}
@@ -3017,8 +2968,7 @@ def build_synthesis_candidates_page(items: list[dict]) -> str:
         n = len(cl["items"])
         conf_str = f"{cl['avg_confidence']:.1f}"
         item_links = "".join(
-            f'<li><a href="{_item_url(it)}">{escape(it["display_title"])}</a></li>'
-            for it in cl["items"]
+            f'<li><a href="{_item_url(it)}">{escape(it["title"])}</a></li>' for it in cl["items"]
         )
         cluster_html += f"""\
 <div class="thread-card" style="margin-bottom:1.5rem">
@@ -4214,7 +4164,8 @@ def build_graph_page() -> str:
           color: var(--text); font-family: inherit; font-size: var(--text-xs);
           cursor: pointer; transition: opacity 0.15s; }
         .filter-btn:hover { border-color: var(--text-muted); }
-        .filter-btn.off { opacity: 0.3; }
+        .filter-btn.off { color: var(--text-muted); border-style: dashed; }
+        .filter-btn.off .fdot { opacity: 0.3; }
         .filter-btn .fdot { width: 8px; height: 8px; border-radius: 50%;
           display: inline-block; flex-shrink: 0; }
         .fcount { color: var(--text-muted); }
@@ -4242,7 +4193,7 @@ def build_graph_page() -> str:
         .panel-rel { font-weight: 600; }
         .panel-rel-cites { color: #2dd4bf; }
         .panel-rel-related { color: #a78bfa; }
-        .panel-rel-tag-overlap { color: #64748b; }
+        .panel-rel-tag-overlap { color: #94a3b8; }
         .panel-rel-theme-overlap { color: #f59e0b; }
         #graph-stats { font-size: var(--text-xs); color: var(--text-muted); }
         #graph-canvas { touch-action: none; }
