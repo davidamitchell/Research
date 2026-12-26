@@ -244,3 +244,13 @@ def test_format4_multiple_items() -> None:
     assert claims[0]["sources"] == ["https://a.com", "https://b.com"]
     assert "Second claim" in claims[1]["text"]
     assert claims[1]["sources"] == ["https://c.com"]
+
+
+def test_source_url_stops_at_a_closing_bracket() -> None:
+    """A URL inside nested brackets does not keep the bracket."""
+    findings = """\
+### Key Findings
+
+1. **A claim.** ([inference]; medium confidence; [source: https://example.com/a])
+"""
+    assert extract_key_claims(findings)[0]["sources"] == ["https://example.com/a"]

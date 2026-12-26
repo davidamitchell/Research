@@ -30,6 +30,7 @@ Format: [MADR (Markdown Architectural Decision Records)](https://adr.github.io/m
 | [0017](0017-search-matcher-and-playwright-ui-regression-tests.md) | Shared keyword matcher for site search and Playwright UI regression tests | Accepted | 2026-05-20 |
 | [0018](0018-unified-themes-field.md) | Unified `themes` field replacing `tags` and `ai_themes` | Accepted | 2026-05-23 |
 | [0019](0019-depends-on-picker-exclusion.md) | `depends_on` excludes items from the research picker | Accepted | 2026-12-12 |
+| [0020](0020-validate-generated-site-before-publishing.md) | The site builder validates its output before publishing | Accepted | 2026-12-26 |
 
 ---
 
