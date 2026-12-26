@@ -51,11 +51,17 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Set up Java (HTML checker)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
       - name: Install dependencies
         run: pip install markdown-it-py mdit-py-plugins PyYAML sentence-transformers
 
       - name: Install frontend dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build search runtime assets
         run: npm run build:search-assets
@@ -63,6 +69,7 @@ jobs:
       - name: Extract metadata
         run: python scripts/extract_metadata.py
 
+      # Checks every generated file and fails, leaving docs/ unchanged, if any is invalid (ADR-0020).
       - name: Build site
         run: python scripts/build_site.py
 

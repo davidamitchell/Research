@@ -1868,7 +1868,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 
 ## W-0088
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -1883,6 +1883,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 ### Notes
 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: Checked end to end by putting the original fault (theme badges as links inside the card link) back into the real builder: it exited with status 1, named the pages and the rule, and `docs/` was byte for byte unchanged. With the fault removed, all 606 pages, the scripts and the three JSON files pass. Decision recorded in ADR-0020.
 
 ---
 

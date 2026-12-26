@@ -66,4 +66,4 @@ def build_vector_search_index(
         "items": records,
         "vectors": vector_rows,
     }
-    return json.dumps(payload, ensure_ascii=False, indent=2)
+    return json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2)

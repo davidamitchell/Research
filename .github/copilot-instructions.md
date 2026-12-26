@@ -146,6 +146,7 @@ src/
 
 scripts/
 ├── build_site.py       # Site generator — EDIT THIS to change the site
+├── validate_output.py  # Strict check of every generated file; build_site.py publishes nothing if it fails (ADR-0020)
 ├── canonicalise_tags.py  # Rewrite tags to canonical form (use docs/tag-vocabulary.md)
 ├── enrich_items.py     # Add ai_themes to research items via Gemini
 └── extract_metadata.py # Pre-build metadata extraction

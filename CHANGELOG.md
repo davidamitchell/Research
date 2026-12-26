@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
+- Item titles are back in their cards on `all-items.html` and `browse.html`. Theme badges on cards were links inside the card's own link, which HTML forbids, so browsers split each card. The badges are now plain labels and no longer link to theme pages.
+- `scripts/build_site.py`, `scripts/extract_metadata.py`: web addresses in research items no longer pick up a trailing `]` or cut a character reference in half, and text that is not a valid address is no longer linked. About 150 links now lead to the right page.
 - Copilot cloud agent setup now checks out and verifies the pinned skills submodule before agent work.
 - `src/research/cli.py` `cmd_start` and `cmd_complete`: added `_git_add(root.parent, src, dest)` call after each file move so the git index is updated atomically with the filesystem change. Previously, only the new file was staged by the Copilot agent's explicit `git add`; the old file's deletion was never staged, leaving an unstaged deletion that caused the next `git pull --rebase` to fail with "You have unstaged changes." See ADR-0011.
 - `research-loop.yml`: added orphan cleanup step after each `git pull --rebase` to remove any `Research/in-progress/` files that already have a corresponding `Research/completed/` entry (stuck files from the old bug); creates a cleanup commit and pushes when orphans are found.
@@ -14,6 +16,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `scripts/search/src/search-runtime.js`: replaced worker-dependent semantic bootstrap path with the same keyword matcher used on browse-style pages so search inputs behave consistently across generated pages.
 
 ### Added
+- `scripts/validate_output.py` and ADR-0020: the site builder checks every HTML page, script and JSON file it generates, and publishes nothing when any is invalid. Adds the npm dependency `vnu-jar`, which needs Java 11 or later.
+- `ci.yml` builds and checks the whole site on every push and pull request.
 - ADR-0011: Git-index staging in CLI file-move commands — documents `_git_add` helper, the orphan cleanup step, and two rejected alternatives (`git mv`, loop-level stash/reset).
 - Two regression tests in `tests/test_research_cli.py` (`test_cmd_start_leaves_no_unstaged_changes`, `test_cmd_complete_leaves_no_unstaged_changes`) using a real git repo fixture; both tests failed before the fix and pass after.
 - Playwright UI regression tests (`tests/ui/site-ui.spec.js`) and Playwright configuration (`playwright.config.mjs`) validating graph visibility and landing/search consistency against locally generated pages.

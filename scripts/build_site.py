@@ -23,7 +23,11 @@ Generates:
 Usage:
   python scripts/build_site.py
 
-Requires: mistune, PyYAML
+The site is generated in a temporary directory and checked by validate_output.py. If any
+file is invalid the script exits with an error and docs/ is left as it was.
+
+Requires: markdown-it-py, PyYAML, sentence-transformers, Java 11+, Node 20+, `npm install`
+and `npm run build:search-assets`
 """
 
 from __future__ import annotations
@@ -31,6 +35,8 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
+import tempfile
 import textwrap
 from collections import Counter
 from collections.abc import Callable
@@ -41,6 +47,7 @@ from pathlib import Path
 import yaml
 from generate_index import build_vector_search_index
 from markdown_it import MarkdownIt
+from validate_output import InvalidOutputError, validate_output
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -52,13 +59,8 @@ BACKLOG_DIR = REPO_ROOT / "Research" / "backlog"
 KNOWLEDGE_DIR = REPO_ROOT / "Knowledge"
 RESEARCH_MASTER_MD = REPO_ROOT / "Research" / "Research_Master.md"
 DOCS_DIR = REPO_ROOT / "docs"
-RESEARCH_DIR = DOCS_DIR / "research"
-KNOWLEDGE_DOCS_DIR = DOCS_DIR / "knowledge"
-TAGS_DIR = DOCS_DIR / "tags"
-THEMES_DIR = DOCS_DIR / "themes"
-THREADS_DIR = DOCS_DIR / "threads"
-GRAPH_DATA_DIR = DOCS_DIR / "data"
-ASSETS_DIR = DOCS_DIR / "assets"
+# Directories under DOCS_DIR that hold generated pages only; publishing replaces them whole.
+OWNED_DIRS = ("research", "knowledge", "tags", "themes", "threads")
 SEARCH_ASSETS_SOURCE_DIR = REPO_ROOT / "scripts" / "search" / "dist"
 
 GITHUB_BASE = "https://github.com/davidamitchell/Research/blob/main/Research/completed/"
@@ -1720,8 +1722,8 @@ def render_card(item: dict) -> str:
     # Prefer themes (canonical vocabulary) for badges; fall back to tags for
     # legacy items that pre-date the themes migration.
     display_slugs = item_themes(item) or item["tags"]
-    # Spans, not anchors: the whole card is already an <a>, and nested anchors are
-    # invalid HTML (browsers split the card and drop its title).
+    # Spans, not anchors: the whole card is already an <a>, and HTML forbids an <a> inside
+    # an <a>. Browsers respond by splitting the card into separate pieces.
     tags_html = "".join(f'<span class="tag">{escape(t)}</span>' for t in display_slugs)
     excerpt = item["question_excerpt"]
     if len(item["question"]) > 200:
@@ -3091,9 +3093,9 @@ def build_search_index(
     return build_vector_search_index(enriched_items, metadata, slug_to_threads)
 
 
-def copy_search_assets() -> None:
-    """Copy bundled vector-search runtime assets into docs/assets."""
-    ASSETS_DIR.mkdir(exist_ok=True)
+def copy_search_assets(assets_dir: Path) -> None:
+    """Copy bundled vector-search runtime assets into *assets_dir*."""
+    assets_dir.mkdir(parents=True, exist_ok=True)
     required = ("search-runtime.js", "search-worker.js")
     missing = [name for name in required if not (SEARCH_ASSETS_SOURCE_DIR / name).exists()]
     if missing:
@@ -3103,7 +3105,7 @@ def copy_search_assets() -> None:
             "Run `npm run build:search-assets` first."
         )
     for name in required:
-        shutil.copy2(SEARCH_ASSETS_SOURCE_DIR / name, ASSETS_DIR / name)
+        shutil.copy2(SEARCH_ASSETS_SOURCE_DIR / name, assets_dir / name)
 
 
 def build_threads_index_json(threads: list[dict]) -> str:
@@ -3124,7 +3126,7 @@ def build_threads_index_json(threads: list[dict]) -> str:
         }
         for t in threads
     ]
-    return json.dumps(data, ensure_ascii=False, indent=2)
+    return json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2)
 
 
 def build_graph_json(
@@ -3273,7 +3275,7 @@ def build_graph_json(
     errors = _validate_graph(graph)
     if errors:
         raise ValueError("Graph validation failed:\n" + "\n".join(f"  {e}" for e in errors))
-    return json.dumps(graph, ensure_ascii=False, indent=2)
+    return json.dumps(graph, ensure_ascii=False, allow_nan=False, indent=2)
 
 
 _GRAPH_RELATION_META: tuple[tuple[str, str, bool], ...] = (
@@ -4221,7 +4223,8 @@ def build_item_graph_section(slug: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def main() -> None:
+def generate_site(docs_dir: Path) -> None:
+    """Write every generated site file under *docs_dir*, without checking any of them."""
     print("Loading research items…")
     items, excl_stats = load_items()
     print(f"  {len(items)} items loaded")
@@ -4271,50 +4274,45 @@ def main() -> None:
     # Merged list used for tag pages and all-items (research + knowledge)
     all_items = items + knowledge_items
 
-    # Ensure owned output directories are clean (removes stale pages)
-    DOCS_DIR.mkdir(exist_ok=True)
-    GRAPH_DATA_DIR.mkdir(exist_ok=True)
-    for owned_dir in (RESEARCH_DIR, KNOWLEDGE_DOCS_DIR, TAGS_DIR, THEMES_DIR, THREADS_DIR):
-        if owned_dir.exists():
-            shutil.rmtree(owned_dir)
-        owned_dir.mkdir()
-    copy_search_assets()
+    for name in ("data", *OWNED_DIRS):
+        (docs_dir / name).mkdir(parents=True)
+    copy_search_assets(docs_dir / "assets")
 
     # Graph artifact — serialized after singleton-tag filter and slug_to_item are ready
     print("Building graph.json…")
-    (GRAPH_DATA_DIR / "graph.json").write_text(
+    (docs_dir / "data" / "graph.json").write_text(
         build_graph_json(all_items, links, slug_to_item), encoding="utf-8"
     )
 
     print("Building graph.html…")
-    (DOCS_DIR / "graph.html").write_text(build_graph_page(), encoding="utf-8")
+    (docs_dir / "graph.html").write_text(build_graph_page(), encoding="utf-8")
 
     pages_written = 0
 
     # 1. index.html (landing) — research items only (synthesis shown separately)
     print("Building index.html…")
-    (DOCS_DIR / "index.html").write_text(build_landing(items, threads), encoding="utf-8")
+    (docs_dir / "index.html").write_text(build_landing(items, threads), encoding="utf-8")
     pages_written += 1
 
     # 2. browse.html (filterable grid) — research items only
     print("Building browse.html…")
-    (DOCS_DIR / "browse.html").write_text(build_browse(items), encoding="utf-8")
+    (docs_dir / "browse.html").write_text(build_browse(items), encoding="utf-8")
     pages_written += 1
 
     # 3. all-items.html (complete list, newest first) — research + knowledge
     print("Building all-items.html…")
-    (DOCS_DIR / "all-items.html").write_text(build_all_items_page(all_items), encoding="utf-8")
+    (docs_dir / "all-items.html").write_text(build_all_items_page(all_items), encoding="utf-8")
     pages_written += 1
 
     # 4. backlog.html
     print("Building backlog.html…")
     backlog_items = load_backlog_items()
-    (DOCS_DIR / "backlog.html").write_text(build_backlog_page(backlog_items), encoding="utf-8")
+    (docs_dir / "backlog.html").write_text(build_backlog_page(backlog_items), encoding="utf-8")
     pages_written += 1
 
     # 5. research-master.html
     print("Building research-master.html…")
-    (DOCS_DIR / "research-master.html").write_text(build_research_master_page(), encoding="utf-8")
+    (docs_dir / "research-master.html").write_text(build_research_master_page(), encoding="utf-8")
     pages_written += 1
 
     # 6. Individual research item pages
@@ -4325,12 +4323,12 @@ def main() -> None:
         related = links.get(item["slug"], [])
         meta_claims = metadata.get("items", {}).get(item["slug"], {}).get("key_claims", [])
         html = build_item_page(item, prev_item, next_item, related, meta_claims, slug_to_item)
-        (RESEARCH_DIR / f"{item['slug']}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "research" / f"{item['slug']}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 7. Knowledge (synthesis) item pages + index
     print(f"Building knowledge index + {len(knowledge_items)} synthesis item pages…")
-    (KNOWLEDGE_DOCS_DIR / "index.html").write_text(
+    (docs_dir / "knowledge" / "index.html").write_text(
         build_knowledge_index_page(knowledge_items), encoding="utf-8"
     )
     pages_written += 1
@@ -4338,7 +4336,7 @@ def main() -> None:
         prev_item = knowledge_items[i - 1] if i > 0 else None
         next_item = knowledge_items[i + 1] if i < len(knowledge_items) - 1 else None
         html = build_item_page(item, prev_item, next_item, None, None, slug_to_item)
-        (KNOWLEDGE_DOCS_DIR / f"{item['slug']}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "knowledge" / f"{item['slug']}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 8. Tag pages — include both research and knowledge items
@@ -4347,11 +4345,11 @@ def main() -> None:
         for tag in item["tags"]:
             tags_map.setdefault(tag, []).append(item)
     print(f"Building tags index + {len(tags_map)} tag pages…")
-    (TAGS_DIR / "index.html").write_text(build_tags_index(tags_map), encoding="utf-8")
+    (docs_dir / "tags" / "index.html").write_text(build_tags_index(tags_map), encoding="utf-8")
     pages_written += 1
     for tag, tag_items in tags_map.items():
         html = build_tag_page(tag, tag_items)
-        (TAGS_DIR / f"{tag}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "tags" / f"{tag}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 8b. Theme pages — canonical vocabulary (themes: field)
@@ -4360,55 +4358,57 @@ def main() -> None:
         for theme in item_themes(item):
             themes_map.setdefault(theme, []).append(item)
     print(f"Building themes index + {len(themes_map)} theme pages…")
-    (THEMES_DIR / "index.html").write_text(build_themes_index(themes_map), encoding="utf-8")
+    (docs_dir / "themes" / "index.html").write_text(
+        build_themes_index(themes_map), encoding="utf-8"
+    )
     pages_written += 1
     for theme, theme_items in themes_map.items():
         html = build_theme_page(theme, theme_items)
-        (THEMES_DIR / f"{theme}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "themes" / f"{theme}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 9. Thread pages
     print(f"Building threads.html + {len(threads)} thread pages…")
-    (DOCS_DIR / "threads.html").write_text(build_threads_listing(threads), encoding="utf-8")
+    (docs_dir / "threads.html").write_text(build_threads_listing(threads), encoding="utf-8")
     pages_written += 1
     for thread in threads:
         html = build_thread_page(thread)
-        (THREADS_DIR / f"{thread['slug']}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "threads" / f"{thread['slug']}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 10. search.html
     print("Building search.html…")
-    (DOCS_DIR / "search.html").write_text(build_search_page(), encoding="utf-8")
+    (docs_dir / "search.html").write_text(build_search_page(), encoding="utf-8")
     pages_written += 1
 
     # 10b. synthesis-candidates.html — items grouped by shared themes (≥2)
     print("Building synthesis-candidates.html…")
-    (DOCS_DIR / "synthesis-candidates.html").write_text(
+    (docs_dir / "synthesis-candidates.html").write_text(
         build_synthesis_candidates_page(items), encoding="utf-8"
     )
     pages_written += 1
 
     # 11. search-index.json — includes both research and knowledge items
     print("Building search-index.json…")
-    (DOCS_DIR / "search-index.json").write_text(
+    (docs_dir / "search-index.json").write_text(
         build_search_index(all_items, metadata, slug_to_threads), encoding="utf-8"
     )
 
     # 12. threads-index.json
     print("Building threads-index.json…")
-    (DOCS_DIR / "threads-index.json").write_text(
+    (docs_dir / "threads-index.json").write_text(
         build_threads_index_json(threads), encoding="utf-8"
     )
 
     # 13. .nojekyll
-    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     unique_tags = len({t for item in all_items for t in item["tags"]})
     n_with_claims = sum(
         1 for item in items if metadata.get("items", {}).get(item["slug"], {}).get("key_claims")
     )
 
-    print("\nBuild complete.")
+    print("\nGenerated.")
     print(f"  {len(items)} research items processed")
     print(f"  {len(knowledge_items)} synthesis items processed")
     print(f"  {excl_stats['meta_infra']} items excluded (meta/infra)")
@@ -4423,5 +4423,30 @@ def main() -> None:
     print(f"  {n_with_claims} items with key claims")
 
 
+def publish_site(staging_dir: Path, docs_dir: Path) -> None:
+    """Copy a checked build into *docs_dir*, replacing the directories the builder owns.
+
+    Other files in *docs_dir* (the vocabularies) are left alone.
+    """
+    for name in OWNED_DIRS:
+        if (docs_dir / name).exists():
+            shutil.rmtree(docs_dir / name)
+    shutil.copytree(staging_dir, docs_dir, dirs_exist_ok=True)
+
+
+def main() -> None:
+    """Build the site, check every file, and publish to docs/ only when all are valid."""
+    with tempfile.TemporaryDirectory() as tmp:
+        staging_dir = Path(tmp) / "docs"
+        generate_site(staging_dir)
+        print("Checking every generated file…")
+        validate_output(staging_dir)
+        publish_site(staging_dir, DOCS_DIR)
+    print(f"\nBuild complete: all files valid, published to {DOCS_DIR}.")
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except InvalidOutputError as exc:
+        sys.exit(f"ERROR: nothing published. {exc}")
