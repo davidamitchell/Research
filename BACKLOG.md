@@ -2018,3 +2018,43 @@ Every other producer in this repo that writes a file in a defined format (resear
 ### Context
 
 Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. The owner's rule covers any kind of output, not only HTML.
+
+---
+
+## W-0096
+
+status: active
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Every page and the search results show a research item's title exactly as its front matter has it, never shortened. An item page shows its title once: no shortened heading, no repeat underneath it and none in the breadcrumb.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711. `make_display_title` cuts a title at the first colon or at 80 characters, so most titles on the site are shortened: 184 of 488 end in "…" and 183 lose what follows the colon. Seven different items are all shown as "Universal Entity Lifecycle Governance Framework (UELGF)". This replaces the shortening kept by W-0082. No open item covers it.
+
+### Notes
+
+- 2026-12-26: Reading taken: "full titles" covers the colon cuts too, not only the ones that end in "…". Review: independent, combined with W-0097.
+
+---
+
+## W-0097
+
+status: active
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+All grey text on the site has a contrast of at least 4.5 to 1 against the background it sits on, the Web Content Accessibility Guidelines (WCAG) AA minimum for small text, and a test fails if the shared grey drops below it on any of the site's three backgrounds.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711. The shared grey (`--text-muted`, `#666`) is about 3.3 to 1 on cards. It is used for summaries, dates, the menu and labels. The owner chose to keep the menu fixed to the top of the page, so that does not change. No open item covers it.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0096.
