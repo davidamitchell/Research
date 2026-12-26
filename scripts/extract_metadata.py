@@ -436,7 +436,7 @@ def _extract_sources_from_line(line: str) -> list[str]:
     def _collect_urls(content: str) -> None:
         if not re.search(r"\bsource\s*:", content, re.IGNORECASE):
             return
-        for url_match in re.finditer(r"https?://\S+", content):
+        for url_match in re.finditer(r"https?://[^\s\[\]<>\"]+", content):
             url = url_match.group(0).rstrip(".,;)")
             if url and url not in sources:
                 sources.append(url)

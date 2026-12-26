@@ -21,7 +21,10 @@ from build_site import (
     SEARCH_JS,
     _cluster_overlap,
     _item_url,
+    _render_claim,
+    _render_source_links,
     _validate_graph,
+    autolink_html,
     build_all_items_page,
     build_browse,
     build_graph_json,
@@ -517,7 +520,7 @@ def test_strip_evidence_labels_suffix_format_c_no_brackets() -> None:
 # _extract_citation_label and _render_source_links
 # ---------------------------------------------------------------------------
 
-from build_site import _extract_citation_label, _render_source_links  # noqa: E402
+from build_site import _extract_citation_label  # noqa: E402
 
 
 def test_extract_citation_label_et_al() -> None:
@@ -1845,6 +1848,83 @@ def test_card_list_pages_are_well_formed_html(builder) -> None:
     """Every page that renders cards emits well-formed HTML."""
     items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
     _assert_well_formed_html(builder(items))
+
+
+# ---------------------------------------------------------------------------
+# W-0087 — autolink_html creates only valid links
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("rendered", "expected"),
+    [
+        (
+            "<p>[source: https://sre.google/workbook/]</p>",
+            '<p>[source: <a href="https://sre.google/workbook/">sre.google</a>]</p>',
+        ),
+        (
+            "<p>&quot;https://github.com/&quot; next</p>",
+            '<p>&quot;<a href="https://github.com/">github.com</a>&quot; next</p>',
+        ),
+        (
+            "<p>https://example.com/?a=1&amp;copy=2.</p>",
+            '<p><a href="https://example.com/?a=1&amp;copy=2">example.com</a>.</p>',
+        ),
+        (
+            "<p>(see https://example.com/a&gt;)</p>",
+            '<p>(see <a href="https://example.com/a">example.com</a>&gt;)</p>',
+        ),
+    ],
+)
+def test_autolink_bare_url_ends_where_the_url_ends(rendered: str, expected: str) -> None:
+    """Characters that cannot be in a URL stay outside the link, character references whole."""
+    assert autolink_html(rendered, {}) == expected
+
+
+@pytest.mark.parametrize(
+    "rendered",
+    [
+        "<code>https://github.com/{owner}/{repo}.wiki.git</code>",
+        "<code>https://www.youtube.com/feeds/videos.xml?channel_id=&lt;id&gt;</code>",
+        "<code>https://${SKILLS_PAT}@github.com/</code>",
+        "<code>https://user:secret@example.com/</code>",
+        "<code>https://example.com/100%</code>",
+        "<code>https://...</code>",
+    ],
+)
+def test_autolink_leaves_text_that_is_not_an_address_alone(rendered: str) -> None:
+    """Placeholders, credentials and malformed addresses are not turned into links."""
+    assert autolink_html(rendered, {}) == rendered
+
+
+def test_autolink_source_name_never_edits_tags_or_character_references() -> None:
+    """A source named like a tag, attribute or entity is linked only where it is text."""
+    refs = {"strong": "https://example.com/s", "amp": "https://example.com/?x=1&y=2"}
+    html = autolink_html("<p><strong>R&amp;D</strong> strong amp</p>", refs)
+    assert html == (
+        "<p><strong>R&amp;D</strong> "
+        '<a href="https://example.com/s">strong</a> '
+        '<a href="https://example.com/?x=1&amp;y=2">amp</a></p>'
+    )
+
+
+def test_claim_links_with_malformed_url_are_rendered_as_text() -> None:
+    """Claim text and claim sources show an invalid address as text, never as a link."""
+    bad = "https://example.com/{id}"
+    for html in (_render_source_links([bad]), _render_claim(f"See [spec]({bad}).")):
+        assert "<a" not in html
+        assert "https://example.com/{id}" in html
+
+
+def test_claim_links_escape_ampersands_in_the_address() -> None:
+    url = "https://example.com/?a=1&copy=2"
+    for html in (_render_source_links([url]), _render_claim(f"See [spec]({url}).")):
+        assert 'href="https://example.com/?a=1&amp;copy=2"' in html
+
+
+def test_autolink_source_with_malformed_url_is_not_linked() -> None:
+    html = autolink_html("<p>My Source</p>", {"My Source": "https://example.com/{id}"})
+    assert html == "<p>My Source</p>"
 
 
 # ---------------------------------------------------------------------------

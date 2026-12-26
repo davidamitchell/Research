@@ -33,7 +33,9 @@ import re
 import shutil
 import textwrap
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, date, datetime
+from html import unescape
 from pathlib import Path
 
 import yaml
@@ -945,77 +947,108 @@ def parse_source_refs(sources_text: str) -> dict[str, str]:
     return refs
 
 
+# Existing links and tags: autolinking must never touch text inside these.
+_LINK_OR_TAG_RE = re.compile(r"<a\b[^>]*>.*?</a>|<[^>]*>", re.DOTALL | re.IGNORECASE)
+_CHAR_REF_RE = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|\w+);")
+# One rendered character: a whole character reference, or a single character.
+_RENDERED_CHAR_RE = re.compile(_CHAR_REF_RE.pattern + r"|.", re.DOTALL)
+_BARE_URL_RE = re.compile(r"https://[^\s<>\"']+")
+# Characters that end a URL, and those that show it is a placeholder, not an address.
+_URL_END_CHARS = frozenset("[]>\"'`|\\^")
+_URL_PLACEHOLDER_CHARS = frozenset("<{}")
+# scheme, host (no credentials), optional port, then path/query and one optional fragment
+_VALID_URL_RE = re.compile(
+    r"https?://[^\W_](?:[\w.-]*\w)?(?::\d+)?"
+    r"(?:[/?](?:[^\s<>\"'`{}|\\^\[\]%#]|%[0-9a-fA-F]{2})*)?"
+    r"(?:#(?:[^\s<>\"'`{}|\\^\[\]%#]|%[0-9a-fA-F]{2})*)?"
+)
+
+
+def _is_valid_url(url: str) -> bool:
+    """True when *url* (unescaped) is an absolute web address that is valid in an href."""
+    return _VALID_URL_RE.fullmatch(url) is not None
+
+
+def _map_plain_text(html_text: str, transform: Callable[[str], str]) -> str:
+    """Apply *transform* to the text of *html_text* outside links and tags."""
+    result = []
+    last_end = 0
+    for m in _LINK_OR_TAG_RE.finditer(html_text):
+        result.append(transform(html_text[last_end : m.start()]))
+        result.append(m.group(0))
+        last_end = m.end()
+    result.append(transform(html_text[last_end:]))
+    return "".join(result)
+
+
+def _find_text(segment: str, search: str) -> int:
+    """Index of *search* in *segment*, never starting or ending inside a character reference."""
+    refs = [m.span() for m in _CHAR_REF_RE.finditer(segment)]
+    idx = segment.find(search)
+    while idx >= 0:
+        end = idx + len(search)
+        if not any(start < idx < stop or start < end < stop for start, stop in refs):
+            return idx
+        idx = segment.find(search, idx + 1)
+    return -1
+
+
+def _link_bare_url(match: re.Match, url_to_name: dict[str, str]) -> str:
+    """Return *match* (rendered text starting at a bare URL) with its address linked."""
+    text = match.group(0)
+    chars = _RENDERED_CHAR_RE.findall(text)
+    decoded = [unescape(char) for char in chars]
+    end = next((i for i, char in enumerate(decoded) if char in _URL_END_CHARS), len(chars))
+    if _URL_PLACEHOLDER_CHARS.intersection(decoded[:end]):
+        return text
+    while end and decoded[end - 1] in ".,;)":
+        end -= 1
+    url = "".join(decoded[:end])
+    if not _is_valid_url(url):
+        return text
+    label = url_to_name.get(url) or _display_domain(url)
+    return f'<a href="{escape(url)}">{escape(label)}</a>' + "".join(chars[end:])
+
+
+def _display_domain(url: str) -> str:
+    """Short label for a bare URL: its domain, or the paper ID for arXiv abstracts."""
+    if "arxiv.org" in url:
+        arxiv_m = re.search(r"arxiv\.org/abs/(\S+?)(?:\s|$|[,;)])", url)
+        if arxiv_m:
+            return f"arxiv.org/abs/{arxiv_m.group(1)}"
+    m = re.match(r"https?://([^/]+)", url)
+    return m.group(1) if m else url
+
+
 def autolink_html(html: str, source_refs: dict[str, str]) -> str:
-    """Replace first unlinked occurrence of each ref name; autolink bare https:// URLs."""
-    link_pattern = re.compile(r"<a\b[^>]*>.*?</a>", re.DOTALL | re.IGNORECASE)
+    """Replace first unlinked occurrence of each ref name; autolink bare https:// URLs.
 
-    def replace_first_outside_links(html_text: str, search: str, replacement: str) -> str:
-        result = []
-        last_end = 0
-        replaced = False
-        for m in link_pattern.finditer(html_text):
-            segment = html_text[last_end : m.start()]
-            if not replaced:
-                idx = segment.find(search)
-                if idx >= 0:
-                    result.append(segment[:idx] + replacement + segment[idx + len(search) :])
-                    replaced = True
-                else:
-                    result.append(segment)
-            else:
-                result.append(segment)
-            result.append(m.group(0))
-            last_end = m.end()
-        segment = html_text[last_end:]
-        if not replaced:
-            idx = segment.find(search)
-            if idx >= 0:
-                result.append(segment[:idx] + replacement + segment[idx + len(search) :])
-            else:
-                result.append(segment)
-        else:
-            result.append(segment)
-        return "".join(result)
-
+    *html* is rendered HTML; *source_refs* maps plain-text names to unescaped URLs.
+    A URL that is not a valid address is left as text.
+    """
     for name, url in source_refs.items():
-        if not name or not url:
+        if not name or not _is_valid_url(url):
             continue
-        escaped_url = url.replace('"', "&quot;")
-        link_html = f'<a href="{escaped_url}">{escape(name)}</a>'
-        html = replace_first_outside_links(html, name, link_html)
+        # Rendered text escapes these characters and leaves apostrophes as they are.
+        search = escape(name).replace("&#39;", "'")
+        link_html = f'<a href="{escape(url)}">{escape(name)}</a>'
+        replaced = False
 
-    def get_display_domain(url: str) -> str:
-        if "arxiv.org" in url:
-            arxiv_m = re.search(r"arxiv\.org/abs/(\S+?)(?:\s|$|[,;)])", url)
-            if arxiv_m:
-                return f"arxiv.org/abs/{arxiv_m.group(1)}"
-        m = re.match(r"https?://([^/]+)", url)
-        return m.group(1) if m else url
+        def link_first(segment: str, search: str = search, link_html: str = link_html) -> str:
+            nonlocal replaced
+            idx = -1 if replaced else _find_text(segment, search)
+            if idx < 0:
+                return segment
+            replaced = True
+            return segment[:idx] + link_html + segment[idx + len(search) :]
 
-    # Build reverse URL→name map so bare URLs can display their source title
+        html = _map_plain_text(html, link_first)
+
+    # Reverse URL→name map so bare URLs can display their source title
     url_to_name = {url: name for name, url in source_refs.items() if name and url}
-
-    def autolink_bare_urls(html_text: str) -> str:
-        url_pattern = re.compile(r"https://[^\s<>\"']+")
-
-        def replace_url(um: re.Match) -> str:
-            url = um.group(0).rstrip(".,;)")
-            display = escape(url_to_name[url]) if url in url_to_name else get_display_domain(url)
-            return f'<a href="{url}">{display}</a>'
-
-        result = []
-        last_end = 0
-        for m in link_pattern.finditer(html_text):
-            segment = html_text[last_end : m.start()]
-            result.append(url_pattern.sub(replace_url, segment))
-            result.append(m.group(0))
-            last_end = m.end()
-        segment = html_text[last_end:]
-        result.append(url_pattern.sub(replace_url, segment))
-        return "".join(result)
-
-    html = autolink_bare_urls(html)
-    return html
+    return _map_plain_text(
+        html, lambda segment: _BARE_URL_RE.sub(lambda m: _link_bare_url(m, url_to_name), segment)
+    )
 
 
 def parse_frontmatter(text: str) -> tuple[dict, str]:
@@ -2152,7 +2185,9 @@ def _render_claim(text: str) -> str:
     def _link_repl(m: re.Match) -> str:
         title = m.group(1)
         url = m.group(2)
-        return f'<a href="{url.replace(chr(34), "&quot;")}">{escape(title)}</a>'
+        if not _is_valid_url(url):
+            return escape(m.group(0))
+        return f'<a href="{escape(url)}">{escape(title)}</a>'
 
     # First escape HTML entities in the plain text portions, then apply links
     # We do this by splitting on link patterns, escaping non-link parts
@@ -2324,9 +2359,11 @@ def _render_source_links(sources: list[str], url_to_label: dict[str, str] | None
         if not label:
             # Fallback: derive org name from registrable domain
             label = _extract_citation_label("", url)
-        safe_url = url.replace('"', "&quot;")
+        if not _is_valid_url(url):
+            links.append(f'<span title="{escape(url)}">{escape(label)}</span>')
+            continue
         links.append(
-            f'<a class="claim-source-link" href="{safe_url}"'
+            f'<a class="claim-source-link" href="{escape(url)}"'
             f' target="_blank" rel="noopener" title="{escape(url)}">{escape(label)}</a>'
         )
     return f'<span class="claim-sources">{"".join(links)}</span>'

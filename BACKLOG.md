@@ -1847,27 +1847,28 @@ Requested by the owner on 2026-12-26, after both Skills PRs merged. The pin was 
 
 ## W-0087
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
 ### Outcome
 
-Every link that `autolink_html` in `scripts/build_site.py` creates from a bare web address has a syntactically valid `href`, and the text around it keeps its character references whole.
+Every link the site builder creates from a web address written in a research item has a syntactically valid `href`, and the text around it keeps its character references whole. An address that is not valid stays as text.
 
 ### Context
 
-Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). A strict validator run over the site built from PR #711 at `21fb30b` found errors on 45 of 606 pages. All came from this function: it keeps a trailing `]`, links placeholders such as `https://host/{owner}`, and strips the `;` from a character reference such as `&gt;`.
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). A strict validator run over the site built from PR #711 at `21fb30b` found errors on 45 of 606 pages. All but 6 came from this function: it keeps a trailing `]`, links placeholders such as `https://host/{owner}`, and strips the `;` from a character reference such as `&gt;`.
 
 ### Notes
 
 - 2026-12-26: Goes first because W-0088 would otherwise stop every build. Review: independent, combined over W-0087 to W-0091 (same files; a missed defect stops the site or breaks it).
+- 2026-12-26: About 150 links that led to an address ending in `]` now lead to the right page and show the source's title. A source named like a tag (`strong`) can no longer corrupt the page.
 
 ---
 
 ## W-0088
 
-status: ready
+status: active
 created: 2026-12-26
 updated: 2026-12-26
 
