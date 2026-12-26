@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Callable
 from datetime import UTC, date, datetime
+from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
@@ -38,6 +40,7 @@ from build_site import (
     build_tag_page,
     build_theme_page,
     build_themes_index,
+    build_thread_page,
     detect_concept_threads,
     detect_threads,
     html_nav,
@@ -1785,69 +1788,64 @@ def test_render_card_empty_themes_renders_no_badges() -> None:
     assert 'class="tag"' not in html or html.count('class="tag"') == 0
 
 
-_VOID_TAGS = {"meta", "link", "br", "hr", "img", "input", "path", "circle", "line", "rect"}
+class _CardReader(HTMLParser):
+    """Read each card as a browser does: a new <a> closes the one that is open."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.cards: list[dict[str, str]] = []
+        self._in_card = False
+        self._title_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        classes = (dict(attrs).get("class") or "").split()
+        if tag == "a":
+            self._in_card = "card" in classes
+            self._title_depth = 0
+            if self._in_card:
+                self.cards.append({"href": dict(attrs).get("href") or "", "title": ""})
+        elif tag == "div" and self._in_card and (self._title_depth or "card-title" in classes):
+            self._title_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self._in_card = False
+            self._title_depth = 0
+        elif tag == "div" and self._title_depth:
+            self._title_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._title_depth:
+            self.cards[-1]["title"] += data
 
 
-def _assert_well_formed_html(html: str) -> None:
-    """Fail on nested <a>, mismatched/unclosed tags: browsers silently repair these."""
-    from html.parser import HTMLParser
-
-    problems: list[str] = []
-
-    class _Checker(HTMLParser):
-        def __init__(self) -> None:
-            super().__init__()
-            self.stack: list[str] = []
-
-        def handle_starttag(self, tag: str, attrs: list) -> None:
-            if tag in _VOID_TAGS:
-                return
-            if tag == "a" and "a" in self.stack:
-                problems.append("nested <a>")
-            self.stack.append(tag)
-
-        def handle_startendtag(self, tag: str, attrs: list) -> None:
-            pass
-
-        def handle_endtag(self, tag: str) -> None:
-            if tag in _VOID_TAGS:
-                return
-            if not self.stack or self.stack[-1] != tag:
-                problems.append(f"unexpected </{tag}> (open: {self.stack[-3:]})")
-                if tag in self.stack:
-                    while self.stack and self.stack.pop() != tag:
-                        pass
-            else:
-                self.stack.pop()
-
-    checker = _Checker()
-    checker.feed(html)
-    checker.close()
-    if checker.stack:
-        problems.append(f"unclosed: {checker.stack[-3:]}")
-    assert not problems, f"invalid HTML, browsers will repair it: {problems[:5]}"
-
-
-def test_render_card_has_no_nested_anchors() -> None:
-    """Theme badges inside the card link must not be anchors (nested <a> hides the title)."""
-    item = _make_theme_item("item-a", ["agentic-ai", "governance-policy"])
-    _assert_well_formed_html(render_card(item))
+def _thread_page(items: list[dict]) -> str:
+    thread = {"slug": "t", "title": "T", "items": items, "tag_cluster": ["x"]}
+    return build_thread_page(thread)
 
 
 @pytest.mark.parametrize(
     "builder",
     [
-        build_all_items_page,
-        build_browse,
-        build_knowledge_index_page,
-        lambda items: build_tag_page("agentic-ai", items),
-        lambda items: build_theme_page("agentic-ai", items),
+        pytest.param(build_all_items_page, id="all-items"),
+        pytest.param(build_browse, id="browse"),
+        pytest.param(build_knowledge_index_page, id="knowledge"),
+        pytest.param(lambda items: build_tag_page("x", items), id="tag"),
+        pytest.param(lambda items: build_theme_page("x", items), id="theme"),
+        pytest.param(_thread_page, id="thread"),
     ],
 )
-def test_card_list_pages_are_well_formed_html(builder) -> None:
-    """Every page that renders cards emits well-formed HTML."""
-    items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
-    _assert_well_formed_html(builder(items))
+def test_every_card_shows_its_title_inside_its_own_link(builder: Callable) -> None:
+    """W-0089: one card per item, each holding its own title and linking to its item."""
+    items = [
+        _make_theme_item("item-a", ["agentic-ai", "governance-policy"]),
+        _make_theme_item("item-b", ["x"]) | {"item_type": "synthesis"},
+    ]
+    reader = _CardReader()
+    reader.feed(builder(items))
+    assert [card["href"] for card in reader.cards] == [item["page_url"] for item in items]
+    for card, item in zip(reader.cards, items, strict=True):
+        assert item["title"] in card["title"]
 
 
 # ---------------------------------------------------------------------------

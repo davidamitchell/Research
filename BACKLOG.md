@@ -1889,13 +1889,13 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 
 ## W-0089
 
-status: ready
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
 ### Outcome
 
-A test fails when any card on a page built from `render_card` has no visible title text inside the card's own link, or when a page shows fewer cards than items.
+A test fails when any card on a page built from `render_card` lacks its title text inside the card's own link, or when a page does not show one card per item.
 
 ### Context
 
@@ -1904,6 +1904,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 ### Notes
 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: Outcome reworded: "visible" needs a browser, which is W-0092. Covers all six pages that use `render_card`, thread pages included. Proved by removing the title, emptying it, moving it outside the link and splitting the card before it: every case fails all six. It replaces the hand-written tag checker added earlier in this PR, whose job the strict validator (W-0088) now does.
 
 ---
 
