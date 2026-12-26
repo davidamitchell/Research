@@ -2046,7 +2046,7 @@ Requested by the owner on 2026-12-26, for the open PR #711. `make_display_title`
 
 status: done
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 
 ### Outcome
 
@@ -2060,3 +2060,64 @@ Requested by the owner on 2026-12-26, for the open PR #711. The shared grey (`--
 
 - 2026-12-26: Review: independent, combined with W-0096.
 - 2026-12-26: Measured in a browser on 14 built pages at phone and desktop width: no page text is below 4.5 to 1. The independent review then found the node names drawn on the graph at 4.0 to 1. Fixed: 7.5 to 1. The test covers the shared grey only.
+- 2026-12-27: Correction: the outcome was not met on the small graph on item pages, where names are drawn over a mass of orange lines. The 7.5 to 1 above is against the plain background only. W-0098 fixes the item-page graph.
+
+---
+
+## W-0098
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+On an item page, every name drawn on the "Connected items" graph has a contrast of at least 4.5 to 1 against what is behind it, and no name overlaps another name or a dot. The graph shows the items this item cites or is related to, and says how many it is showing.
+
+### Context
+
+Requested by the owner on 2026-12-27, for the open PR #711. The graph draws every item that shares a theme: 376 of 484 on a typical page, with thousands of orange lines, in a box 280 pixels high. A review measured most names below 4.5 to 1 on 29 of 30 sampled pages. Lighter text alone cannot fix that, because the names also cover each other. The full graph page already starts with theme links switched off.
+
+### Notes
+
+- 2026-12-27: Review: independent, on the final version, combined with W-0099 and W-0100.
+
+---
+
+## W-0099
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+On the graph page, each filter button looks on exactly when its lines are drawn, from the moment the page opens and after every tap, and tells screen readers the same.
+
+### Context
+
+Requested by the owner on 2026-12-27, for the open PR #711. The script starts with tag-overlap and theme-overlap off, but the page draws both buttons as on. The first tap turns the lines on and the button does not change.
+
+### Notes
+
+- 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0100.
+
+---
+
+## W-0100
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+`make dev-install` installs everything the tests need, the HTML checker included, and the Copilot coding agent's setup and the dev container provide the Node and Java it needs. The setup workflow runs the checker's tests, so a missing piece fails there.
+
+### Context
+
+Requested by the owner on 2026-12-27, for the open PR #711, which added the checker (ADR-0020). `copilot-setup-steps.yml` installs only the Python packages, so tests that need the checker fail there. The dev container and other agents use the same `make dev-install`.
+
+### Notes
+
+- 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0099.
