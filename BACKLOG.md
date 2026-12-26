@@ -1826,7 +1826,7 @@ Identified 2026-08-21 while researching `2026-08-20-flat-vector-rag-context-coll
 
 ## W-0086
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -1841,3 +1841,4 @@ Requested by the owner on 2026-12-26, after both Skills PRs merged. The pin was 
 ### Notes
 
 - 2026-12-26: Self-review only: one pointer moves, it is easily reverted, and the Skills changes were reviewed in their own PRs.
+- 2026-12-26: Goes in the open PR #711 at the owner's request, as its own commits. Pin moved to `d95dbec`; every skill path the instructions, prompts and workflows name exists at that commit. `make check` passes. The suite passes except `test_tavily_api_key_is_configured`, which needs the `TAVILY_API_KEY` secret and runs in CI. Marked done in the PR so that it is true on `main` when the PR merges.
