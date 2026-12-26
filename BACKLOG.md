@@ -1842,3 +1842,167 @@ Requested by the owner on 2026-12-26, after both Skills PRs merged. The pin was 
 
 - 2026-12-26: Self-review only: one pointer moves, it is easily reverted, and the Skills changes were reviewed in their own PRs.
 - 2026-12-26: Goes in the open PR #711 at the owner's request, as its own commits. Pin moved to `d95dbec`; every skill path the instructions, prompts and workflows name exists at that commit. `make check` passes. The suite passes except `test_tavily_api_key_is_configured`, which needs the `TAVILY_API_KEY` secret and runs in CI. Marked done in the PR so that it is true on `main` when the PR merges.
+
+---
+
+## W-0087
+
+status: active
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Every link that `autolink_html` in `scripts/build_site.py` creates from a bare web address has a syntactically valid `href`, and the text around it keeps its character references whole.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). A strict validator run over the site built from PR #711 at `21fb30b` found errors on 45 of 606 pages. All came from this function: it keeps a trailing `]`, links placeholders such as `https://host/{owner}`, and strips the `;` from a character reference such as `&gt;`.
+
+### Notes
+
+- 2026-12-26: Goes first because W-0088 would otherwise stop every build. Review: independent, combined over W-0087 to W-0091 (same files; a missed defect stops the site or breaks it).
+
+---
+
+## W-0088
+
+status: ready
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+`python scripts/build_site.py` checks every HTML page, JSON file and inline script it generates against a strict validator for its format before any of it reaches `docs/`. When any file is invalid it exits with an error naming the file and the rule broken, and `docs/` is unchanged.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). Today the builder writes straight into `docs/` and checks nothing except the graph data's fields. Research items reach the site without a PR, so the check has to live in the builder, not only in CI.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+
+---
+
+## W-0089
+
+status: ready
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+A test fails when any card on a page built from `render_card` has no visible title text inside the card's own link, or when a page shows fewer cards than items.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). Valid HTML can still be missing a title: with the title removed from every card, all 182 site-builder tests passed.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+
+---
+
+## W-0090
+
+status: ready
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+On every push and pull request, GitHub's checks build the whole site with the builder's validation on, and fail when any generated file is invalid.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). `ci.yml` ran only lint and unit tests, so invalid pages passed.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+
+---
+
+## W-0091
+
+status: ready
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+`progress/2026-12-23-postmortem-card-nested-anchor.md` states the affected pages, the mechanism, the dates and the root cause (the builder never checked its own output) as the evidence shows, leads with the cause, and agrees with its companion log and the PR #711 description.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). An independent review on 2026-12-26 found wrong facts: which pages lost titles, how the cards moved, and questions marked unknown that the record answers.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+
+---
+
+## W-0092
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+On every pull request, GitHub's checks run the Playwright tests in a real browser, including one that fails when a card's title is not visible in its own card on `all-items.html` and `browse.html`, with and without a search.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. A validator cannot see what a script does after the page loads, and a script is what moved the titles. No workflow runs the existing Playwright tests.
+
+---
+
+## W-0093
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Opening `all-items.html` or `browse.html` with no search and no filter leaves the cards' DOM nodes where the generated page put them.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. `applyFilters()` re-appends every card on page load. That is harmless while each card is one node.
+
+---
+
+## W-0094
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+A pull request to `main` cannot be merged while its checks are failing.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. On 2026-12-26 `main` had no branch protection and no rulesets. The research and build workflows push straight to `main`, so the setting must leave them working. Changing it needs the owner.
+
+---
+
+## W-0095
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Every other producer in this repo that writes a file in a defined format (research item front matter, wiki pages, state and report JSON) is listed with its format and with how its validity is ensured, and each gap has its own backlog item.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. The owner's rule covers any kind of output, not only HTML.
