@@ -1821,3 +1821,23 @@ Identified 2026-08-21 while researching `2026-08-20-flat-vector-rag-context-coll
 ### Notes
 
 2026-12-12: Done before this check. The older item no longer says "EACL 2023"; it cites Wilie et al. (2024) with the arXiv link.
+
+---
+
+## W-0086
+
+status: active
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+On `main`, `.github/skills` is pinned to `davidamitchell/Skills` commit `d95dbec`, which contains merged Skills PRs #51 (interface design principles) and #52 (the Output Rule in `swe` and `tdd`), and `make check` and the test suite pass with that pin.
+
+### Context
+
+Requested by the owner on 2026-12-26, after both Skills PRs merged. The pin was `f1c8c45` (2026-12-19). `sync-skills.yml` moves it on Mondays and next runs on 2026-12-28.
+
+### Notes
+
+- 2026-12-26: Self-review only: one pointer moves, it is easily reverted, and the Skills changes were reviewed in their own PRs.
