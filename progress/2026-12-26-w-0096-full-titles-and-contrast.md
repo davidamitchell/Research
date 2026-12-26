@@ -2,8 +2,8 @@
 
 **Completed:**
 - W-0096: every page and the search results show the whole title. `make_display_title` and the separate `full_title` search field are gone. Item pages show the title once, in the heading. On phones the heading is smaller, because the longest title has 366 characters.
-- W-0097: the shared grey is `#8c8c8c`, at least 5.1 to 1 on all three backgrounds. Two greys on the graph page that did not use it were lightened as well.
-- Checked in Chromium on 14 built pages at 390 and 1280 pixels wide: no text below 4.5 to 1, and no title ending in "…".
+- W-0097: the shared grey is `#8c8c8c`, at least 5.1 to 1 on all three backgrounds. On the graph page, node names and the tag-overlap label are lighter, and filters that are switched off are grey instead of faded.
+- Checked in Chromium on 14 built pages at 390 and 1280 pixels wide: no page text below 4.5 to 1, and no title ending in "…". That check cannot see text drawn on the graph canvas. The independent review found the node names there at 4.0 to 1; their new grey is 7.5 to 1, worked out from the colours.
 
 ## Mini-Retro
 

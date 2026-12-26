@@ -2059,4 +2059,4 @@ Requested by the owner on 2026-12-26, for the open PR #711. The shared grey (`--
 ### Notes
 
 - 2026-12-26: Review: independent, combined with W-0096.
-- 2026-12-26: Measured in a browser on 14 built pages at phone and desktop width: no text is below 4.5 to 1. The test covers the shared grey only.
+- 2026-12-26: Measured in a browser on 14 built pages at phone and desktop width: no page text is below 4.5 to 1. The independent review then found the node names drawn on the graph at 4.0 to 1. Fixed: 7.5 to 1. The test covers the shared grey only.

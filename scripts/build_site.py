@@ -3573,7 +3573,7 @@ _GRAPH_JS = """(function () {
       ctx.fill();
       ctx.globalAlpha = 1.0;
       if (showLabels && !dim) {
-        ctx.fillStyle = matched ? '#f59e0b' : (isSelected ? '#f59e0b' : '#64748b');
+        ctx.fillStyle = matched ? '#f59e0b' : (isSelected ? '#f59e0b' : '#94a3b8');
         ctx.font = (10 / transform.scale) + 'px sans-serif';
         var label = n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 24);
         ctx.fillText(label, n.x + R + 2, n.y + 3 / transform.scale);
