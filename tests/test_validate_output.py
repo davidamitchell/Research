@@ -137,6 +137,7 @@ def test_every_kind_of_checker_error_is_reported(
 
 def _use_generated_page(monkeypatch: pytest.MonkeyPatch, docs: Path, body: str) -> None:
     def generate(staging: Path) -> None:
+        assert staging.parent.parent == docs.parent, "a rename needs the same disk"
         _write_site(staging, body)
         (staging / "research").mkdir()
         (staging / "research" / "new.html").write_text(VALID_PAGE.format(""), encoding="utf-8")
@@ -178,8 +179,9 @@ def test_build_with_an_invalid_page_publishes_nothing(
     assert [path.name for path in tmp_path.iterdir()] == ["docs"]
 
 
+@pytest.mark.parametrize("failure", [OSError, KeyboardInterrupt])
 def test_publish_that_fails_part_way_leaves_the_old_site_whole(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, failure: type[BaseException]
 ) -> None:
     docs = _existing_docs(tmp_path)
     before = _published(docs)
@@ -188,11 +190,11 @@ def test_publish_that_fails_part_way_leaves_the_old_site_whole(
 
     def fail_on_new_site(path: Path, target: Path) -> Path:
         if target == docs and "Hello" in (path / "index.html").read_text(encoding="utf-8"):
-            raise OSError("disk full")
+            raise failure
         return rename(path, target)
 
     monkeypatch.setattr(Path, "rename", fail_on_new_site)
-    with pytest.raises(OSError, match="disk full"):
+    with pytest.raises(failure):
         build_site.main()
 
     assert _published(docs) == before

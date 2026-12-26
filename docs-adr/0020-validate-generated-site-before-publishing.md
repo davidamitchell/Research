@@ -16,7 +16,7 @@ The owner's rule is that whatever produces output ensures that output is syntact
 1. The builder generates the whole site in a temporary directory beside `docs/`, checks every file with `scripts/validate_output.py`, and swaps it into place, by renaming, only when every file is valid. Otherwise it exits with an error naming each file and rule broken, and `docs/` keeps its previous content.
 2. HTML is checked by the Nu Html Checker, installed as the pinned npm dependency `vnu-jar`. Scripts are checked by node's own parser and JSON by Python's, refusing `NaN` and `Infinity`.
 3. A missing checker, or a file in a format with no checker, is an error. It is never skipped.
-4. Item text cannot stop the site for ordinary content. A placeholder or malformed address, or an HTML tag other than `<br>`, is shown as text, and a heading that skips a level is raised to the next one.
+4. Ordinary item text does not stop the site, on an item's own page or on `research-master.html`, which copies it. A placeholder or malformed address, or an HTML tag other than `<br>`, is shown as text, and a heading that skips a level is raised to the next one.
 5. CI builds and checks the whole site on every push and pull request.
 
 ## Consequences

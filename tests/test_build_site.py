@@ -15,6 +15,7 @@ import pytest
 # Make scripts/ importable
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
+import build_site  # noqa: E402
 from build_site import (
     _GRAPH_JS,
     _MINI_GRAPH_CSS,
@@ -39,6 +40,7 @@ from build_site import (
     build_search_index,
     build_search_page,
     build_tag_page,
+    build_tags_index,
     build_theme_page,
     build_themes_index,
     build_thread_page,
@@ -1861,7 +1863,14 @@ A type such as List<string> and a tag <div class=x> are text. One line<br>break.
 <div>
 A block of raw HTML
 
-<!-- and a comment -->
+<!-- and a comment
+
+- that goes on
+
+-->
+
+[law](https://en.wikipedia.org/wiki/Moore's_law) [upper](HTTPS://example.com/) [other](//example.com/)
+[no host](//) [zero width](https://exa\u200bmple.com/)
 
 [port](https://localhost:PORT/v1) [host](https://<host>/v1) [dots](https://...)
 [login](https://user:secret@example.com/) [hashes](https://example.com/#a#b)
@@ -1880,19 +1889,36 @@ def test_item_text_with_awkward_markdown_is_shown_as_written() -> None:
         "[port](https://localhost:PORT/v1)",
         "https://user:secret@example.com/",
         '<a href="https://example.com/a?b=1&amp;c=2#d">good</a>',
+        '<a href="https://en.wikipedia.org/wiki/Moore\'s_law">law</a>',
+        '">upper</a>',
+        '<a href="//example.com/">other</a>',
+        "[no host](//)",
+        '<a href="mailto:a@example.com">mail</a>',
         "<h3>Heading two levels too deep</h3>",
         "<h4>Heading deeper still</h4>",
     ):
         assert shown in page
-    assert "and a comment" not in page
+    assert "comment" not in page
+    assert "goes on" not in page
 
 
 @pytest.mark.skipif(
     not VNU_JAR.exists() and not os.getenv("CI"),
     reason="needs `npm install` (the Nu Html Checker)",
 )
-def test_pages_with_cards_and_awkward_item_text_are_valid_html(tmp_path: Path) -> None:
+def test_pages_with_cards_and_awkward_item_text_are_valid_html(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """The strict checker accepts every page type with cards, and any item text."""
+    master = tmp_path / "source" / "Research_Master.md"
+    master.parent.mkdir()
+    # consolidate_research.yml copies item text into this file as it stands.
+    master.write_text(
+        f'# Master\n\n<a name="item-a-md"></a>\n\n## Item\n\n### Findings\n\n{AWKWARD_MARKDOWN}',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(build_site, "RESEARCH_MASTER_MD", master)
+    spaced = _make_theme_item("item-c", ["ai agents"]) | {"tags": ["50% c&d"]}
     items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
     pages = {
         "all-items": build_all_items_page(items),
@@ -1901,11 +1927,20 @@ def test_pages_with_cards_and_awkward_item_text_are_valid_html(tmp_path: Path) -
         "tag": build_tag_page("x", items),
         "theme": build_theme_page("x", items),
         "thread": _thread_page(items),
-        "item": _page_with(sections={"Findings": AWKWARD_MARKDOWN}),
+        "item": _page_with(
+            sections={"Findings": AWKWARD_MARKDOWN}, tags=["50% c&d"], themes=["ai agents"]
+        ),
+        "tags": build_tags_index({"50% c&d": [spaced]}),
+        "themes": build_themes_index({"ai agents": [spaced]}),
+        "master": build_research_master_page(),
     }
+    site = tmp_path / "site"
+    site.mkdir()
     for name, html in pages.items():
-        (tmp_path / f"{name}.html").write_text(html, encoding="utf-8")
-    assert find_errors(tmp_path) == []
+        (site / f"{name}.html").write_text(html, encoding="utf-8")
+    assert find_errors(site) == []
+    assert '<a id="item-a-md"></a>' in pages["master"]
+    assert "List&lt;string&gt;" in pages["master"]
 
 
 # ---------------------------------------------------------------------------
@@ -1953,6 +1988,8 @@ def test_autolink_bare_url_ends_where_the_url_ends(rendered: str, expected: str)
         "<code>https://a..b.com/</code>",
         "<code>https://10.0.0.256/</code>",
         "<code>https://foo.123/</code>",
+        f"<code>https://{'a' * 64}.com/</code>",
+        "<code>https://xn--zz--.com/</code>",
         "<code>https://example.com/#a#b</code>",
     ],
 )

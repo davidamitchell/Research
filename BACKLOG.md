@@ -1864,6 +1864,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 - 2026-12-26: Goes first because W-0088 would otherwise stop every build. Review: independent, combined over W-0087 to W-0091 (same files; a missed defect stops the site or breaks it).
 - 2026-12-26: About 150 links that led to an address ending in `]` now lead to the right page and show the source's title. A source named like a tag (`strong`) can no longer corrupt the page.
 - 2026-12-26: Independent review: addresses with impossible ports, hosts or IP numbers were still accepted, and Markdown links bypassed the check. Fixed, with tests.
+- 2026-12-26: Third review: Markdown links with an apostrophe in the address lost their link, and tags with a space made an invalid one. Fixed, with tests.
 
 ---
 
@@ -1886,6 +1887,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
 - 2026-12-26: Checked end to end by putting the original fault (theme badges as links inside the card link) back into the real builder: it exited with status 1, named the pages and the rule, and `docs/` was byte for byte unchanged. With the fault removed, all 606 pages, the scripts and the three JSON files pass. Decision recorded in ADR-0020.
 - 2026-12-26: Independent review: passed. 11 faults put into the real builder each stopped it with `docs/` unchanged. Its findings are fixed: ordinary item text can no longer stop the site, publishing is a rename and not a copy, and the exit status, a crashing checker and odd file names have tests. After the fixes the original fault was put back once more: exit status 1, `docs/` unchanged.
+- 2026-12-26: Third review: failed. The note above was wrong that ordinary item text could no longer stop the site: it still could through `research-master.html`. Fixed by using the same renderer there. Checked in the real builder with an item holding such text, copied into the master file by the script in `consolidate_research.yml`: the build passes. The original fault still stops it with exit status 1 and `docs/` unchanged.
 
 ---
 
