@@ -19,6 +19,7 @@ Requires: Java 11+, Node 20+ and `npm install` (vnu is a pinned npm dependency).
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -73,9 +74,11 @@ class _ScriptCollector(HTMLParser):
 
 
 def _run(command: list[str], stdin: str | None = None) -> subprocess.CompletedProcess[str]:
+    # Java drops files whose names the locale cannot spell, so never inherit an ASCII one.
+    env = os.environ | {"LC_ALL": "C.UTF-8"}
     try:
         return subprocess.run(
-            command, input=stdin, capture_output=True, encoding="utf-8", check=False
+            command, input=stdin, capture_output=True, encoding="utf-8", check=False, env=env
         )
     except FileNotFoundError as exc:
         raise InvalidOutputError(f"cannot check the output: {command[0]} is missing") from exc
@@ -103,7 +106,7 @@ def _html_errors(root: Path) -> list[str]:
     command += ["--errors-only", "--exit-zero-always", "--format", "json"]
     result = _run([*command, "--skip-non-html", str(root)])
     # Java may print its own notices on lines before the report.
-    report = next((line for line in result.stderr.splitlines() if line.startswith("{")), "")
+    report = next((line for line in result.stderr.split("\n") if line.startswith("{")), "")
     if result.returncode != 0 or not report:
         raise InvalidOutputError(f"the HTML checker failed: {result.stderr.strip()[-1000:]}")
     errors = []

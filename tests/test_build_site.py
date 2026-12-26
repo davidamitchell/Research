@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections.abc import Callable
 from datetime import UTC, date, datetime
@@ -50,6 +51,7 @@ from build_site import (
     render_card,
     strip_evidence_labels,
 )
+from validate_output import VNU_JAR, find_errors  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -1848,6 +1850,64 @@ def test_every_card_shows_its_title_inside_its_own_link(builder: Callable) -> No
         assert item["title"] in card["title"]
 
 
+# Text a research item can contain that must neither stop the build nor be lost.
+AWKWARD_MARKDOWN = """\
+#### Heading two levels too deep
+
+###### Heading deeper still
+
+A type such as List<string> and a tag <div class=x> are text. One line<br>break.
+
+<div>
+A block of raw HTML
+
+<!-- and a comment -->
+
+[port](https://localhost:PORT/v1) [host](https://<host>/v1) [dots](https://...)
+[login](https://user:secret@example.com/) [hashes](https://example.com/#a#b)
+[good](https://example.com/a?b=1&c=2#d) [mail](mailto:a@example.com) [near](../x.html)
+![shot](https://localhost:PORT/x.png) <https://example.com:99999/>
+[ftp](ftp://) [data](data:image/png;base64,!) [local](#a#b) ![empty]()
+"""
+
+
+def test_item_text_with_awkward_markdown_is_shown_as_written() -> None:
+    page = _page_with(sections={"Findings": AWKWARD_MARKDOWN})
+    for shown in (
+        "List&lt;string&gt;",
+        "&lt;div class=x&gt;",
+        "One line<br>break",
+        "[port](https://localhost:PORT/v1)",
+        "https://user:secret@example.com/",
+        '<a href="https://example.com/a?b=1&amp;c=2#d">good</a>',
+        "<h3>Heading two levels too deep</h3>",
+        "<h4>Heading deeper still</h4>",
+    ):
+        assert shown in page
+    assert "and a comment" not in page
+
+
+@pytest.mark.skipif(
+    not VNU_JAR.exists() and not os.getenv("CI"),
+    reason="needs `npm install` (the Nu Html Checker)",
+)
+def test_pages_with_cards_and_awkward_item_text_are_valid_html(tmp_path: Path) -> None:
+    """The strict checker accepts every page type with cards, and any item text."""
+    items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
+    pages = {
+        "all-items": build_all_items_page(items),
+        "browse": build_browse(items),
+        "knowledge": build_knowledge_index_page(items),
+        "tag": build_tag_page("x", items),
+        "theme": build_theme_page("x", items),
+        "thread": _thread_page(items),
+        "item": _page_with(sections={"Findings": AWKWARD_MARKDOWN}),
+    }
+    for name, html in pages.items():
+        (tmp_path / f"{name}.html").write_text(html, encoding="utf-8")
+    assert find_errors(tmp_path) == []
+
+
 # ---------------------------------------------------------------------------
 # W-0087 — autolink_html creates only valid links
 # ---------------------------------------------------------------------------
@@ -1888,6 +1948,12 @@ def test_autolink_bare_url_ends_where_the_url_ends(rendered: str, expected: str)
         "<code>https://user:secret@example.com/</code>",
         "<code>https://example.com/100%</code>",
         "<code>https://...</code>",
+        "<code>https://localhost:PORT/v1</code>",
+        "<code>https://example.com:99999/</code>",
+        "<code>https://a..b.com/</code>",
+        "<code>https://10.0.0.256/</code>",
+        "<code>https://foo.123/</code>",
+        "<code>https://example.com/#a#b</code>",
     ],
 )
 def test_autolink_leaves_text_that_is_not_an_address_alone(rendered: str) -> None:
@@ -1918,6 +1984,12 @@ def test_claim_links_escape_ampersands_in_the_address() -> None:
     url = "https://example.com/?a=1&copy=2"
     for html in (_render_source_links([url]), _render_claim(f"See [spec]({url}).")):
         assert 'href="https://example.com/?a=1&amp;copy=2"' in html
+
+
+def test_claim_with_unclosed_link_is_read_in_linear_time() -> None:
+    """The link pattern must not retry every way of splitting an address."""
+    text = "[a](https://" + "x" * 5000 + " " * 5000
+    assert _render_claim(text) == text
 
 
 def test_autolink_source_with_malformed_url_is_not_linked() -> None:

@@ -39,14 +39,17 @@ import sys
 import tempfile
 import textwrap
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import UTC, date, datetime
 from html import unescape
+from ipaddress import IPv4Address
 from pathlib import Path
 
 import yaml
 from generate_index import build_vector_search_index
 from markdown_it import MarkdownIt
+from markdown_it.rules_core import StateCore
+from markdown_it.token import Token
 from validate_output import InvalidOutputError, validate_output
 
 # ---------------------------------------------------------------------------
@@ -960,7 +963,7 @@ _URL_END_CHARS = frozenset("[]>\"'`|\\^")
 _URL_PLACEHOLDER_CHARS = frozenset("<{}")
 # scheme, host (no credentials), optional port, then path/query and one optional fragment
 _VALID_URL_RE = re.compile(
-    r"https?://[^\W_](?:[\w.-]*\w)?(?::\d+)?"
+    r"https?://(?P<host>[^\W_](?:[\w.-]*\w)?)(?::(?P<port>[0-9]{1,5}))?"
     r"(?:[/?](?:[^\s<>\"'`{}|\\^\[\]%#]|%[0-9a-fA-F]{2})*)?"
     r"(?:#(?:[^\s<>\"'`{}|\\^\[\]%#]|%[0-9a-fA-F]{2})*)?"
 )
@@ -968,7 +971,70 @@ _VALID_URL_RE = re.compile(
 
 def _is_valid_url(url: str) -> bool:
     """True when *url* (unescaped) is an absolute web address that is valid in an href."""
-    return _VALID_URL_RE.fullmatch(url) is not None
+    m = _VALID_URL_RE.fullmatch(url)
+    if m is None or ".." in m["host"] or int(m["port"] or 0) > 65535:
+        return False
+    if not m["host"].rpartition(".")[2].isdigit():
+        return True
+    # A host whose last label is a number has to be an IPv4 address.
+    try:
+        IPv4Address(m["host"])
+    except ValueError:
+        return False
+    return True
+
+
+_URL_SCHEME_RE = re.compile(r"[a-z][a-z0-9+.-]*:", re.IGNORECASE)
+# The one HTML tag research items use; any other is text the author wrote, such as List<string>.
+_LINE_BREAK_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+
+
+def _close_heading_gaps(state: StateCore) -> None:
+    """Lower any heading that skips a level: sections sit under an <h2>, and HTML allows no gap."""
+    previous = 2
+    for token in state.tokens:
+        if token.type == "heading_open":
+            previous = min(int(token.tag[1]), previous + 1)
+        if token.type in ("heading_open", "heading_close"):
+            token.tag = f"h{previous}"
+
+
+def _item_markdown() -> MarkdownIt:
+    """Markdown renderer for item text.
+
+    What an author can plausibly write (a placeholder address, a type like List<string>, a
+    skipped heading level) is shown as text or corrected, so it cannot stop the whole site.
+    """
+    md = MarkdownIt().enable("table").enable("strikethrough").disable("html_block")
+    is_safe_link = md.validateLink
+
+    def is_valid_link(url: str) -> bool:
+        if not is_safe_link(url):
+            return False
+        # Web addresses, addresses on this site and mail are links; any other scheme is text.
+        if url.startswith("//"):
+            url = "https:" + url
+        elif not _URL_SCHEME_RE.match(url):
+            url = "https://site.example/" + url
+        return url.startswith("mailto:") or _is_valid_url(url)
+
+    def render_tag(tokens: Sequence[Token], idx: int, *_: object) -> str:
+        tag = tokens[idx].content
+        if tag.startswith("<!--"):
+            return ""
+        return tag if _LINE_BREAK_RE.fullmatch(tag) else escape(tag)
+
+    render_image = md.renderer.rules["image"]  # type: ignore[attr-defined]
+
+    def render_image_or_text(tokens: Sequence[Token], idx: int, *rest: object) -> str:
+        image = tokens[idx]
+        return render_image(tokens, idx, *rest) if image.attrs["src"] else escape(image.content)
+
+    md.renderer.rules["image"] = render_image_or_text  # type: ignore[attr-defined]
+    md.validateLink = is_valid_link  # type: ignore[method-assign]
+    md.renderer.rules["html_inline"] = render_tag  # type: ignore[attr-defined]
+    md.core.ruler.push("close_heading_gaps", _close_heading_gaps)
+    return md
 
 
 def _map_plain_text(html_text: str, transform: Callable[[str], str]) -> str:
@@ -2195,7 +2261,7 @@ def _render_claim(text: str) -> str:
     # We do this by splitting on link patterns, escaping non-link parts
     parts = []
     last = 0
-    for m in re.finditer(r"\[([^\]]+)\]\((https?://(?:[^()]+|\([^()]*\))*)\)", text):
+    for m in re.finditer(r"\[([^\]]+)\]\((https?://(?:[^()]|\([^()]*\))*)\)", text):
         parts.append(escape(text[last : m.start()]))
         parts.append(_link_repl(m))
         last = m.end()
@@ -2554,7 +2620,7 @@ def build_item_page(
     slug_to_item: dict[str, dict] | None = None,
 ) -> str:
     """Generate docs/research/<slug>.html."""
-    md = MarkdownIt().enable("table").enable("strikethrough")
+    md = _item_markdown()
 
     display_title = item["display_title"]
     full_title = item["title"]
@@ -4424,29 +4490,43 @@ def generate_site(docs_dir: Path) -> None:
 
 
 def publish_site(staging_dir: Path, docs_dir: Path) -> None:
-    """Copy a checked build into *docs_dir*, replacing the directories the builder owns.
+    """Swap a checked build into place as *docs_dir*.
 
-    Other files in *docs_dir* (the vocabularies) are left alone.
+    Files the builder does not own (the vocabularies) are carried over. The swap is two
+    renames, so a failure at any point leaves the old site whole. *staging_dir* must be on
+    the same disk as *docs_dir*.
     """
-    for name in OWNED_DIRS:
-        if (docs_dir / name).exists():
-            shutil.rmtree(docs_dir / name)
-    shutil.copytree(staging_dir, docs_dir, dirs_exist_ok=True)
+    for path in docs_dir.rglob("*"):
+        name = path.relative_to(docs_dir)
+        kept = staging_dir / name
+        if path.is_file() and name.parts[0] not in OWNED_DIRS and not kept.exists():
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, kept)
+    previous_dir = staging_dir.with_name("previous")
+    docs_dir.rename(previous_dir)
+    try:
+        staging_dir.rename(docs_dir)
+    except OSError:
+        previous_dir.rename(docs_dir)
+        raise
 
 
 def main() -> None:
-    """Build the site, check every file, and publish to docs/ only when all are valid."""
-    with tempfile.TemporaryDirectory() as tmp:
+    """Build the site, check every file, and publish to docs/ only when all are valid.
+
+    Exits with an error, and leaves docs/ as it was, when any file is invalid.
+    """
+    with tempfile.TemporaryDirectory(dir=DOCS_DIR.parent, prefix=".site-build-") as tmp:
         staging_dir = Path(tmp) / "docs"
         generate_site(staging_dir)
         print("Checking every generated file…")
-        validate_output(staging_dir)
+        try:
+            validate_output(staging_dir)
+        except InvalidOutputError as exc:
+            sys.exit(f"ERROR: nothing published. {exc}")
         publish_site(staging_dir, DOCS_DIR)
     print(f"\nBuild complete: all files valid, published to {DOCS_DIR}.")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except InvalidOutputError as exc:
-        sys.exit(f"ERROR: nothing published. {exc}")
+    main()

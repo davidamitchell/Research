@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `scripts/search/src/search-runtime.js`: replaced worker-dependent semantic bootstrap path with the same keyword matcher used on browse-style pages so search inputs behave consistently across generated pages.
 
 ### Added
-- `scripts/validate_output.py` and ADR-0020: the site builder checks every HTML page, script and JSON file it generates, and publishes nothing when any is invalid. Adds the npm dependency `vnu-jar`, which needs Java 11 or later.
+- `scripts/validate_output.py` and ADR-0020: the site builder checks every HTML page, script and JSON file it generates, and publishes nothing when any is invalid. In item text, placeholder addresses and HTML tags other than `<br>` are shown as text, and headings no longer skip a level. Adds the npm dependency `vnu-jar`, which needs Java 11 or later.
 - `ci.yml` builds and checks the whole site on every push and pull request.
 - ADR-0011: Git-index staging in CLI file-move commands — documents `_git_add` helper, the orphan cleanup step, and two rejected alternatives (`git mv`, loop-level stash/reset).
 - Two regression tests in `tests/test_research_cli.py` (`test_cmd_start_leaves_no_unstaged_changes`, `test_cmd_complete_leaves_no_unstaged_changes`) using a real git repo fixture; both tests failed before the fix and pass after.

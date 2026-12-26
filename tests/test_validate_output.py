@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -94,6 +95,46 @@ def test_a_check_that_cannot_run_is_a_failure(
         validate_output.validate_output(root)
 
 
+def test_invalid_page_is_found_whatever_its_name_and_locale(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _write_site(tmp_path / "site")
+    (root / "é.html").write_text(VALID_PAGE.format("<div>"), encoding="utf-8")
+    monkeypatch.setenv("LC_ALL", "C")
+    assert {error.split(":")[0] for error in validate_output.find_errors(root)} == {"é.html"}
+
+
+def _fake_checker(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, report: str, code: int) -> None:
+    """Put a `java` first on PATH that prints *report* and exits with *code*."""
+    fake = tmp_path / "bin" / "java"
+    fake.parent.mkdir()
+    fake.write_text(f"#!/bin/sh\ncat >&2 <<'END'\n{report}\nEND\nexit {code}\n", encoding="utf-8")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}{os.pathsep}{os.environ['PATH']}")
+
+
+@pytest.mark.parametrize(("report", "code"), [('{"messages":[]}', 3), ("crashed", 0)])
+def test_checker_that_fails_is_never_read_as_valid(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, report: str, code: int
+) -> None:
+    root = _write_site(tmp_path / "site")
+    _fake_checker(monkeypatch, tmp_path, report, code)
+    with pytest.raises(InvalidOutputError, match="the HTML checker failed"):
+        validate_output.validate_output(root)
+
+
+@pytest.mark.parametrize("kind", ["error", "non-document-error"])
+def test_every_kind_of_checker_error_is_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str
+) -> None:
+    """U+2028 can appear in the report; it does not end the line."""
+    root = _write_site(tmp_path / "site")
+    report = f'{{"messages":[{{"type":"{kind}","message":"left\u2028right"}}]}}'
+    _fake_checker(monkeypatch, tmp_path, report, 0)
+    (error,) = validate_output.find_errors(root)
+    assert "left\u2028right" in error
+
+
 def _use_generated_page(monkeypatch: pytest.MonkeyPatch, docs: Path, body: str) -> None:
     def generate(staging: Path) -> None:
         _write_site(staging, body)
@@ -128,7 +169,30 @@ def test_build_with_an_invalid_page_publishes_nothing(
     before = _published(docs)
     _use_generated_page(monkeypatch, docs, '<a href="/x">card <a href="/y">tag</a></a>')
 
-    with pytest.raises(InvalidOutputError, match=r"index\.html.*“a”"):
+    with pytest.raises(SystemExit) as stopped:
+        build_site.main()
+
+    # sys.exit with a message prints it and gives the process exit status 1.
+    assert re.search(r"nothing published.*index\.html.*“a”", str(stopped.value.code), re.DOTALL)
+    assert _published(docs) == before
+    assert [path.name for path in tmp_path.iterdir()] == ["docs"]
+
+
+def test_publish_that_fails_part_way_leaves_the_old_site_whole(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    docs = _existing_docs(tmp_path)
+    before = _published(docs)
+    _use_generated_page(monkeypatch, docs, "")
+    rename = Path.rename
+
+    def fail_on_new_site(path: Path, target: Path) -> Path:
+        if target == docs and "Hello" in (path / "index.html").read_text(encoding="utf-8"):
+            raise OSError("disk full")
+        return rename(path, target)
+
+    monkeypatch.setattr(Path, "rename", fail_on_new_site)
+    with pytest.raises(OSError, match="disk full"):
         build_site.main()
 
     assert _published(docs) == before

@@ -4,13 +4,13 @@ Rewritten 2026-12-26 (W-0091) after an independent review found errors in the fi
 
 ## What failed
 
-On `all-items.html` and `browse.html`, item titles, which are the links to the research items, sat at the bottom of the page, below every tag and summary. On a phone-sized screen the first title on All Items was about 103,000 pixels down.
+On `all-items.html` and `browse.html`, item titles, which are the links to the research items, sat at the bottom of the page, below every tag and summary. On a phone-sized screen the first title on All Items was about 120 screens down.
 
 ## Why
 
 **Root cause: the site builder never checked that the HTML it produced was valid.** It joined strings together and wrote them straight to the published folder. Two changes then combined:
 
-1. **2026-05-23, PR #592 (`14a485ae`).** The theme badges on each card became links. The whole card was already a link, and HTML forbids a link inside a link. Browsers respond by splitting the card into three pieces: title and date, badges, and summary. The pieces stayed in order, so the page looked nearly right.
+1. **2026-05-23, PR #592 (`14a485ae`).** The theme badges on each card became links. The whole card was already a link, and HTML forbids a link inside a link. Browsers respond by splitting the card into three pieces: title and date, badges, and summary. On a wide screen the pieces fell into separate grid cells. On a phone they stacked in order, so the page looked close to right there. Every page with cards looked like this from 2026-05-23.
 2. **2026-12-12, PR #704 (`88efc024`).** The search script began re-adding every card to the page in score order. It also runs when the page opens, with no search typed. It moved the title pieces to the end of the page and left the badges and summaries behind.
 
 Both were needed. In a browser, the page built just before PR #704 shows its titles in place, and so does the later page with the re-adding line removed. A valid card is one piece, so the script would have moved it whole.
@@ -27,7 +27,7 @@ Thread pages use the same cards, but they are not published: `docs/threads/` is 
 
 Filtering on Browse also left the badges and summaries of non-matching items on the page.
 
-The first split pages were built on 2026-05-23, and the first pages with moved titles on 2026-12-12 at 09:17 UTC. The owner reported it on 2026-12-22, ten days later. How many readers were affected is not known.
+The first split pages were built on 2026-05-23, and the first pages with moved titles on 2026-12-12 at 09:17 UTC. The owner reported it on 2026-12-22, ten days later. The live site stays broken until PR #711 merges. How many readers were affected is not known.
 
 ## Why nothing caught it
 

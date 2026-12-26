@@ -1832,7 +1832,7 @@ updated: 2026-12-26
 
 ### Outcome
 
-On `main`, `.github/skills` is pinned to `davidamitchell/Skills` commit `d95dbec`, which contains merged Skills PRs #51 (interface design principles) and #52 (the Output Rule in `swe` and `tdd`), and `make check` and the test suite pass with that pin.
+On `main`, `.github/skills` is pinned to `davidamitchell/Skills` commit `d95dbec`, which contains merged Skills PRs #48 to #52, including #51 (interface design principles) and #52 (the Output Rule in `swe` and `tdd`), and `make check` and the test suite pass with that pin.
 
 ### Context
 
@@ -1857,12 +1857,13 @@ Every link the site builder creates from a web address written in a research ite
 
 ### Context
 
-Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). A strict validator run over the site built from PR #711 at `21fb30b` found errors on 45 of 606 pages. All but 6 came from this function: it keeps a trailing `]`, links placeholders such as `https://host/{owner}`, and strips the `;` from a character reference such as `&gt;`.
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). A strict validator run over the site built from PR #711 at `21fb30b` found errors on 45 of 606 pages. All but 6 of the errors came from this function: it keeps a trailing `]`, links placeholders such as `https://host/{owner}`, and strips the `;` from a character reference such as `&gt;`.
 
 ### Notes
 
 - 2026-12-26: Goes first because W-0088 would otherwise stop every build. Review: independent, combined over W-0087 to W-0091 (same files; a missed defect stops the site or breaks it).
 - 2026-12-26: About 150 links that led to an address ending in `]` now lead to the right page and show the source's title. A source named like a tag (`strong`) can no longer corrupt the page.
+- 2026-12-26: Independent review: addresses with impossible ports, hosts or IP numbers were still accepted, and Markdown links bypassed the check. Fixed, with tests.
 
 ---
 
@@ -1884,6 +1885,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
 - 2026-12-26: Checked end to end by putting the original fault (theme badges as links inside the card link) back into the real builder: it exited with status 1, named the pages and the rule, and `docs/` was byte for byte unchanged. With the fault removed, all 606 pages, the scripts and the three JSON files pass. Decision recorded in ADR-0020.
+- 2026-12-26: Independent review: passed. 11 faults put into the real builder each stopped it with `docs/` unchanged. Its findings are fixed: ordinary item text can no longer stop the site, publishing is a rename and not a copy, and the exit status, a crashing checker and odd file names have tests. After the fixes the original fault was put back once more: exit status 1, `docs/` unchanged.
 
 ---
 
@@ -1905,12 +1907,13 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
 - 2026-12-26: Outcome reworded: "visible" needs a browser, which is W-0092. Covers all six pages that use `render_card`, thread pages included. Proved by removing the title, emptying it, moving it outside the link and splitting the card before it: every case fails all six. It replaces the hand-written tag checker added earlier in this PR, whose job the strict validator (W-0088) now does.
+- 2026-12-26: Independent review: passed. The strict checker now also runs on each page type with cards inside the unit tests.
 
 ---
 
 ## W-0090
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -1925,12 +1928,13 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 ### Notes
 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: The `Build and Check Site` job passed on PR #711. The same command exits with status 1 when a page is invalid, which fails the job.
 
 ---
 
 ## W-0091
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -1945,6 +1949,7 @@ Requested by the owner on 2026-12-26, for the open PR #711, under his rule that 
 ### Notes
 
 - 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: Independent review found that the page did not look nearly right on a wide screen after the first change, as the post-mortem said. Corrected, with smaller errors in ADR-0020 and the Skills bump notes.
 
 ---
 
