@@ -38,6 +38,7 @@ import shutil
 import sys
 import tempfile
 import textwrap
+import unicodedata
 from collections import Counter
 from collections.abc import Callable, Sequence
 from datetime import UTC, date, datetime
@@ -49,8 +50,6 @@ from urllib.parse import quote
 import yaml
 from generate_index import build_vector_search_index
 from markdown_it import MarkdownIt
-from markdown_it.rules_block import StateBlock
-from markdown_it.rules_block.html_block import html_block
 from markdown_it.rules_core import StateCore
 from markdown_it.token import Token
 from validate_output import InvalidOutputError, validate_output
@@ -972,14 +971,25 @@ _VALID_URL_RE = re.compile(
 )
 
 
+def _is_host_text(punycode: str) -> bool:
+    """True when an encoded host label decodes to a name that needed the encoding."""
+    decoded = punycode.encode("ascii").decode("punycode")
+    # Letters, digits, marks and hyphens only, and not all of them ASCII.
+    return not decoded.isascii() and all(
+        c.isalnum() or c == "-" or unicodedata.category(c)[0] == "M" for c in decoded
+    )
+
+
 def _is_valid_url(url: str) -> bool:
     """True when *url* (unescaped) is an absolute web address that is valid in an href."""
     m = _VALID_URL_RE.fullmatch(url)
     if m is None or int(m["port"] or 0) > 65535:
         return False
     try:
-        # Refuses empty and over-long labels, and names that are not valid when decoded.
-        m["host"].encode("idna").decode("idna")
+        m["host"].encode("idna")  # refuses empty and over-long labels
+        for label in m["host"].lower().split("."):
+            if label.startswith("xn--") and not _is_host_text(label[4:]):
+                return False
         # A host whose last label is a number has to be an IPv4 address.
         if m["host"].rpartition(".")[2].isdigit():
             IPv4Address(m["host"])
@@ -989,8 +999,8 @@ def _is_valid_url(url: str) -> bool:
 
 
 _URL_SCHEME_RE = re.compile(r"[a-z][a-z0-9+.-]*:", re.IGNORECASE)
-# An anchor in the master file, on its own line, as the renderer above shows it.
-_ANCHOR_RE = re.compile(r"<p>&lt;a (?:name|id)=&quot;([\w.-]+)&quot;&gt;&lt;/a&gt;</p>")
+# The anchor consolidate_research.yml puts before each item, as the item renderer shows it.
+_ANCHOR_RE = re.compile(r"<p>&lt;a (?:name|id)=&quot;([\w.-]+-md)&quot;&gt;&lt;/a&gt;</p>")
 # The one HTML tag research items use; any other is text the author wrote, such as List<string>.
 _LINE_BREAK_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
@@ -1005,27 +1015,13 @@ def _close_heading_gaps(state: StateCore) -> None:
             token.tag = f"h{previous}"
 
 
-def _comment_block(state: StateBlock, start: int, end: int, silent: bool) -> bool:
-    """Take a whole <!-- comment --> as one block. Any other HTML block is ordinary text."""
-    position = state.bMarks[start] + state.tShift[start]
-    if not state.src.startswith("<!--", position) or "-->" not in state.src[position:]:
-        return False
-    return html_block(state, start, end, silent)
-
-
-def _text_after_comment(tokens: Sequence[Token], idx: int, *_: object) -> str:
-    """Render a comment block: nothing, or the text that follows the comment on its last line."""
-    text = tokens[idx].content.partition("-->")[2].strip()
-    return f"<p>{escape(text)}</p>\n" if text else ""
-
-
 def _item_markdown() -> MarkdownIt:
     """Markdown renderer for item text, and for the master file that copies it.
 
     What an author can plausibly write (a placeholder address, a type like List<string>, a
     skipped heading level) is shown as text or corrected, so it cannot stop the whole site.
     """
-    md = MarkdownIt().enable("table").enable("strikethrough")
+    md = MarkdownIt().enable("table").enable("strikethrough").disable("html_block")
     is_safe_link = md.validateLink
 
     def is_valid_link(url: str) -> bool:
@@ -1053,9 +1049,6 @@ def _item_markdown() -> MarkdownIt:
     md.renderer.rules["image"] = render_image_or_text  # type: ignore[attr-defined]
     md.validateLink = is_valid_link  # type: ignore[method-assign]
     md.renderer.rules["html_inline"] = render_tag  # type: ignore[attr-defined]
-    md.renderer.rules["html_block"] = _text_after_comment  # type: ignore[attr-defined]
-    interrupts = {"alt": ["paragraph", "reference", "blockquote"]}
-    md.block.ruler.at("html_block", _comment_block, interrupts)
     md.core.ruler.push("close_heading_gaps", _close_heading_gaps)
     return md
 
@@ -1109,6 +1102,11 @@ def _display_domain(url: str) -> str:
             return f"arxiv.org/abs/{arxiv_m.group(1)}"
     m = re.match(r"https?://([^/]+)", url)
     return m.group(1) if m else url
+
+
+def page_file(label: str) -> str:
+    """File name of the page for a tag or theme, whose label may contain a slash (ci/cd)."""
+    return label.replace("/", "--") + ".html"
 
 
 def autolink_html(html: str, source_refs: dict[str, str]) -> str:
@@ -2020,7 +2018,7 @@ def build_landing(items: list[dict], threads: list[dict]) -> str:
     tag_pills = ""
     for tag, _ in all_tags.most_common(20):
         tag_pills += (
-            f'<a class="tag-pill-link tag" href="/Research/tags/{quote(tag)}.html">'
+            f'<a class="tag-pill-link tag" href="/Research/tags/{quote(page_file(tag))}">'
             f"{escape(tag)}</a>"
         )
 
@@ -2214,8 +2212,16 @@ def build_research_master_page() -> str:
         md_text,
     )
 
-    # The rest of the file is item text, so only these anchors come through as HTML.
-    body_html = _ANCHOR_RE.sub(r'<p><a id="\1"></a></p>', _item_markdown().render(md_text))
+    # The rest of the file is item text, so only these anchors come through as HTML, each once.
+    seen: set[str] = set()
+
+    def restore_anchor(m: re.Match) -> str:
+        if m[1] in seen:
+            return m[0]
+        seen.add(m[1])
+        return f'<p><a id="{m[1]}"></a></p>'
+
+    body_html = _ANCHOR_RE.sub(restore_anchor, _item_markdown().render(md_text))
     return (
         html_head(
             "Research Master — Research",
@@ -2647,10 +2653,10 @@ def build_item_page(
     wiki_slug = item["slug"]
 
     tags_html = "".join(
-        f'<a class="tag" href="/Research/themes/{quote(t)}.html">{escape(t)}</a> '
+        f'<a class="tag" href="/Research/themes/{quote(page_file(t))}">{escape(t)}</a> '
         for t in item_themes(item)
     ) or "".join(
-        f'<a class="tag" href="/Research/tags/{quote(t)}.html">{escape(t)}</a> '
+        f'<a class="tag" href="/Research/tags/{quote(page_file(t))}">{escape(t)}</a> '
         for t in item["tags"]
     )
 
@@ -2812,7 +2818,7 @@ def build_tags_index(tags_map: dict[str, list[dict]]) -> str:
     sorted_tags = sorted(tags_map.keys())
     rows = "".join(
         f'<li data-tag="{escape(t)}">'
-        f'<a class="tag" href="/Research/tags/{quote(t)}.html">{escape(t)}</a>'
+        f'<a class="tag" href="/Research/tags/{quote(page_file(t))}">{escape(t)}</a>'
         f' <span class="tag-count">({len(tags_map[t])})</span></li>\n'
         for t in sorted_tags
     )
@@ -2881,7 +2887,7 @@ def build_themes_index(themes_map: dict[str, list[dict]]) -> str:
     sorted_themes = sorted(themes_map.keys())
     rows = "".join(
         f'<li data-tag="{escape(t)}">'
-        f'<a class="tag" href="/Research/themes/{quote(t)}.html">{escape(t)}</a>'
+        f'<a class="tag" href="/Research/themes/{quote(page_file(t))}">{escape(t)}</a>'
         f' <span class="tag-count">({len(themes_map[t])})</span></li>\n'
         for t in sorted_themes
     )
@@ -3005,7 +3011,7 @@ def build_synthesis_candidates_page(items: list[dict]) -> str:
     cluster_html = ""
     for cl in clusters:
         themes_html = "".join(
-            f'<a class="tag" href="/Research/themes/{quote(t)}.html">{escape(t)}</a>'
+            f'<a class="tag" href="/Research/themes/{quote(page_file(t))}">{escape(t)}</a>'
             for t in cl["shared_themes"]
         )
         n = len(cl["items"])
@@ -3108,7 +3114,7 @@ def build_thread_page(thread: dict) -> str:
     tag_cluster_html = ""
     if thread["tag_cluster"]:
         pills = "".join(
-            f'<a class="tag-pill-link tag" href="/Research/tags/{quote(t)}.html">{escape(t)}</a>'
+            f'<a class="tag-pill-link tag" href="/Research/tags/{quote(page_file(t))}">{escape(t)}</a>'
             for t in thread["tag_cluster"]
         )
         tag_cluster_html = f'<div class="featured-pills" style="margin-bottom:1.5rem">{pills}</div>'
@@ -4435,7 +4441,7 @@ def generate_site(docs_dir: Path) -> None:
     pages_written += 1
     for tag, tag_items in tags_map.items():
         html = build_tag_page(tag, tag_items)
-        (docs_dir / "tags" / f"{tag}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "tags" / page_file(tag)).write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 8b. Theme pages — canonical vocabulary (themes: field)
@@ -4450,7 +4456,7 @@ def generate_site(docs_dir: Path) -> None:
     pages_written += 1
     for theme, theme_items in themes_map.items():
         html = build_theme_page(theme, theme_items)
-        (docs_dir / "themes" / f"{theme}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "themes" / page_file(theme)).write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 9. Thread pages

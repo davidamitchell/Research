@@ -7,7 +7,8 @@
 - W-0090: CI builds and checks the whole site.
 - W-0091: post-mortem corrected.
 - Two independent reviews. The code review passed it and found that ordinary item text, such as a placeholder address or `List<string>`, could stop the whole site. Fixed, with tests, along with its smaller findings. The document review found wrong statements in the post-mortem, the ADR and the Skills bump notes. Corrected.
-- A third independent review checked those fixes and failed them: the same text still stopped the site through `research-master.html`, which copies item text and used its own renderer. Both now share one renderer. It also found that a web address with an apostrophe lost its link, long comments showed on the page, and a tag containing a space made an invalid link. Fixed, with tests.
+- A third independent review checked those fixes and failed them: the same text still stopped the site through `research-master.html`, which copies item text and used its own renderer. Both now share one renderer. It also found that a web address with an apostrophe lost its link, and a tag containing a space made an invalid link. Fixed, with tests.
+- A fourth review of those fixes failed them on rarer input: the same anchor tag in two items, or a tag containing a slash (`ci/cd`), still stopped the build, and hiding long comments could hide real text. Fixed, with tests. Comments across several paragraphs are now shown.
 - W-0092 to W-0095: added to the backlog, not started.
 
 ## Mini-Retro

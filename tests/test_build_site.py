@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from collections.abc import Callable
 from datetime import UTC, date, datetime
@@ -50,6 +51,7 @@ from build_site import (
     load_items,
     load_knowledge_items,
     make_display_title,
+    page_file,
     render_card,
     strip_evidence_labels,
 )
@@ -1863,14 +1865,16 @@ A type such as List<string> and a tag <div class=x> are text. One line<br>break.
 <div>
 A block of raw HTML
 
-<!-- and a comment
+<!-- a hidden comment --> **bold** after it
 
-- that goes on
+<!-- never closed
 
--->
+Text before an arrow --> stays.
+
+<a id="ref-1"></a>
 
 [law](https://en.wikipedia.org/wiki/Moore's_law) [upper](HTTPS://example.com/) [other](//example.com/)
-[no host](//) [zero width](https://exa\u200bmple.com/)
+[german](https://straße.de/) [no host](//) [zero width](https://exa\u200bmple.com/)
 
 [port](https://localhost:PORT/v1) [host](https://<host>/v1) [dots](https://...)
 [login](https://user:secret@example.com/) [hashes](https://example.com/#a#b)
@@ -1878,6 +1882,12 @@ A block of raw HTML
 ![shot](https://localhost:PORT/x.png) <https://example.com:99999/>
 [ftp](ftp://) [data](data:image/png;base64,!) [local](#a#b) ![empty]()
 """
+
+
+def test_label_with_a_slash_has_one_page_that_its_links_reach() -> None:
+    assert page_file("ci/cd") == "ci--cd.html"
+    assert 'href="/Research/tags/ci--cd.html"' in build_tags_index({"ci/cd": []})
+    assert 'href="/Research/themes/ci--cd.html"' in build_themes_index({"ci/cd": []})
 
 
 def test_item_text_with_awkward_markdown_is_shown_as_written() -> None:
@@ -1894,12 +1904,14 @@ def test_item_text_with_awkward_markdown_is_shown_as_written() -> None:
         '<a href="//example.com/">other</a>',
         "[no host](//)",
         '<a href="mailto:a@example.com">mail</a>',
+        '">german</a>',
+        "<strong>bold</strong> after it",
+        "Text before an arrow --&gt; stays.",
         "<h3>Heading two levels too deep</h3>",
         "<h4>Heading deeper still</h4>",
     ):
         assert shown in page
-    assert "comment" not in page
-    assert "goes on" not in page
+    assert "hidden comment" not in page
 
 
 @pytest.mark.skipif(
@@ -1913,8 +1925,9 @@ def test_pages_with_cards_and_awkward_item_text_are_valid_html(
     master = tmp_path / "source" / "Research_Master.md"
     master.parent.mkdir()
     # consolidate_research.yml copies item text into this file as it stands.
+    copied = f"## Item\n\n### Findings\n\n{AWKWARD_MARKDOWN}"
     master.write_text(
-        f'# Master\n\n<a name="item-a-md"></a>\n\n## Item\n\n### Findings\n\n{AWKWARD_MARKDOWN}',
+        f'# M\n\n<a id="item-a-md"></a>\n\n{copied}\n<a id="item-b-md"></a>\n\n{copied}',
         encoding="utf-8",
     )
     monkeypatch.setattr(build_site, "RESEARCH_MASTER_MD", master)
@@ -1939,7 +1952,7 @@ def test_pages_with_cards_and_awkward_item_text_are_valid_html(
     for name, html in pages.items():
         (site / f"{name}.html").write_text(html, encoding="utf-8")
     assert find_errors(site) == []
-    assert '<a id="item-a-md"></a>' in pages["master"]
+    assert re.findall(r'<a id="(.*?)"', pages["master"]) == ["item-a-md", "item-b-md"]
     assert "List&lt;string&gt;" in pages["master"]
 
 
