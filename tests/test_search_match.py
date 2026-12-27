@@ -49,10 +49,9 @@ def test_browse_js_inlines_the_shared_matcher() -> None:
 
 def test_runtime_and_browse_search_the_full_title() -> None:
     runtime = (SEARCH_SRC / "search-runtime.js").read_text(encoding="utf-8")
-    assert "item.full_title" in runtime
+    assert "const searchBlob = `${item.title || ''}" in runtime
     item = {
         "title": "A long full title about retrieval augmented generation",
-        "display_title": "A long full title",
         "question_excerpt": "q",
         "question": "q",
         "tags": [],

@@ -5,6 +5,7 @@ install:
 
 dev-install:
 	pip install -e ".[dev]"
+	npm ci
 
 test:
 	pytest tests/ -v

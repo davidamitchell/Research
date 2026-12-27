@@ -1821,3 +1821,307 @@ Identified 2026-08-21 while researching `2026-08-20-flat-vector-rag-context-coll
 ### Notes
 
 2026-12-12: Done before this check. The older item no longer says "EACL 2023"; it cites Wilie et al. (2024) with the arXiv link.
+
+---
+
+## W-0086
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+On `main`, `.github/skills` is pinned to `davidamitchell/Skills` commit `d95dbec`, which contains merged Skills PRs #48 to #52, including #51 (interface design principles) and #52 (the Output Rule in `swe` and `tdd`), and `make check` and the test suite pass with that pin.
+
+### Context
+
+Requested by the owner on 2026-12-26, after both Skills PRs merged. The pin was `f1c8c45` (2026-12-19). `sync-skills.yml` moves it on Mondays and next runs on 2026-12-28.
+
+### Notes
+
+- 2026-12-26: Self-review only: one pointer moves, it is easily reverted, and the Skills changes were reviewed in their own PRs.
+- 2026-12-26: Goes in the open PR #711 at the owner's request, as its own commits. Pin moved to `d95dbec`; every skill path the instructions, prompts and workflows name exists at that commit. `make check` passes. The suite passes except `test_tavily_api_key_is_configured`, which needs the `TAVILY_API_KEY` secret and runs in CI. Marked done in the PR so that it is true on `main` when the PR merges.
+
+---
+
+## W-0087
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Every link the site builder creates from a web address written in a research item has a syntactically valid `href`, and the text around it keeps its character references whole. An address that is not valid stays as text.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). A strict validator run over the site built from PR #711 at `21fb30b` found errors on 45 of 606 pages. All but 6 of the errors came from this function: it keeps a trailing `]`, links placeholders such as `https://host/{owner}`, and strips the `;` from a character reference such as `&gt;`.
+
+### Notes
+
+- 2026-12-26: Goes first because W-0088 would otherwise stop every build. Review: independent, combined over W-0087 to W-0091 (same files; a missed defect stops the site or breaks it).
+- 2026-12-26: About 150 links that led to an address ending in `]` now lead to the right page and show the source's title. A source named like a tag (`strong`) can no longer corrupt the page.
+- 2026-12-26: Independent review: addresses with impossible ports, hosts or IP numbers were still accepted, and Markdown links bypassed the check. Fixed, with tests.
+- 2026-12-26: Third review: Markdown links with an apostrophe in the address lost their link, and tags with a space made an invalid one. Fixed, with tests.
+- 2026-12-26: Fourth review: a tag or theme with a slash, such as `ci/cd`, stopped the build. Its page is now `ci--cd.html`, with a test.
+
+---
+
+## W-0088
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+`python scripts/build_site.py` checks every HTML page, JSON file and inline script it generates against a strict validator for its format before any of it reaches `docs/`. When any file is invalid it exits with an error naming the file and the rule broken, and `docs/` is unchanged.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). Today the builder writes straight into `docs/` and checks nothing except the graph data's fields. Research items reach the site without a PR, so the check has to live in the builder, not only in CI.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: Checked end to end by putting the original fault (theme badges as links inside the card link) back into the real builder: it exited with status 1, named the pages and the rule, and `docs/` was byte for byte unchanged. With the fault removed, all 606 pages, the scripts and the three JSON files pass. Decision recorded in ADR-0020.
+- 2026-12-26: Independent review: passed. 11 faults put into the real builder each stopped it with `docs/` unchanged. Its findings are fixed: ordinary item text can no longer stop the site, publishing is a rename and not a copy, and the exit status, a crashing checker and odd file names have tests. After the fixes the original fault was put back once more: exit status 1, `docs/` unchanged.
+- 2026-12-26: Third review: failed. The note above was wrong that ordinary item text could no longer stop the site: it still could through `research-master.html`. Fixed by using the same renderer there. Checked in the real builder with an item holding such text, copied into the master file by the script in `consolidate_research.yml`: the build passes. The original fault still stops it with exit status 1 and `docs/` unchanged.
+- 2026-12-26: Fourth review: the same `<a id>` written in two items still stopped the build through `research-master.html`. Only the anchors that `consolidate_research.yml` writes are now kept as HTML. Checked in the real builder with two such items, copied into the master file: the build passes. The original fault still stops it with `docs/` unchanged.
+
+---
+
+## W-0089
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+A test fails when any card on a page built from `render_card` lacks its title text inside the card's own link, or when a page does not show one card per item.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). Valid HTML can still be missing a title: with the title removed from every card, all 182 site-builder tests passed.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: Outcome reworded: "visible" needs a browser, which is W-0092. Covers all six pages that use `render_card`, thread pages included. Proved by removing the title, emptying it, moving it outside the link and splitting the card before it: every case fails all six. It replaces the hand-written tag checker added earlier in this PR, whose job the strict validator (W-0088) now does.
+- 2026-12-26: Independent review: passed. The strict checker now also runs on each page type with cards inside the unit tests.
+
+---
+
+## W-0090
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+On every push and pull request, GitHub's checks build the whole site with the builder's validation on, and fail when any generated file is invalid.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). `ci.yml` ran only lint and unit tests, so invalid pages passed.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: The `Build and Check Site` job passed on PR #711. The same command exits with status 1 when a page is invalid, which fails the job.
+
+---
+
+## W-0091
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+`progress/2026-12-23-postmortem-card-nested-anchor.md` states the affected pages, the mechanism, the dates and the root cause (the builder never checked its own output) as the evidence shows, leads with the cause, and agrees with its companion log and the PR #711 description.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711, under his rule that whatever produces output ensures that output is syntactically valid (the Output Rule in the `swe` and `tdd` skills). An independent review on 2026-12-26 found wrong facts: which pages lost titles, how the cards moved, and questions marked unknown that the record answers.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0087 to W-0091.
+- 2026-12-26: Independent review found that the page did not look nearly right on a wide screen after the first change, as the post-mortem said. Corrected, with smaller errors in ADR-0020 and the Skills bump notes.
+
+---
+
+## W-0092
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+On every pull request, GitHub's checks run the Playwright tests in a real browser, including one that fails when a card's title is not visible in its own card on `all-items.html` and `browse.html`, with and without a search.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. A validator cannot see what a script does after the page loads, and a script is what moved the titles. No workflow runs the existing Playwright tests.
+
+---
+
+## W-0093
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Opening `all-items.html` or `browse.html` with no search and no filter leaves the cards' DOM nodes where the generated page put them.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. `applyFilters()` re-appends every card on page load. That is harmless while each card is one node.
+
+---
+
+## W-0094
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+A pull request to `main` cannot be merged while its checks are failing.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. On 2026-12-26 `main` had no branch protection and no rulesets. The research and build workflows push straight to `main`, so the setting must leave them working. Changing it needs the owner.
+
+---
+
+## W-0095
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Every other producer in this repo that writes a file in a defined format (research item front matter, wiki pages, state and report JSON) is listed with its format and with how its validity is ensured, and each gap has its own backlog item.
+
+### Context
+
+Listed for the owner on 2026-12-26 as able to follow PR #711. Not started: his approval covered W-0087 to W-0091 only. The owner's rule covers any kind of output, not only HTML.
+
+---
+
+## W-0096
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Every page and the search results show a research item's title exactly as its front matter has it, never shortened. An item page shows its title once: no shortened heading, no repeat underneath it and none in the breadcrumb.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711. `make_display_title` cuts a title at the first colon or at 80 characters, so most titles on the site are shortened: 184 of 488 end in "…" and 183 lose what follows the colon. Seven different items are all shown as "Universal Entity Lifecycle Governance Framework (UELGF)". This replaces the shortening kept by W-0082. No open item covers it.
+
+### Notes
+
+- 2026-12-26: Reading taken: "full titles" covers the colon cuts too, not only the ones that end in "…". Review: independent, combined with W-0097.
+- 2026-12-26: Built the whole site: all 484 cards on All Items show the full title, and the strict check passes. The breadcrumb now shows only the link back to Research.
+
+---
+
+## W-0097
+
+status: done
+created: 2026-12-26
+updated: 2026-12-27
+
+### Outcome
+
+All grey text on the site has a contrast of at least 4.5 to 1 against the background it sits on, the Web Content Accessibility Guidelines (WCAG) AA minimum for small text, and a test fails if the shared grey drops below it on any of the site's three backgrounds.
+
+### Context
+
+Requested by the owner on 2026-12-26, for the open PR #711. The shared grey (`--text-muted`, `#666`) is about 3.3 to 1 on cards. It is used for summaries, dates, the menu and labels. The owner chose to keep the menu fixed to the top of the page, so that does not change. No open item covers it.
+
+### Notes
+
+- 2026-12-26: Review: independent, combined with W-0096.
+- 2026-12-26: Measured in a browser on 14 built pages at phone and desktop width: no page text is below 4.5 to 1. The independent review then found the node names drawn on the graph at 4.0 to 1. Fixed: 7.5 to 1. The test covers the shared grey only.
+- 2026-12-27: Correction: the outcome was not met on the small graph on item pages, where names are drawn over a mass of orange lines. The 7.5 to 1 above is against the plain background only. The full graph page has the same fault, because names there cover each other. W-0098 fixes both.
+
+---
+
+## W-0098
+
+status: done
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+On both graphs, the small one on item pages and the full graph page, every name drawn has a contrast of at least 4.5 to 1 against what is behind it, and no name overlaps another name. A name covers dots only when it is the page's own item, or one the reader selected or searched for. The small graph shows the items this item cites or is related to, or the closest by theme or tag when it has none, up to as many as fit, and says how many it is showing.
+
+### Context
+
+Requested by the owner on 2026-12-27, for the open PR #711. The graph draws every item that shares a theme: 376 of 484 on a typical page, with thousands of orange lines, in a box 280 pixels high. A review measured most names below 4.5 to 1 on 29 of 30 sampled pages. Lighter text alone cannot fix that, because the names also cover each other. The full graph page already starts with theme links switched off.
+
+### Notes
+
+- 2026-12-27: Review: independent, on the final version, combined with W-0099 and W-0100.
+- 2026-12-27: Widened to the full graph page. Measured there with the same test, 479 of 484 names had other names or lines behind them, so W-0097 was wrong about that page too. Both graphs now place names with the same code. A name with no free place is not drawn until the reader zooms in.
+- 2026-12-27: Measured the pixels behind every name on 18 item pages and the graph page, at phone and desktop width: none below 7.4 to 1.
+
+---
+
+## W-0099
+
+status: done
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+On the graph page, each filter button looks on exactly when its lines are drawn, from the moment the page opens and after every tap, and tells screen readers the same.
+
+### Context
+
+Requested by the owner on 2026-12-27, for the open PR #711. The script starts with tag-overlap and theme-overlap off, but the page draws both buttons as on. The first tap turns the lines on and the button does not change.
+
+### Notes
+
+- 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0100.
+- 2026-12-27: Checked in a browser: both overlap filters look off when the page opens, and change on the first tap. The browser test for it was run by hand, and it fails when the lines ignore the buttons. It was added to `tests/ui`, which no workflow runs yet (W-0092).
+
+---
+
+## W-0100
+
+status: done
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+`make dev-install` installs everything the tests need, the HTML checker included, and the Copilot coding agent's setup and the dev container provide the Node and Java it needs. The setup workflow runs the checker's tests, so a missing piece fails there.
+
+### Context
+
+Requested by the owner on 2026-12-27, for the open PR #711, which added the checker (ADR-0020). `copilot-setup-steps.yml` installs only the Python packages, so tests that need the checker fail there. The dev container and other agents use the same `make dev-install`.
+
+### Notes
+
+- 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0099.
+- 2026-12-27: The setup workflow ran on PR #711: `npm ci` installed the checker and all 14 of its tests ran and passed. `research-loop.yml` now sets up Node before `make dev-install`. The dev container change was not built.

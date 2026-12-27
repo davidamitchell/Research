@@ -2,18 +2,29 @@
 
 from __future__ import annotations
 
+import itertools
 import json
+import os
+import re
+import shutil
+import subprocess
 import sys
+from collections.abc import Callable
 from datetime import UTC, date, datetime
+from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 # Make scripts/ importable
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
+import build_site  # noqa: E402
 from build_site import (
     _GRAPH_JS,
+    _GRAPH_NAMES_JS,
+    _MINI_GRAPH_CHOICE_JS,
     _MINI_GRAPH_CSS,
     _MINI_GRAPH_JS,
     BROWSE_JS,
@@ -21,8 +32,12 @@ from build_site import (
     SEARCH_JS,
     _cluster_overlap,
     _item_url,
+    _render_claim,
+    _render_source_links,
     _validate_graph,
+    autolink_html,
     build_all_items_page,
+    build_browse,
     build_graph_json,
     build_graph_page,
     build_item_page,
@@ -31,17 +46,21 @@ from build_site import (
     build_research_master_page,
     build_search_index,
     build_search_page,
+    build_tag_page,
+    build_tags_index,
     build_theme_page,
     build_themes_index,
+    build_thread_page,
     detect_concept_threads,
     detect_threads,
     html_nav,
     load_items,
     load_knowledge_items,
-    make_display_title,
+    page_file,
     render_card,
     strip_evidence_labels,
 )
+from validate_output import VNU_JAR, find_errors  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -68,7 +87,6 @@ def _make_item(
         "added": added_dt,
         "added_str": added_dt.date().isoformat(),
         "title": slug,
-        "display_title": slug,
         "question": "",
         "question_excerpt": "",
         "sections": {},
@@ -126,7 +144,6 @@ def test_build_search_index_enriches_items_before_vector_indexing(
         {
             "slug": "sample",
             "title": "Sample",
-            "display_title": "Sample",
             "tags": ["tag"],
             "added_str": "2026-01-01",
             "question_excerpt": "Question",
@@ -515,7 +532,7 @@ def test_strip_evidence_labels_suffix_format_c_no_brackets() -> None:
 # _extract_citation_label and _render_source_links
 # ---------------------------------------------------------------------------
 
-from build_site import _extract_citation_label, _render_source_links  # noqa: E402
+from build_site import _extract_citation_label  # noqa: E402
 
 
 def test_extract_citation_label_et_al() -> None:
@@ -788,7 +805,7 @@ def _make_full_item(slug: str, kind: str = "research") -> dict:
         "tags": ["ai"],
         "question": "A question",
         "question_excerpt": "A question",
-        "display_title": slug,
+        "title": slug,
         "added_str": "2026-01-01",
         "item_type": "synthesis" if kind == "knowledge" else "primary",
         "superseded_by": None,
@@ -1558,7 +1575,6 @@ def _make_item_for_page(slug: str) -> dict:
     return {
         "slug": slug,
         "title": slug,
-        "display_title": slug,
         "tags": ["ai"],
         "added_str": "2026-01-01",
         "sections": {},
@@ -1648,12 +1664,114 @@ def test_graph_page_css_has_user_select_none() -> None:
     assert "user-select: none" in html
 
 
-def test_graph_js_tag_overlap_off_by_default() -> None:
-    assert "'tag-overlap': false" in _GRAPH_JS
+def test_graph_filter_buttons_start_in_the_state_the_script_reads() -> None:
+    """W-0099: the button is the one record of which lines are on, and its look follows it."""
+    html = build_graph_page()
+    buttons = dict(re.findall(r'data-rel="([\w-]+)" aria-pressed="(\w+)"', html))
+    assert buttons == {
+        "cites": "true",
+        "related": "true",
+        "tag-overlap": "false",
+        "theme-overlap": "false",
+    }
+    assert "filters[btn.dataset.rel] = btn.getAttribute('aria-pressed') === 'true'" in _GRAPH_JS
+    assert "btn.setAttribute('aria-pressed', String(filters[rel]))" in _GRAPH_JS
+    assert '.filter-btn[aria-pressed="false"] {' in html
 
 
-def test_graph_js_theme_overlap_off_by_default() -> None:
-    assert "'theme-overlap': false" in _GRAPH_JS
+def _run_layout_js(expression: str) -> Any:
+    script = f"{_GRAPH_NAMES_JS}{_MINI_GRAPH_CHOICE_JS}\nconsole.log(JSON.stringify({expression}));"
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)
+
+
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+
+
+@needs_node
+def test_item_graph_shows_declared_links_and_not_shared_themes() -> None:
+    edges = [
+        {"source": "me", "target": "cited", "rel": "cites", "weight": 4},
+        {"source": "other", "target": "me", "rel": "related", "weight": 3},
+        {"source": "cited", "target": "other", "rel": "theme-overlap", "weight": 6},
+        {"source": "me", "target": "themed", "rel": "theme-overlap", "weight": 6},
+    ]
+    choice = _run_layout_js(f"chooseNeighbours({json.dumps(edges)}, 'me', 280)")
+    assert set(choice["isShown"]) == {"me", "cited", "other"}
+    assert choice["edges"] == edges[:2]
+    assert choice["text"] == "2 linked items"
+
+
+@needs_node
+def test_item_graph_without_declared_links_shows_the_closest_by_theme() -> None:
+    edges = [
+        {"source": "me", "target": f"t{i}", "rel": "theme-overlap", "weight": i} for i in range(50)
+    ]
+    choice = _run_layout_js(f"chooseNeighbours({json.dumps(edges)}, 'me', 42)")
+    assert set(choice["isShown"]) == {"me", "t49", "t48", "t47"}
+    assert choice["text"] == "3 of 50 items with a shared theme or tag"
+
+
+@needs_node
+def test_graph_names_never_cover_a_dot_or_another_name() -> None:
+    dots = [{"x": 20 * (i % 9), "y": 11 * i, "r": 7, "textWidth": 90} for i in range(25)]
+    names = _run_layout_js(f"placeNames({json.dumps(dots)}, 300, 280)")
+    boxes = [box for box in names if box]
+    assert len(names) == len(dots)
+    assert len(boxes) >= 10
+
+    def apart(a: dict, b: dict) -> bool:
+        return (
+            a["x"] + a["w"] <= b["x"]
+            or b["x"] + b["w"] <= a["x"]
+            or a["y"] + a["h"] <= b["y"]
+            or b["y"] + b["h"] <= a["y"]
+        )
+
+    circles = [{"x": d["x"] - 7, "y": d["y"] - 7, "w": 14, "h": 14} for d in dots]
+    assert all(apart(a, b) for a, b in itertools.combinations(boxes, 2))
+    assert all(apart(box, circle) for box in boxes for circle in circles)
+
+
+@needs_node
+def test_every_graph_name_is_drawn_on_its_own_patch_of_background() -> None:
+    """Without the patch, lines run behind the text. The context records each call."""
+    recorder = """(function () {
+      var calls = [], ctx = {save() {}, restore() {}, scale() {}, measureText: () => ({width: 50}),
+        fillRect(x, y, w, h) { calls.push(['patch', ctx.fillStyle, x, y, w, h]); },
+        fillText(text, x, y) { calls.push(['text', ctx.fillStyle, x, y, text]); }};
+      drawNames(ctx, 1, [{x: 100, y: 50, r: 7, name: 'n', colour: '#94a3b8'}], 300, 200);
+      return calls;
+    })()"""
+    patch, text = _run_layout_js(recorder)
+    assert patch[:2] == ["patch", "#0a0f18"]
+    assert text[:2] == ["text", "#94a3b8"]
+    _, _, x, y, width, height = patch
+    assert x <= text[2] and text[2] + 50 <= x + width
+    assert y < text[3] < y + height
+
+
+@pytest.mark.parametrize("script", [_GRAPH_JS, _MINI_GRAPH_JS])
+def test_both_graphs_draw_their_names_through_the_shared_code(script: str) -> None:
+    """Defined once and called once, with no other text drawn on the canvas."""
+    assert script.count("drawNames(") == 2
+    assert script.count("fillText(") == 1
+    assert "first: " in script
+
+
+def test_item_graph_says_what_it_shows() -> None:
+    assert "countEl.textContent = choice.text" in _MINI_GRAPH_JS
+
+
+@needs_node
+def test_name_of_a_selected_dot_is_shown_even_in_a_crowd() -> None:
+    crowd = [
+        {"x": 10 * x, "y": 10 * y, "r": 7, "textWidth": 0} for x in range(30) for y in range(28)
+    ]
+    dot = {"x": 150, "y": 140, "r": 9, "textWidth": 90}
+    assert _run_layout_js(f"placeNames({json.dumps([dot, *crowd])}, 300, 280)")[0] is None
+    chosen = json.dumps([dot | {"first": True}, *crowd])
+    assert _run_layout_js(f"placeNames({chosen}, 300, 280)")[0]
 
 
 def test_graph_js_has_neighbour_highlight() -> None:
@@ -1696,7 +1814,6 @@ def _make_theme_item(
         "added": added_dt,
         "added_str": added_dt.date().isoformat(),
         "title": f"Title for {slug}",
-        "display_title": f"Title for {slug}",
         "question": "",
         "question_excerpt": "",
         "sections": {},
@@ -1780,6 +1897,259 @@ def test_render_card_empty_themes_renders_no_badges() -> None:
     assert 'class="tag"' not in html or html.count('class="tag"') == 0
 
 
+class _CardReader(HTMLParser):
+    """Read each card as a browser does: a new <a> closes the one that is open."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.cards: list[dict[str, str]] = []
+        self._in_card = False
+        self._title_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        classes = (dict(attrs).get("class") or "").split()
+        if tag == "a":
+            self._in_card = "card" in classes
+            self._title_depth = 0
+            if self._in_card:
+                self.cards.append({"href": dict(attrs).get("href") or "", "title": ""})
+        elif tag == "div" and self._in_card and (self._title_depth or "card-title" in classes):
+            self._title_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self._in_card = False
+            self._title_depth = 0
+        elif tag == "div" and self._title_depth:
+            self._title_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._title_depth:
+            self.cards[-1]["title"] += data
+
+
+def _thread_page(items: list[dict]) -> str:
+    thread = {"slug": "t", "title": "T", "items": items, "tag_cluster": ["x"]}
+    return build_thread_page(thread)
+
+
+@pytest.mark.parametrize(
+    "builder",
+    [
+        pytest.param(build_all_items_page, id="all-items"),
+        pytest.param(build_browse, id="browse"),
+        pytest.param(build_knowledge_index_page, id="knowledge"),
+        pytest.param(lambda items: build_tag_page("x", items), id="tag"),
+        pytest.param(lambda items: build_theme_page("x", items), id="theme"),
+        pytest.param(_thread_page, id="thread"),
+    ],
+)
+def test_every_card_shows_its_title_inside_its_own_link(builder: Callable) -> None:
+    """W-0089: one card per item, each holding its own title and linking to its item."""
+    items = [
+        _make_theme_item("item-a", ["agentic-ai", "governance-policy"]),
+        _make_theme_item("item-b", ["x"]) | {"item_type": "synthesis"},
+    ]
+    reader = _CardReader()
+    reader.feed(builder(items))
+    assert [card["href"] for card in reader.cards] == [item["page_url"] for item in items]
+    for card, item in zip(reader.cards, items, strict=True):
+        assert item["title"] in card["title"]
+
+
+# Text a research item can contain that must neither stop the build nor be lost.
+AWKWARD_MARKDOWN = """\
+#### Heading two levels too deep
+
+###### Heading deeper still
+
+A type such as List<string> and a tag <div class=x> are text. One line<br>break.
+
+<div>
+A block of raw HTML
+
+<!-- a hidden comment --> **bold** after it
+
+<!-- never closed
+
+Text before an arrow --> stays.
+
+<a id="ref-1"></a>
+
+[law](https://en.wikipedia.org/wiki/Moore's_law) [upper](HTTPS://example.com/) [other](//example.com/)
+[german](https://straße.de/) [no host](//) [zero width](https://exa\u200bmple.com/)
+
+[port](https://localhost:PORT/v1) [host](https://<host>/v1) [dots](https://...)
+[login](https://user:secret@example.com/) [hashes](https://example.com/#a#b)
+[good](https://example.com/a?b=1&c=2#d) [mail](mailto:a@example.com) [near](../x.html)
+![shot](https://localhost:PORT/x.png) <https://example.com:99999/>
+[ftp](ftp://) [data](data:image/png;base64,!) [local](#a#b) ![empty]()
+"""
+
+
+def test_label_with_a_slash_has_one_page_that_its_links_reach() -> None:
+    assert page_file("ci/cd") == "ci--cd.html"
+    assert 'href="/Research/tags/ci--cd.html"' in build_tags_index({"ci/cd": []})
+    assert 'href="/Research/themes/ci--cd.html"' in build_themes_index({"ci/cd": []})
+
+
+def test_item_text_with_awkward_markdown_is_shown_as_written() -> None:
+    page = _page_with(sections={"Findings": AWKWARD_MARKDOWN})
+    for shown in (
+        "List&lt;string&gt;",
+        "&lt;div class=x&gt;",
+        "One line<br>break",
+        "[port](https://localhost:PORT/v1)",
+        "https://user:secret@example.com/",
+        '<a href="https://example.com/a?b=1&amp;c=2#d">good</a>',
+        '<a href="https://en.wikipedia.org/wiki/Moore\'s_law">law</a>',
+        '">upper</a>',
+        '<a href="//example.com/">other</a>',
+        "[no host](//)",
+        '<a href="mailto:a@example.com">mail</a>',
+        '">german</a>',
+        "<strong>bold</strong> after it",
+        "Text before an arrow --&gt; stays.",
+        "<h3>Heading two levels too deep</h3>",
+        "<h4>Heading deeper still</h4>",
+    ):
+        assert shown in page
+    assert "hidden comment" not in page
+
+
+@pytest.mark.skipif(
+    not VNU_JAR.exists() and not os.getenv("CI"),
+    reason="needs `npm install` (the Nu Html Checker)",
+)
+def test_pages_with_cards_and_awkward_item_text_are_valid_html(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The strict checker accepts every page type with cards, and any item text."""
+    master = tmp_path / "source" / "Research_Master.md"
+    master.parent.mkdir()
+    # consolidate_research.yml copies item text into this file as it stands.
+    copied = f"## Item\n\n### Findings\n\n{AWKWARD_MARKDOWN}"
+    master.write_text(
+        f'# M\n\n<a id="item-a-md"></a>\n\n{copied}\n<a id="item-b-md"></a>\n\n{copied}',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(build_site, "RESEARCH_MASTER_MD", master)
+    spaced = _make_theme_item("item-c", ["ai agents"]) | {"tags": ["50% c&d"]}
+    items = [_make_theme_item("item-a", ["agentic-ai"]), _make_theme_item("item-b", ["x"])]
+    pages = {
+        "all-items": build_all_items_page(items),
+        "browse": build_browse(items),
+        "knowledge": build_knowledge_index_page(items),
+        "tag": build_tag_page("x", items),
+        "theme": build_theme_page("x", items),
+        "thread": _thread_page(items),
+        "item": _page_with(
+            sections={"Findings": AWKWARD_MARKDOWN}, tags=["50% c&d"], themes=["ai agents"]
+        ),
+        "tags": build_tags_index({"50% c&d": [spaced]}),
+        "themes": build_themes_index({"ai agents": [spaced]}),
+        "master": build_research_master_page(),
+    }
+    site = tmp_path / "site"
+    site.mkdir()
+    for name, html in pages.items():
+        (site / f"{name}.html").write_text(html, encoding="utf-8")
+    assert find_errors(site) == []
+    assert re.findall(r'<a id="(.*?)"', pages["master"]) == ["item-a-md", "item-b-md"]
+    assert "List&lt;string&gt;" in pages["master"]
+
+
+# ---------------------------------------------------------------------------
+# W-0087 — autolink_html creates only valid links
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("rendered", "expected"),
+    [
+        (
+            "<p>[source: https://sre.google/workbook/]</p>",
+            '<p>[source: <a href="https://sre.google/workbook/">sre.google</a>]</p>',
+        ),
+        (
+            "<p>&quot;https://github.com/&quot; next</p>",
+            '<p>&quot;<a href="https://github.com/">github.com</a>&quot; next</p>',
+        ),
+        (
+            "<p>https://example.com/?a=1&amp;copy=2.</p>",
+            '<p><a href="https://example.com/?a=1&amp;copy=2">example.com</a>.</p>',
+        ),
+        (
+            "<p>(see https://example.com/a&gt;)</p>",
+            '<p>(see <a href="https://example.com/a">example.com</a>&gt;)</p>',
+        ),
+    ],
+)
+def test_autolink_bare_url_ends_where_the_url_ends(rendered: str, expected: str) -> None:
+    """Characters that cannot be in a URL stay outside the link, character references whole."""
+    assert autolink_html(rendered, {}) == expected
+
+
+@pytest.mark.parametrize(
+    "rendered",
+    [
+        "<code>https://github.com/{owner}/{repo}.wiki.git</code>",
+        "<code>https://www.youtube.com/feeds/videos.xml?channel_id=&lt;id&gt;</code>",
+        "<code>https://${SKILLS_PAT}@github.com/</code>",
+        "<code>https://user:secret@example.com/</code>",
+        "<code>https://example.com/100%</code>",
+        "<code>https://...</code>",
+        "<code>https://localhost:PORT/v1</code>",
+        "<code>https://example.com:99999/</code>",
+        "<code>https://a..b.com/</code>",
+        "<code>https://10.0.0.256/</code>",
+        "<code>https://foo.123/</code>",
+        f"<code>https://{'a' * 64}.com/</code>",
+        "<code>https://xn--zz--.com/</code>",
+        "<code>https://example.com/#a#b</code>",
+    ],
+)
+def test_autolink_leaves_text_that_is_not_an_address_alone(rendered: str) -> None:
+    """Placeholders, credentials and malformed addresses are not turned into links."""
+    assert autolink_html(rendered, {}) == rendered
+
+
+def test_autolink_source_name_never_edits_tags_or_character_references() -> None:
+    """A source named like a tag, attribute or entity is linked only where it is text."""
+    refs = {"strong": "https://example.com/s", "amp": "https://example.com/?x=1&y=2"}
+    html = autolink_html("<p><strong>R&amp;D</strong> strong amp</p>", refs)
+    assert html == (
+        "<p><strong>R&amp;D</strong> "
+        '<a href="https://example.com/s">strong</a> '
+        '<a href="https://example.com/?x=1&amp;y=2">amp</a></p>'
+    )
+
+
+def test_claim_links_with_malformed_url_are_rendered_as_text() -> None:
+    """Claim text and claim sources show an invalid address as text, never as a link."""
+    bad = "https://example.com/{id}"
+    for html in (_render_source_links([bad]), _render_claim(f"See [spec]({bad}).")):
+        assert "<a" not in html
+        assert "https://example.com/{id}" in html
+
+
+def test_claim_links_escape_ampersands_in_the_address() -> None:
+    url = "https://example.com/?a=1&copy=2"
+    for html in (_render_source_links([url]), _render_claim(f"See [spec]({url}).")):
+        assert 'href="https://example.com/?a=1&amp;copy=2"' in html
+
+
+def test_claim_with_unclosed_link_is_read_in_linear_time() -> None:
+    """The link pattern must not retry every way of splitting an address."""
+    text = "[a](https://" + "x" * 5000 + " " * 5000
+    assert _render_claim(text) == text
+
+
+def test_autolink_source_with_malformed_url_is_not_linked() -> None:
+    html = autolink_html("<p>My Source</p>", {"My Source": "https://example.com/{id}"})
+    assert html == "<p>My Source</p>"
+
+
 # ---------------------------------------------------------------------------
 # W-0081 — Synthesis Candidates Page
 # ---------------------------------------------------------------------------
@@ -1801,7 +2171,6 @@ def _make_conf_item(
         "added": added_dt,
         "added_str": added_dt.date().isoformat(),
         "title": f"Title for {slug}",
-        "display_title": f"Title for {slug}",
         "question": "",
         "question_excerpt": "",
         "sections": {},
@@ -1919,86 +2288,49 @@ def test_build_synthesis_candidates_page_links_to_items() -> None:
 
 
 # ---------------------------------------------------------------------------
-# make_display_title — acronym handling (W-0082)
+# Titles in full (W-0096) and readable grey text (W-0097)
 # ---------------------------------------------------------------------------
 
-
-def test_make_display_title_coined_acronym_uelgf_preserved() -> None:
-    """Coined acronym defined in-text: full expansion kept, colon-subtitle stripped."""
-
-    title = "Universal Entity Lifecycle Governance Framework (UELGF): decommission lifecycle"
-    result = make_display_title(title)
-    assert result == "Universal Entity Lifecycle Governance Framework (UELGF)"
+LONG_TITLE = (
+    "Universal Entity Lifecycle Governance Framework (UELGF): decommission lifecycle, "
+    "trigger taxonomy and procedural requirements by confidentiality, integrity and availability"
+)
 
 
-def test_make_display_title_coined_acronym_xai_preserved() -> None:
-    """XAI: library falls back to paren-pattern check; expansion preserved."""
-
-    title = "Explainable Artificial Intelligence (XAI): current research state"
-    result = make_display_title(title)
-    assert result == "Explainable Artificial Intelligence (XAI)"
+def test_item_page_shows_its_full_title_once() -> None:
+    body = _page_with(title=LONG_TITLE).split("<main>")[1]
+    assert body.count("Universal Entity Lifecycle") == 1
+    assert f"{LONG_TITLE}</h1>" in body
 
 
-def test_make_display_title_coined_acronym_apba_preserved() -> None:
-    """APBA: expansion preserved even when Schwartz-Hearst cannot match all letters."""
-
-    title = "Adaptive Policy-Based Authorization (APBA): compliance alignment"
-    result = make_display_title(title)
-    assert result == "Adaptive Policy-Based Authorization (APBA)"
-
-
-def test_make_display_title_coined_acronym_ai_in_context_preserved() -> None:
-    """AI defined in-text: full expansion kept, colon-subtitle stripped."""
-
-    title = "Implicit rate-limiting controls removed by agentic Artificial Intelligence (AI): blast radius"
-    result = make_display_title(title)
-    assert (
-        result == "Implicit rate-limiting controls removed by agentic Artificial Intelligence (AI)"
+def test_titles_of_other_items_are_shown_in_full() -> None:
+    """Cards, and the previous and next links."""
+    item = _make_item_for_page("2026-01-01-foo")
+    long = _make_item_for_page("2026-01-02-bar") | {"title": LONG_TITLE}
+    page = build_item_page(item, long, long)
+    assert page.count(f">{LONG_TITLE}</a>") == 2
+    assert f'<div class="card-title">{LONG_TITLE}</div>' in render_card(
+        _make_full_item("bar") | {"title": LONG_TITLE}
     )
 
 
-def test_make_display_title_plain_title_no_acronym_unchanged() -> None:
-    """Title with no acronym definition passes through colon-cut only."""
+def _contrast(first: str, second: str) -> float:
+    """WCAG 2.2 contrast ratio of two #rrggbb colours."""
 
-    result = make_display_title("Multi-AI Provider Control Planes: Governance and Architecture")
-    assert result == "Multi-AI Provider Control Planes"
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
-
-def test_make_display_title_long_coined_acronym_title_truncated() -> None:
-    """Coined acronym title longer than 80 chars after colon-cut is word-truncated."""
-
-    # 85 chars — over the 80-char limit
-    long_title = "A Very Long Expansion That Goes Way Beyond The Eighty Character Display Limit (AVLETGWBTDL)"
-    result = make_display_title(long_title)
-    assert len(result) <= 83  # 80 chars + "…"
-    assert result.endswith("…")
+    light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
 
 
-def test_make_display_title_no_colon_coined_acronym() -> None:
-    """Coined acronym with no subtitle: full title returned as-is (within length)."""
-
-    title = "Policy Information Point (PIP) anomaly detection"
-    result = make_display_title(title)
-    assert "(PIP)" in result
-
-
-def test_make_display_title_short_colon_prefix_not_truncated() -> None:
-    """Before-colon fragment shorter than 20 chars: kept joined with subtitle."""
-
-    # "AI agents" is 9 chars — must not be stripped to just "AI agents"
-    assert (
-        make_display_title("AI agents: exploring autonomy in decision-making")
-        == "AI agents: exploring autonomy in decision-making"
-    )
-    # "UELGF extension" is 15 chars — must not be stripped
-    assert (
-        make_display_title("UELGF extension: feature A enhancements")
-        == "UELGF extension: feature A enhancements"
-    )
-    # Exactly 20 chars before colon — boundary: should truncate at colon
-    assert (
-        make_display_title("Exactly twenty chars: subtitle detail here") == "Exactly twenty chars"
-    )
+@pytest.mark.parametrize("background", ["bg", "surface", "surface-2"])
+def test_muted_text_is_readable_on_every_background(background: str) -> None:
+    """WCAG AA asks for 4.5 to 1 for small text."""
+    colours = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6});", build_site.CSS))
+    assert _contrast(colours["text-muted"], colours[background]) >= 4.5
 
 
 # ---------------------------------------------------------------------------

@@ -23,7 +23,11 @@ Generates:
 Usage:
   python scripts/build_site.py
 
-Requires: mistune, PyYAML
+The site is generated in a temporary directory and checked by validate_output.py. If any
+file is invalid the script exits with an error and docs/ is left as it was.
+
+Requires: markdown-it-py, PyYAML, sentence-transformers, Java 11+, Node 20+, `npm install`
+and `npm run build:search-assets`
 """
 
 from __future__ import annotations
@@ -31,14 +35,24 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
+import tempfile
 import textwrap
+import unicodedata
 from collections import Counter
+from collections.abc import Callable, Sequence
 from datetime import UTC, date, datetime
+from html import unescape
+from ipaddress import IPv4Address
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 from generate_index import build_vector_search_index
 from markdown_it import MarkdownIt
+from markdown_it.rules_core import StateCore
+from markdown_it.token import Token
+from validate_output import InvalidOutputError, validate_output
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -50,13 +64,8 @@ BACKLOG_DIR = REPO_ROOT / "Research" / "backlog"
 KNOWLEDGE_DIR = REPO_ROOT / "Knowledge"
 RESEARCH_MASTER_MD = REPO_ROOT / "Research" / "Research_Master.md"
 DOCS_DIR = REPO_ROOT / "docs"
-RESEARCH_DIR = DOCS_DIR / "research"
-KNOWLEDGE_DOCS_DIR = DOCS_DIR / "knowledge"
-TAGS_DIR = DOCS_DIR / "tags"
-THEMES_DIR = DOCS_DIR / "themes"
-THREADS_DIR = DOCS_DIR / "threads"
-GRAPH_DATA_DIR = DOCS_DIR / "data"
-ASSETS_DIR = DOCS_DIR / "assets"
+# Directories under DOCS_DIR that hold generated pages only; publishing replaces them whole.
+OWNED_DIRS = ("research", "knowledge", "tags", "themes", "threads")
 SEARCH_ASSETS_SOURCE_DIR = REPO_ROOT / "scripts" / "search" / "dist"
 
 GITHUB_BASE = "https://github.com/davidamitchell/Research/blob/main/Research/completed/"
@@ -103,7 +112,7 @@ CSS = """
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -606,6 +615,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -616,20 +628,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -867,34 +865,6 @@ def escape(text: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def make_display_title(title: str) -> str:
-    """Shorten title for display: colon-truncate long prefixes, length limit.
-
-    Acronym collapsing is omitted entirely.  The ``Long Form (ABBR)`` pattern
-    signals that the acronym is domain-coined and meaningless without its
-    expansion (NLP: expansion-in-text heuristic — Charbonnier & Wartena 2018).
-    Well-known acronyms that appear without being defined in the title have
-    nothing to collapse anyway.
-
-    Colon-truncation only fires when the before-colon segment is a
-    self-contained phrase (≥ 20 chars).  Short prefixes like ``AI agents:``
-    or ``UELGF extension:`` (< 20 chars) are kept joined with their subtitle
-    so each item remains meaningful and distinguishable.
-    """
-    result = title
-    if ":" in result:
-        before_colon = result.split(":", 1)[0].strip()
-        if 20 <= len(before_colon) < 80:
-            result = before_colon
-    if len(result) > 80:
-        truncated = result[:80]
-        last_space = truncated.rfind(" ")
-        if last_space > 0:
-            truncated = truncated[:last_space]
-        result = truncated + "…"
-    return result
-
-
 # ---------------------------------------------------------------------------
 # Singleton tag filtering
 # ---------------------------------------------------------------------------
@@ -945,77 +915,190 @@ def parse_source_refs(sources_text: str) -> dict[str, str]:
     return refs
 
 
+# Existing links and tags: autolinking must never touch text inside these.
+_LINK_OR_TAG_RE = re.compile(r"<a\b[^>]*>.*?</a>|<[^>]*>", re.DOTALL | re.IGNORECASE)
+_CHAR_REF_RE = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|\w+);")
+# One rendered character: a whole character reference, or a single character.
+_RENDERED_CHAR_RE = re.compile(_CHAR_REF_RE.pattern + r"|.", re.DOTALL)
+_BARE_URL_RE = re.compile(r"https://[^\s<>\"']+")
+# Characters that end a URL, and those that show it is a placeholder, not an address.
+_URL_END_CHARS = frozenset("[]>\"'`|\\^")
+_URL_PLACEHOLDER_CHARS = frozenset("<{}")
+# scheme, host (no credentials), optional port, then path/query and one optional fragment
+_VALID_URL_RE = re.compile(
+    r"(?i:https?)://(?P<host>[^\W_](?:[\w.-]*\w)?)(?::(?P<port>[0-9]{1,5}))?"
+    r"(?:[/?](?:[^\s<>\"`{}|\\^\[\]%#]|%[0-9a-fA-F]{2})*)?"
+    r"(?:#(?:[^\s<>\"`{}|\\^\[\]%#]|%[0-9a-fA-F]{2})*)?"
+)
+
+
+def _is_host_text(punycode: str) -> bool:
+    """True when an encoded host label decodes to a name that needed the encoding."""
+    decoded = punycode.encode("ascii").decode("punycode")
+    # Letters, digits, marks and hyphens only, and not all of them ASCII.
+    return not decoded.isascii() and all(
+        c.isalnum() or c == "-" or unicodedata.category(c)[0] == "M" for c in decoded
+    )
+
+
+def _is_valid_url(url: str) -> bool:
+    """True when *url* (unescaped) is an absolute web address that is valid in an href."""
+    m = _VALID_URL_RE.fullmatch(url)
+    if m is None or int(m["port"] or 0) > 65535:
+        return False
+    try:
+        m["host"].encode("idna")  # refuses empty and over-long labels
+        for label in m["host"].lower().split("."):
+            if label.startswith("xn--") and not _is_host_text(label[4:]):
+                return False
+        # A host whose last label is a number has to be an IPv4 address.
+        if m["host"].rpartition(".")[2].isdigit():
+            IPv4Address(m["host"])
+    except ValueError:
+        return False
+    return True
+
+
+_URL_SCHEME_RE = re.compile(r"[a-z][a-z0-9+.-]*:", re.IGNORECASE)
+# The anchor consolidate_research.yml puts before each item, as the item renderer shows it.
+_ANCHOR_RE = re.compile(r"<p>&lt;a (?:name|id)=&quot;([\w.-]+-md)&quot;&gt;&lt;/a&gt;</p>")
+# The one HTML tag research items use; any other is text the author wrote, such as List<string>.
+_LINE_BREAK_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+
+
+def _close_heading_gaps(state: StateCore) -> None:
+    """Lower any heading that skips a level: sections sit under an <h2>, and HTML allows no gap."""
+    previous = 2
+    for token in state.tokens:
+        if token.type == "heading_open":
+            previous = min(int(token.tag[1]), previous + 1)
+        if token.type in ("heading_open", "heading_close"):
+            token.tag = f"h{previous}"
+
+
+def _item_markdown() -> MarkdownIt:
+    """Markdown renderer for item text, and for the master file that copies it.
+
+    What an author can plausibly write (a placeholder address, a type like List<string>, a
+    skipped heading level) is shown as text or corrected, so it cannot stop the whole site.
+    """
+    md = MarkdownIt().enable("table").enable("strikethrough").disable("html_block")
+    is_safe_link = md.validateLink
+
+    def is_valid_link(url: str) -> bool:
+        if not is_safe_link(url):
+            return False
+        # Web addresses, addresses on this site and mail are links; any other scheme is text.
+        if url.startswith("//"):
+            url = "https:" + url
+        elif not _URL_SCHEME_RE.match(url):
+            url = "https://site.example/" + url
+        return url.startswith("mailto:") or _is_valid_url(url)
+
+    def render_tag(tokens: Sequence[Token], idx: int, *_: object) -> str:
+        tag = tokens[idx].content
+        if tag.startswith("<!--"):
+            return ""
+        return tag if _LINE_BREAK_RE.fullmatch(tag) else escape(tag)
+
+    render_image = md.renderer.rules["image"]  # type: ignore[attr-defined]
+
+    def render_image_or_text(tokens: Sequence[Token], idx: int, *rest: object) -> str:
+        image = tokens[idx]
+        return render_image(tokens, idx, *rest) if image.attrs["src"] else escape(image.content)
+
+    md.renderer.rules["image"] = render_image_or_text  # type: ignore[attr-defined]
+    md.validateLink = is_valid_link  # type: ignore[method-assign]
+    md.renderer.rules["html_inline"] = render_tag  # type: ignore[attr-defined]
+    md.core.ruler.push("close_heading_gaps", _close_heading_gaps)
+    return md
+
+
+def _map_plain_text(html_text: str, transform: Callable[[str], str]) -> str:
+    """Apply *transform* to the text of *html_text* outside links and tags."""
+    result = []
+    last_end = 0
+    for m in _LINK_OR_TAG_RE.finditer(html_text):
+        result.append(transform(html_text[last_end : m.start()]))
+        result.append(m.group(0))
+        last_end = m.end()
+    result.append(transform(html_text[last_end:]))
+    return "".join(result)
+
+
+def _find_text(segment: str, search: str) -> int:
+    """Index of *search* in *segment*, never starting or ending inside a character reference."""
+    refs = [m.span() for m in _CHAR_REF_RE.finditer(segment)]
+    idx = segment.find(search)
+    while idx >= 0:
+        end = idx + len(search)
+        if not any(start < idx < stop or start < end < stop for start, stop in refs):
+            return idx
+        idx = segment.find(search, idx + 1)
+    return -1
+
+
+def _link_bare_url(match: re.Match, url_to_name: dict[str, str]) -> str:
+    """Return *match* (rendered text starting at a bare URL) with its address linked."""
+    text = match.group(0)
+    chars = _RENDERED_CHAR_RE.findall(text)
+    decoded = [unescape(char) for char in chars]
+    end = next((i for i, char in enumerate(decoded) if char in _URL_END_CHARS), len(chars))
+    if _URL_PLACEHOLDER_CHARS.intersection(decoded[:end]):
+        return text
+    while end and decoded[end - 1] in ".,;)":
+        end -= 1
+    url = "".join(decoded[:end])
+    if not _is_valid_url(url):
+        return text
+    label = url_to_name.get(url) or _display_domain(url)
+    return f'<a href="{escape(url)}">{escape(label)}</a>' + "".join(chars[end:])
+
+
+def _display_domain(url: str) -> str:
+    """Short label for a bare URL: its domain, or the paper ID for arXiv abstracts."""
+    if "arxiv.org" in url:
+        arxiv_m = re.search(r"arxiv\.org/abs/(\S+?)(?:\s|$|[,;)])", url)
+        if arxiv_m:
+            return f"arxiv.org/abs/{arxiv_m.group(1)}"
+    m = re.match(r"https?://([^/]+)", url)
+    return m.group(1) if m else url
+
+
+def page_file(label: str) -> str:
+    """File name of the page for a tag or theme, whose label may contain a slash (ci/cd)."""
+    return label.replace("/", "--") + ".html"
+
+
 def autolink_html(html: str, source_refs: dict[str, str]) -> str:
-    """Replace first unlinked occurrence of each ref name; autolink bare https:// URLs."""
-    link_pattern = re.compile(r"<a\b[^>]*>.*?</a>", re.DOTALL | re.IGNORECASE)
+    """Replace first unlinked occurrence of each ref name; autolink bare https:// URLs.
 
-    def replace_first_outside_links(html_text: str, search: str, replacement: str) -> str:
-        result = []
-        last_end = 0
-        replaced = False
-        for m in link_pattern.finditer(html_text):
-            segment = html_text[last_end : m.start()]
-            if not replaced:
-                idx = segment.find(search)
-                if idx >= 0:
-                    result.append(segment[:idx] + replacement + segment[idx + len(search) :])
-                    replaced = True
-                else:
-                    result.append(segment)
-            else:
-                result.append(segment)
-            result.append(m.group(0))
-            last_end = m.end()
-        segment = html_text[last_end:]
-        if not replaced:
-            idx = segment.find(search)
-            if idx >= 0:
-                result.append(segment[:idx] + replacement + segment[idx + len(search) :])
-            else:
-                result.append(segment)
-        else:
-            result.append(segment)
-        return "".join(result)
-
+    *html* is rendered HTML; *source_refs* maps plain-text names to unescaped URLs.
+    A URL that is not a valid address is left as text.
+    """
     for name, url in source_refs.items():
-        if not name or not url:
+        if not name or not _is_valid_url(url):
             continue
-        escaped_url = url.replace('"', "&quot;")
-        link_html = f'<a href="{escaped_url}">{escape(name)}</a>'
-        html = replace_first_outside_links(html, name, link_html)
+        # Rendered text escapes these characters and leaves apostrophes as they are.
+        search = escape(name).replace("&#39;", "'")
+        link_html = f'<a href="{escape(url)}">{escape(name)}</a>'
+        replaced = False
 
-    def get_display_domain(url: str) -> str:
-        if "arxiv.org" in url:
-            arxiv_m = re.search(r"arxiv\.org/abs/(\S+?)(?:\s|$|[,;)])", url)
-            if arxiv_m:
-                return f"arxiv.org/abs/{arxiv_m.group(1)}"
-        m = re.match(r"https?://([^/]+)", url)
-        return m.group(1) if m else url
+        def link_first(segment: str, search: str = search, link_html: str = link_html) -> str:
+            nonlocal replaced
+            idx = -1 if replaced else _find_text(segment, search)
+            if idx < 0:
+                return segment
+            replaced = True
+            return segment[:idx] + link_html + segment[idx + len(search) :]
 
-    # Build reverse URL→name map so bare URLs can display their source title
+        html = _map_plain_text(html, link_first)
+
+    # Reverse URL→name map so bare URLs can display their source title
     url_to_name = {url: name for name, url in source_refs.items() if name and url}
-
-    def autolink_bare_urls(html_text: str) -> str:
-        url_pattern = re.compile(r"https://[^\s<>\"']+")
-
-        def replace_url(um: re.Match) -> str:
-            url = um.group(0).rstrip(".,;)")
-            display = escape(url_to_name[url]) if url in url_to_name else get_display_domain(url)
-            return f'<a href="{url}">{display}</a>'
-
-        result = []
-        last_end = 0
-        for m in link_pattern.finditer(html_text):
-            segment = html_text[last_end : m.start()]
-            result.append(url_pattern.sub(replace_url, segment))
-            result.append(m.group(0))
-            last_end = m.end()
-        segment = html_text[last_end:]
-        result.append(url_pattern.sub(replace_url, segment))
-        return "".join(result)
-
-    html = autolink_bare_urls(html)
-    return html
+    return _map_plain_text(
+        html, lambda segment: _BARE_URL_RE.sub(lambda m: _link_bare_url(m, url_to_name), segment)
+    )
 
 
 def parse_frontmatter(text: str) -> tuple[dict, str]:
@@ -1323,7 +1406,6 @@ def load_items() -> tuple[list[dict], dict[str, int]]:
                 "slug": slug,
                 "filename": name,
                 "title": title,
-                "display_title": make_display_title(title),
                 "added": added_dt,
                 "added_str": added_dt.date().isoformat(),
                 "tags": tags,
@@ -1411,7 +1493,6 @@ def load_knowledge_items() -> list[dict]:
                 "slug": slug,
                 "filename": name,
                 "title": title,
-                "display_title": make_display_title(title),
                 "added": added_dt,
                 "added_str": added_dt.date().isoformat(),
                 "tags": tags,
@@ -1687,10 +1768,9 @@ def render_card(item: dict) -> str:
     # Prefer themes (canonical vocabulary) for badges; fall back to tags for
     # legacy items that pre-date the themes migration.
     display_slugs = item_themes(item) or item["tags"]
-    tags_html = "".join(
-        f'<a class="tag" href="/Research/themes/{escape(t)}.html">{escape(t)}</a>'
-        for t in display_slugs
-    )
+    # Spans, not anchors: the whole card is already an <a>, and HTML forbids an <a> inside
+    # an <a>. Browsers respond by splitting the card into separate pieces.
+    tags_html = "".join(f'<span class="tag">{escape(t)}</span>' for t in display_slugs)
     excerpt = item["question_excerpt"]
     if len(item["question"]) > 200:
         excerpt = excerpt.rstrip() + "…"
@@ -1703,11 +1783,11 @@ def render_card(item: dict) -> str:
     href = _item_url(item)
     return (
         f'<a class="card" href="{href}"'
-        f' data-title="{escape(item.get("title", item["display_title"]).lower())}"'
+        f' data-title="{escape(item["title"].lower())}"'
         f' data-question="{escape(item["question_excerpt"].lower())}"'
         f' data-tags="{escape(",".join(display_slugs))}"'
         f"{superseded_attr}>\n"
-        f'  <div class="card-title">{escape(item["display_title"])}{synthesis_badge}</div>\n'
+        f'  <div class="card-title">{escape(item["title"])}{synthesis_badge}</div>\n'
         f'  <div class="card-meta">{item["added_str"]}</div>\n'
         f'  <div class="card-tags">{tags_html}</div>\n'
         f'  <div class="card-excerpt">{escape(excerpt)}</div>\n'
@@ -1897,7 +1977,7 @@ def build_landing(items: list[dict], threads: list[dict]) -> str:
     tag_pills = ""
     for tag, _ in all_tags.most_common(20):
         tag_pills += (
-            f'<a class="tag-pill-link tag" href="/Research/tags/{escape(tag)}.html">'
+            f'<a class="tag-pill-link tag" href="/Research/tags/{quote(page_file(tag))}">'
             f"{escape(tag)}</a>"
         )
 
@@ -2091,11 +2171,16 @@ def build_research_master_page() -> str:
         md_text,
     )
 
-    # Convert deprecated <a name="..."> anchors to HTML5 <a id="..."> form.
-    md_text = md_text.replace('<a name="', '<a id="')
+    # The rest of the file is item text, so only these anchors come through as HTML, each once.
+    seen: set[str] = set()
 
-    md = MarkdownIt().enable("table").enable("strikethrough")
-    body_html = md.render(md_text)
+    def restore_anchor(m: re.Match) -> str:
+        if m[1] in seen:
+            return m[0]
+        seen.add(m[1])
+        return f'<p><a id="{m[1]}"></a></p>'
+
+    body_html = _ANCHOR_RE.sub(restore_anchor, _item_markdown().render(md_text))
     return (
         html_head(
             "Research Master — Research",
@@ -2153,13 +2238,15 @@ def _render_claim(text: str) -> str:
     def _link_repl(m: re.Match) -> str:
         title = m.group(1)
         url = m.group(2)
-        return f'<a href="{url.replace(chr(34), "&quot;")}">{escape(title)}</a>'
+        if not _is_valid_url(url):
+            return escape(m.group(0))
+        return f'<a href="{escape(url)}">{escape(title)}</a>'
 
     # First escape HTML entities in the plain text portions, then apply links
     # We do this by splitting on link patterns, escaping non-link parts
     parts = []
     last = 0
-    for m in re.finditer(r"\[([^\]]+)\]\((https?://(?:[^()]+|\([^()]*\))*)\)", text):
+    for m in re.finditer(r"\[([^\]]+)\]\((https?://(?:[^()]|\([^()]*\))*)\)", text):
         parts.append(escape(text[last : m.start()]))
         parts.append(_link_repl(m))
         last = m.end()
@@ -2325,9 +2412,11 @@ def _render_source_links(sources: list[str], url_to_label: dict[str, str] | None
         if not label:
             # Fallback: derive org name from registrable domain
             label = _extract_citation_label("", url)
-        safe_url = url.replace('"', "&quot;")
+        if not _is_valid_url(url):
+            links.append(f'<span title="{escape(url)}">{escape(label)}</span>')
+            continue
         links.append(
-            f'<a class="claim-source-link" href="{safe_url}"'
+            f'<a class="claim-source-link" href="{escape(url)}"'
             f' target="_blank" rel="noopener" title="{escape(url)}">{escape(label)}</a>'
         )
     return f'<span class="claim-sources">{"".join(links)}</span>'
@@ -2516,17 +2605,16 @@ def build_item_page(
     slug_to_item: dict[str, dict] | None = None,
 ) -> str:
     """Generate docs/research/<slug>.html."""
-    md = MarkdownIt().enable("table").enable("strikethrough")
+    md = _item_markdown()
 
-    display_title = item["display_title"]
-    full_title = item["title"]
+    title = item["title"]
     wiki_slug = item["slug"]
 
     tags_html = "".join(
-        f'<a class="tag" href="/Research/themes/{escape(t)}.html">{escape(t)}</a> '
+        f'<a class="tag" href="/Research/themes/{quote(page_file(t))}">{escape(t)}</a> '
         for t in item_themes(item)
     ) or "".join(
-        f'<a class="tag" href="/Research/tags/{escape(t)}.html">{escape(t)}</a> '
+        f'<a class="tag" href="/Research/tags/{quote(page_file(t))}">{escape(t)}</a> '
         for t in item["tags"]
     )
 
@@ -2595,11 +2683,6 @@ def build_item_page(
                 f"{escape(superseded_by)}. Findings may be out of date.</div>\n"
             )
 
-    # Subtitle line shown when display_title has been shortened
-    subtitle_html = ""
-    if display_title != full_title:
-        subtitle_html = f'<p class="full-title-subtitle">{escape(full_title)}</p>\n'
-
     # Prev / Next
     prev_html = ""
     next_html = ""
@@ -2608,7 +2691,7 @@ def build_item_page(
             f'<div class="item-nav-prev">'
             f'<span class="item-nav-label">← newer</span>'
             f'<a href="{_item_url(prev_item)}">'
-            f"{escape(prev_item['display_title'])}</a>"
+            f"{escape(prev_item['title'])}</a>"
             f"</div>"
         )
     if next_item:
@@ -2616,22 +2699,20 @@ def build_item_page(
             f'<div class="item-nav-next">'
             f'<span class="item-nav-label">older →</span>'
             f'<a href="{_item_url(next_item)}">'
-            f"{escape(next_item['display_title'])}</a>"
+            f"{escape(next_item['title'])}</a>"
             f"</div>"
         )
 
     return (
-        html_head(f"{escape(display_title)} — Research", extra_head=_MINI_GRAPH_CSS)
+        html_head(f"{escape(title)} — Research", extra_head=_MINI_GRAPH_CSS)
         + html_nav()
         + f"""\
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>{escape(display_title)}</span>
   </div>
-  <h1 class="item-title">{ICON_NOTE_H1}{escape(display_title)}</h1>
-  {subtitle_html}  <div class="meta-bar">
+  <h1 class="item-title">{ICON_NOTE_H1}{escape(title)}</h1>
+  <div class="meta-bar">
     <span>{item["added_str"]}</span>
     <span class="meta-sep">·</span>
     {tags_html}
@@ -2688,7 +2769,7 @@ def build_tags_index(tags_map: dict[str, list[dict]]) -> str:
     sorted_tags = sorted(tags_map.keys())
     rows = "".join(
         f'<li data-tag="{escape(t)}">'
-        f'<a class="tag" href="/Research/tags/{escape(t)}.html">{escape(t)}</a>'
+        f'<a class="tag" href="/Research/tags/{quote(page_file(t))}">{escape(t)}</a>'
         f' <span class="tag-count">({len(tags_map[t])})</span></li>\n'
         for t in sorted_tags
     )
@@ -2757,7 +2838,7 @@ def build_themes_index(themes_map: dict[str, list[dict]]) -> str:
     sorted_themes = sorted(themes_map.keys())
     rows = "".join(
         f'<li data-tag="{escape(t)}">'
-        f'<a class="tag" href="/Research/themes/{escape(t)}.html">{escape(t)}</a>'
+        f'<a class="tag" href="/Research/themes/{quote(page_file(t))}">{escape(t)}</a>'
         f' <span class="tag-count">({len(themes_map[t])})</span></li>\n'
         for t in sorted_themes
     )
@@ -2881,14 +2962,13 @@ def build_synthesis_candidates_page(items: list[dict]) -> str:
     cluster_html = ""
     for cl in clusters:
         themes_html = "".join(
-            f'<a class="tag" href="/Research/themes/{escape(t)}.html">{escape(t)}</a>'
+            f'<a class="tag" href="/Research/themes/{quote(page_file(t))}">{escape(t)}</a>'
             for t in cl["shared_themes"]
         )
         n = len(cl["items"])
         conf_str = f"{cl['avg_confidence']:.1f}"
         item_links = "".join(
-            f'<li><a href="{_item_url(it)}">{escape(it["display_title"])}</a></li>'
-            for it in cl["items"]
+            f'<li><a href="{_item_url(it)}">{escape(it["title"])}</a></li>' for it in cl["items"]
         )
         cluster_html += f"""\
 <div class="thread-card" style="margin-bottom:1.5rem">
@@ -2984,7 +3064,7 @@ def build_thread_page(thread: dict) -> str:
     tag_cluster_html = ""
     if thread["tag_cluster"]:
         pills = "".join(
-            f'<a class="tag-pill-link tag" href="/Research/tags/{escape(t)}.html">{escape(t)}</a>'
+            f'<a class="tag-pill-link tag" href="/Research/tags/{quote(page_file(t))}">{escape(t)}</a>'
             for t in thread["tag_cluster"]
         )
         tag_cluster_html = f'<div class="featured-pills" style="margin-bottom:1.5rem">{pills}</div>'
@@ -3055,9 +3135,9 @@ def build_search_index(
     return build_vector_search_index(enriched_items, metadata, slug_to_threads)
 
 
-def copy_search_assets() -> None:
-    """Copy bundled vector-search runtime assets into docs/assets."""
-    ASSETS_DIR.mkdir(exist_ok=True)
+def copy_search_assets(assets_dir: Path) -> None:
+    """Copy bundled vector-search runtime assets into *assets_dir*."""
+    assets_dir.mkdir(parents=True, exist_ok=True)
     required = ("search-runtime.js", "search-worker.js")
     missing = [name for name in required if not (SEARCH_ASSETS_SOURCE_DIR / name).exists()]
     if missing:
@@ -3067,7 +3147,7 @@ def copy_search_assets() -> None:
             "Run `npm run build:search-assets` first."
         )
     for name in required:
-        shutil.copy2(SEARCH_ASSETS_SOURCE_DIR / name, ASSETS_DIR / name)
+        shutil.copy2(SEARCH_ASSETS_SOURCE_DIR / name, assets_dir / name)
 
 
 def build_threads_index_json(threads: list[dict]) -> str:
@@ -3088,7 +3168,7 @@ def build_threads_index_json(threads: list[dict]) -> str:
         }
         for t in threads
     ]
-    return json.dumps(data, ensure_ascii=False, indent=2)
+    return json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2)
 
 
 def build_graph_json(
@@ -3237,7 +3317,7 @@ def build_graph_json(
     errors = _validate_graph(graph)
     if errors:
         raise ValueError("Graph validation failed:\n" + "\n".join(f"  {e}" for e in errors))
-    return json.dumps(graph, ensure_ascii=False, indent=2)
+    return json.dumps(graph, ensure_ascii=False, allow_nan=False, indent=2)
 
 
 _GRAPH_RELATION_META: tuple[tuple[str, str, bool], ...] = (
@@ -3287,7 +3367,68 @@ def _validate_graph(graph: dict) -> list[str]:
 
 # Graph page inline JS — vanilla force-directed layout, no external library.
 # Uses plain string (not f-string) to avoid escaping curly braces.
-_GRAPH_JS = """(function () {
+# Where names go on both graphs, and how they are drawn (W-0098).
+_GRAPH_NAMES_JS = """\
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+"""
+
+_GRAPH_JS = (
+    """\
+(function () {
+"""
+    + _GRAPH_NAMES_JS
+    + """
   var canvas = document.getElementById('graph-canvas');
   var ctx = canvas.getContext('2d');
   var panel = document.getElementById('info-panel');
@@ -3301,7 +3442,11 @@ _GRAPH_JS = """(function () {
   var ticks = 0, MAX_TICKS = 300;
   var animRunning = false;
   var searchQuery = '';
-  var filters = {cites: true, related: true, 'tag-overlap': false, 'theme-overlap': false};
+  // The buttons say which lines are drawn; the page sets how they start.
+  var filters = {};
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    filters[btn.dataset.rel] = btn.getAttribute('aria-pressed') === 'true';
+  });
   var REST = 120;
 
   function resize() {
@@ -3463,7 +3608,7 @@ _GRAPH_JS = """(function () {
     ctx.scale(transform.scale, transform.scale);
     var showLabels = transform.scale >= 0.55;
     var R = 6 / transform.scale;
-    var i, e, s, t, n, isSelected, dim, matched;
+    var i, e, s, t, n, isSelected, dim, matched, dots = [];
     var q = searchQuery.trim().toLowerCase();
     for (i = 0; i < edges.length; i++) {
       e = edges[i];
@@ -3492,14 +3637,20 @@ _GRAPH_JS = """(function () {
       ctx.globalAlpha = dim ? 0.15 : 1.0;
       ctx.fill();
       ctx.globalAlpha = 1.0;
-      if (showLabels && !dim) {
-        ctx.fillStyle = matched ? '#f59e0b' : (isSelected ? '#f59e0b' : '#64748b');
-        ctx.font = (10 / transform.scale) + 'px sans-serif';
-        var label = n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 24);
-        ctx.fillText(label, n.x + R + 2, n.y + 3 / transform.scale);
-      }
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: (isSelected || matched ? R * 1.6 : R) * transform.scale,
+        first: isSelected || matched,
+        colour: isSelected || matched ? '#f59e0b' : '#94a3b8',
+        name: dim ? '' : n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 24)
+      });
     }
     ctx.restore();
+    // While the dots are still moving, names would only flicker.
+    if (!showLabels || animRunning) return;
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, canvas.width / dpr, canvas.height / dpr);
   }
 
   function startAnim() {
@@ -3514,8 +3665,8 @@ _GRAPH_JS = """(function () {
       draw();
       requestAnimationFrame(animStep);
     } else {
-      draw();
       animRunning = false;
+      draw();
     }
   }
 
@@ -3698,7 +3849,7 @@ _GRAPH_JS = """(function () {
     btn.addEventListener('click', function() {
       var rel = btn.dataset.rel;
       filters[rel] = !filters[rel];
-      btn.classList.toggle('off', !filters[rel]);
+      btn.setAttribute('aria-pressed', String(filters[rel]));
       redraw();
     });
   });
@@ -3728,6 +3879,7 @@ _GRAPH_JS = """(function () {
     });
 })();
 """
+)
 
 
 # ---------------------------------------------------------------------------
@@ -3755,8 +3907,47 @@ _MINI_GRAPH_CSS = """\
 </style>
 """
 
-_MINI_GRAPH_JS = """\
+# Which items the item-page graph shows. A plain function, so tests can run it without a browser.
+_MINI_GRAPH_CHOICE_JS = """\
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+"""
+
+_MINI_GRAPH_JS = (
+    """\
 (function () {
+"""
+    + _GRAPH_NAMES_JS
+    + _MINI_GRAPH_CHOICE_JS
+    + """
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -3789,24 +3980,8 @@ _MINI_GRAPH_JS = """\
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -3820,17 +3995,14 @@ _MINI_GRAPH_JS = """\
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -3889,6 +4061,7 @@ _MINI_GRAPH_JS = """\
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -3896,12 +4069,18 @@ _MINI_GRAPH_JS = """\
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {
@@ -4059,6 +4238,7 @@ _MINI_GRAPH_JS = """\
     });
 })();
 """
+)
 
 
 def build_graph_page() -> str:
@@ -4084,7 +4264,8 @@ def build_graph_page() -> str:
           color: var(--text); font-family: inherit; font-size: var(--text-xs);
           cursor: pointer; transition: opacity 0.15s; }
         .filter-btn:hover { border-color: var(--text-muted); }
-        .filter-btn.off { opacity: 0.3; }
+        .filter-btn[aria-pressed="false"] { color: var(--text-muted); border-style: dashed; }
+        .filter-btn[aria-pressed="false"] .fdot { opacity: 0.3; }
         .filter-btn .fdot { width: 8px; height: 8px; border-radius: 50%;
           display: inline-block; flex-shrink: 0; }
         .fcount { color: var(--text-muted); }
@@ -4112,7 +4293,7 @@ def build_graph_page() -> str:
         .panel-rel { font-weight: 600; }
         .panel-rel-cites { color: #2dd4bf; }
         .panel-rel-related { color: #a78bfa; }
-        .panel-rel-tag-overlap { color: #64748b; }
+        .panel-rel-tag-overlap { color: #94a3b8; }
         .panel-rel-theme-overlap { color: #f59e0b; }
         #graph-stats { font-size: var(--text-xs); color: var(--text-muted); }
         #graph-canvas { touch-action: none; }
@@ -4126,10 +4307,11 @@ def build_graph_page() -> str:
         """)
 
     buttons: list[str] = []
-    for rel, color, _default in _GRAPH_RELATION_META:
+    for rel, color, is_on in _GRAPH_RELATION_META:
         slug = rel.replace("-overlap", "")
         buttons.append(
-            f'<button class="filter-btn" id="filter-{slug}" data-rel="{rel}">'
+            f'<button class="filter-btn" id="filter-{slug}" data-rel="{rel}"'
+            f' aria-pressed="{str(is_on).lower()}">'
             f'<span class="fdot" style="background:{color}"></span>'
             f'{rel} <span class="fcount">…</span></button>'
         )
@@ -4185,7 +4367,8 @@ def build_item_graph_section(slug: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def main() -> None:
+def generate_site(docs_dir: Path) -> None:
+    """Write every generated site file under *docs_dir*, without checking any of them."""
     print("Loading research items…")
     items, excl_stats = load_items()
     print(f"  {len(items)} items loaded")
@@ -4235,50 +4418,45 @@ def main() -> None:
     # Merged list used for tag pages and all-items (research + knowledge)
     all_items = items + knowledge_items
 
-    # Ensure owned output directories are clean (removes stale pages)
-    DOCS_DIR.mkdir(exist_ok=True)
-    GRAPH_DATA_DIR.mkdir(exist_ok=True)
-    for owned_dir in (RESEARCH_DIR, KNOWLEDGE_DOCS_DIR, TAGS_DIR, THEMES_DIR, THREADS_DIR):
-        if owned_dir.exists():
-            shutil.rmtree(owned_dir)
-        owned_dir.mkdir()
-    copy_search_assets()
+    for name in ("data", *OWNED_DIRS):
+        (docs_dir / name).mkdir(parents=True)
+    copy_search_assets(docs_dir / "assets")
 
     # Graph artifact — serialized after singleton-tag filter and slug_to_item are ready
     print("Building graph.json…")
-    (GRAPH_DATA_DIR / "graph.json").write_text(
+    (docs_dir / "data" / "graph.json").write_text(
         build_graph_json(all_items, links, slug_to_item), encoding="utf-8"
     )
 
     print("Building graph.html…")
-    (DOCS_DIR / "graph.html").write_text(build_graph_page(), encoding="utf-8")
+    (docs_dir / "graph.html").write_text(build_graph_page(), encoding="utf-8")
 
     pages_written = 0
 
     # 1. index.html (landing) — research items only (synthesis shown separately)
     print("Building index.html…")
-    (DOCS_DIR / "index.html").write_text(build_landing(items, threads), encoding="utf-8")
+    (docs_dir / "index.html").write_text(build_landing(items, threads), encoding="utf-8")
     pages_written += 1
 
     # 2. browse.html (filterable grid) — research items only
     print("Building browse.html…")
-    (DOCS_DIR / "browse.html").write_text(build_browse(items), encoding="utf-8")
+    (docs_dir / "browse.html").write_text(build_browse(items), encoding="utf-8")
     pages_written += 1
 
     # 3. all-items.html (complete list, newest first) — research + knowledge
     print("Building all-items.html…")
-    (DOCS_DIR / "all-items.html").write_text(build_all_items_page(all_items), encoding="utf-8")
+    (docs_dir / "all-items.html").write_text(build_all_items_page(all_items), encoding="utf-8")
     pages_written += 1
 
     # 4. backlog.html
     print("Building backlog.html…")
     backlog_items = load_backlog_items()
-    (DOCS_DIR / "backlog.html").write_text(build_backlog_page(backlog_items), encoding="utf-8")
+    (docs_dir / "backlog.html").write_text(build_backlog_page(backlog_items), encoding="utf-8")
     pages_written += 1
 
     # 5. research-master.html
     print("Building research-master.html…")
-    (DOCS_DIR / "research-master.html").write_text(build_research_master_page(), encoding="utf-8")
+    (docs_dir / "research-master.html").write_text(build_research_master_page(), encoding="utf-8")
     pages_written += 1
 
     # 6. Individual research item pages
@@ -4289,12 +4467,12 @@ def main() -> None:
         related = links.get(item["slug"], [])
         meta_claims = metadata.get("items", {}).get(item["slug"], {}).get("key_claims", [])
         html = build_item_page(item, prev_item, next_item, related, meta_claims, slug_to_item)
-        (RESEARCH_DIR / f"{item['slug']}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "research" / f"{item['slug']}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 7. Knowledge (synthesis) item pages + index
     print(f"Building knowledge index + {len(knowledge_items)} synthesis item pages…")
-    (KNOWLEDGE_DOCS_DIR / "index.html").write_text(
+    (docs_dir / "knowledge" / "index.html").write_text(
         build_knowledge_index_page(knowledge_items), encoding="utf-8"
     )
     pages_written += 1
@@ -4302,7 +4480,7 @@ def main() -> None:
         prev_item = knowledge_items[i - 1] if i > 0 else None
         next_item = knowledge_items[i + 1] if i < len(knowledge_items) - 1 else None
         html = build_item_page(item, prev_item, next_item, None, None, slug_to_item)
-        (KNOWLEDGE_DOCS_DIR / f"{item['slug']}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "knowledge" / f"{item['slug']}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 8. Tag pages — include both research and knowledge items
@@ -4311,11 +4489,11 @@ def main() -> None:
         for tag in item["tags"]:
             tags_map.setdefault(tag, []).append(item)
     print(f"Building tags index + {len(tags_map)} tag pages…")
-    (TAGS_DIR / "index.html").write_text(build_tags_index(tags_map), encoding="utf-8")
+    (docs_dir / "tags" / "index.html").write_text(build_tags_index(tags_map), encoding="utf-8")
     pages_written += 1
     for tag, tag_items in tags_map.items():
         html = build_tag_page(tag, tag_items)
-        (TAGS_DIR / f"{tag}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "tags" / page_file(tag)).write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 8b. Theme pages — canonical vocabulary (themes: field)
@@ -4324,55 +4502,57 @@ def main() -> None:
         for theme in item_themes(item):
             themes_map.setdefault(theme, []).append(item)
     print(f"Building themes index + {len(themes_map)} theme pages…")
-    (THEMES_DIR / "index.html").write_text(build_themes_index(themes_map), encoding="utf-8")
+    (docs_dir / "themes" / "index.html").write_text(
+        build_themes_index(themes_map), encoding="utf-8"
+    )
     pages_written += 1
     for theme, theme_items in themes_map.items():
         html = build_theme_page(theme, theme_items)
-        (THEMES_DIR / f"{theme}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "themes" / page_file(theme)).write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 9. Thread pages
     print(f"Building threads.html + {len(threads)} thread pages…")
-    (DOCS_DIR / "threads.html").write_text(build_threads_listing(threads), encoding="utf-8")
+    (docs_dir / "threads.html").write_text(build_threads_listing(threads), encoding="utf-8")
     pages_written += 1
     for thread in threads:
         html = build_thread_page(thread)
-        (THREADS_DIR / f"{thread['slug']}.html").write_text(html, encoding="utf-8")
+        (docs_dir / "threads" / f"{thread['slug']}.html").write_text(html, encoding="utf-8")
         pages_written += 1
 
     # 10. search.html
     print("Building search.html…")
-    (DOCS_DIR / "search.html").write_text(build_search_page(), encoding="utf-8")
+    (docs_dir / "search.html").write_text(build_search_page(), encoding="utf-8")
     pages_written += 1
 
     # 10b. synthesis-candidates.html — items grouped by shared themes (≥2)
     print("Building synthesis-candidates.html…")
-    (DOCS_DIR / "synthesis-candidates.html").write_text(
+    (docs_dir / "synthesis-candidates.html").write_text(
         build_synthesis_candidates_page(items), encoding="utf-8"
     )
     pages_written += 1
 
     # 11. search-index.json — includes both research and knowledge items
     print("Building search-index.json…")
-    (DOCS_DIR / "search-index.json").write_text(
+    (docs_dir / "search-index.json").write_text(
         build_search_index(all_items, metadata, slug_to_threads), encoding="utf-8"
     )
 
     # 12. threads-index.json
     print("Building threads-index.json…")
-    (DOCS_DIR / "threads-index.json").write_text(
+    (docs_dir / "threads-index.json").write_text(
         build_threads_index_json(threads), encoding="utf-8"
     )
 
     # 13. .nojekyll
-    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     unique_tags = len({t for item in all_items for t in item["tags"]})
     n_with_claims = sum(
         1 for item in items if metadata.get("items", {}).get(item["slug"], {}).get("key_claims")
     )
 
-    print("\nBuild complete.")
+    print("\nGenerated.")
     print(f"  {len(items)} research items processed")
     print(f"  {len(knowledge_items)} synthesis items processed")
     print(f"  {excl_stats['meta_infra']} items excluded (meta/infra)")
@@ -4385,6 +4565,45 @@ def main() -> None:
     print(f"  {total_edges} edges loaded")
     print(f"  {n_shared} shared-source relationships added")
     print(f"  {n_with_claims} items with key claims")
+
+
+def publish_site(staging_dir: Path, docs_dir: Path) -> None:
+    """Swap a checked build into place as *docs_dir*.
+
+    Files the builder does not own (the vocabularies) are carried over. The swap is two
+    renames, so a failure at any point leaves the old site whole. *staging_dir* must be on
+    the same disk as *docs_dir*.
+    """
+    for path in docs_dir.rglob("*"):
+        name = path.relative_to(docs_dir)
+        kept = staging_dir / name
+        if path.is_file() and name.parts[0] not in OWNED_DIRS and not kept.exists():
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, kept)
+    previous_dir = staging_dir.with_name("previous")
+    docs_dir.rename(previous_dir)
+    try:
+        staging_dir.rename(docs_dir)
+    except BaseException:
+        previous_dir.rename(docs_dir)
+        raise
+
+
+def main() -> None:
+    """Build the site, check every file, and publish to docs/ only when all are valid.
+
+    Exits with an error, and leaves docs/ as it was, when any file is invalid.
+    """
+    with tempfile.TemporaryDirectory(dir=DOCS_DIR.parent, prefix=".site-build-") as tmp:
+        staging_dir = Path(tmp) / "docs"
+        generate_site(staging_dir)
+        print("Checking every generated file…")
+        try:
+            validate_output(staging_dir)
+        except InvalidOutputError as exc:
+            sys.exit(f"ERROR: nothing published. {exc}")
+        publish_site(staging_dir, DOCS_DIR)
+    print(f"\nBuild complete: all files valid, published to {DOCS_DIR}.")
 
 
 if __name__ == "__main__":

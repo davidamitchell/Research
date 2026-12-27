@@ -5,9 +5,13 @@ on:
   push:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - Makefile
+      - package-lock.json
   pull_request:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - Makefile
+      - package-lock.json
 
 jobs:
   copilot-setup-steps:
@@ -42,5 +46,19 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Java (HTML checker)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
       - name: Install dependencies
         run: make dev-install
+
+      - name: Verify the output checker runs
+        run: python -m pytest tests/test_validate_output.py -q

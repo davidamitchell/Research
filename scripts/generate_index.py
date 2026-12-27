@@ -38,8 +38,7 @@ def build_vector_search_index(
             {
                 "id": slug,
                 "slug": slug,
-                "title": item["display_title"],
-                "full_title": item["title"],
+                "title": item["title"],
                 "tags": item["tags"],
                 "added": item["added_str"],
                 "question_excerpt": item["question_excerpt"],
@@ -66,4 +65,4 @@ def build_vector_search_index(
         "items": records,
         "vectors": vector_rows,
     }
-    return json.dumps(payload, ensure_ascii=False, indent=2)
+    return json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2)

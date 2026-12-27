@@ -6,12 +6,8 @@ async function countVisibleGraphPixels(page) {
     if (!ctx) return 0;
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let colored = 0;
-    for (let i = 0; i < data.length; i += 4) {
-      const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
-      if (!(r === 10 && g === 15 && b === 24)) colored += 1;
-    }
+    // The background is CSS, so a pixel nothing was drawn on is transparent.
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) colored += 1;
     return colored;
   });
 }
@@ -28,6 +24,24 @@ test('graph stays visible after simulation settles', async ({ page }) => {
 
   expect(earlyPixels).toBeGreaterThan(200);
   expect(settledPixels).toBeGreaterThan(200);
+});
+
+test('graph filter buttons look on exactly when their lines are drawn', async ({ page }) => {
+  await page.goto('/Research/graph.html');
+  await expect(page.locator('#graph-stats')).toContainText('nodes', { timeout: 30_000 });
+  for (const [rel, startsOn] of [['cites', true], ['theme-overlap', false]]) {
+    const button = page.locator(`.filter-btn[data-rel="${rel}"]`);
+    // Wait for the dots to settle, so that only the lines can change the picture.
+    await page.waitForTimeout(8000);
+    const pixels = () => countVisibleGraphPixels(page);
+    const look = (on) => expect(button).toHaveCSS('border-top-style', on ? 'solid' : 'dashed');
+    await look(startsOn);
+    const before = await pixels();
+    await button.click();
+    await look(!startsOn);
+    const after = await pixels();
+    expect(startsOn ? before - after : after - before).toBeGreaterThan(200);
+  }
 });
 
 test('search behavior is consistent between landing and search pages', async ({ page }) => {

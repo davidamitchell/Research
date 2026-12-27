@@ -83,7 +83,7 @@ class SearchController {
 
     const scored = this.items
       .map((item, index) => {
-        const searchBlob = `${item.full_title || item.title || ''} ${item.question_excerpt || ''} ${String(item.tags || []).replaceAll(',', ' ')}`;
+        const searchBlob = `${item.title || ''} ${item.question_excerpt || ''} ${String(item.tags || []).replaceAll(',', ' ')}`;
         return { item, score: scoreSearchMatch(query, searchBlob), index };
       })
       .filter((entry) => entry.score > 0)

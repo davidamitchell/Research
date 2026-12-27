@@ -29,8 +29,16 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Set up Java (HTML checker)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        run: |
+          pip install -e ".[dev]"
+          npm ci
 
       - name: Lint (ruff check)
         run: python -m ruff check .
@@ -43,3 +51,47 @@ jobs:
           YOUTUBE_DATA_API: ${{ secrets.YOUTUBE_DATA_API }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: python -m pytest tests/ -q
+
+  build-site:
+    name: Build and Check Site
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: "pip"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Java (HTML checker)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Install dependencies
+        run: |
+          pip install -e ".[dev]"
+          npm ci
+
+      # The same steps as build_site.yml, without committing the result. The last one
+      # fails when any generated file is invalid (ADR-0020).
+      - name: Build search runtime assets
+        run: npm run build:search-assets
+
+      - name: Extract metadata
+        run: python scripts/extract_metadata.py
+
+      - name: Build and check the site
+        run: python scripts/build_site.py
