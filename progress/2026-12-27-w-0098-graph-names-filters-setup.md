@@ -4,6 +4,7 @@
 - W-0098: names on both graphs are placed so that none covers another, each on its own patch of background. The item-page graph shows cited and related items, or the closest by theme when there are none, up to what fits. Measured in Chromium on 18 item pages and the graph page, at 390 and 1280 pixels wide: no name below 7.4 to 1.
 - W-0099: each filter button carries its own state, and the script reads it from there, so the two cannot disagree at the start.
 - W-0100: `make dev-install` runs `npm ci`. The Copilot setup and the dev container provide Node and Java. The setup workflow runs the checker's tests.
+- The independent review found the code sound, one description of the item-page graph wrong, and tests missing. Corrected. Writing the browser test showed that the older "graph stays visible" test counted empty pixels, so it could never fail. That is fixed too.
 - W-0097 corrected: it had claimed all grey text passed.
 
 ## Mini-Retro

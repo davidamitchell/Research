@@ -7,7 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
-- Names on both graphs are readable: none covers another, and none has lines behind it. The graph on an item page now shows the items it cites or is related to, not every item that shares a theme.
+- Names on both graphs are readable: none covers another, and none has lines behind it. The graph on an item page now shows the items it cites or is related to, or the closest by theme or tag when it has none, up to as many as fit. It used to show every item that shares a theme.
 - The graph page's tag-overlap and theme-overlap filter buttons look off when the page opens, as their lines are.
 - `make dev-install` also installs the npm packages, which include the HTML checker the tests need. The Copilot agent's setup and the dev container now provide Node and Java.
 - Titles are shown in full on every page and in search results. They used to be cut at the first colon or at 80 characters. An item page shows its title once, and the search index no longer has a separate `full_title`.

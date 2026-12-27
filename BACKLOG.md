@@ -2072,7 +2072,7 @@ updated: 2026-12-27
 
 ### Outcome
 
-On both graphs, the small one on item pages and the full graph page, every name drawn has a contrast of at least 4.5 to 1 against what is behind it, and no name overlaps another name. A name covers dots only when it is the page's own item, or one the reader selected or searched for. The small graph shows the items this item cites or is related to, and says how many it is showing.
+On both graphs, the small one on item pages and the full graph page, every name drawn has a contrast of at least 4.5 to 1 against what is behind it, and no name overlaps another name. A name covers dots only when it is the page's own item, or one the reader selected or searched for. The small graph shows the items this item cites or is related to, or the closest by theme or tag when it has none, up to as many as fit, and says how many it is showing.
 
 ### Context
 
@@ -2103,13 +2103,13 @@ Requested by the owner on 2026-12-27, for the open PR #711. The script starts wi
 ### Notes
 
 - 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0100.
-- 2026-12-27: Checked in a browser: both overlap filters look off when the page opens, and change on the first tap. Browser test added to `tests/ui`, which no workflow runs yet (W-0092).
+- 2026-12-27: Checked in a browser: both overlap filters look off when the page opens, and change on the first tap. The browser test for it was run by hand, and it fails when the lines ignore the buttons. It was added to `tests/ui`, which no workflow runs yet (W-0092).
 
 ---
 
 ## W-0100
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -2124,3 +2124,4 @@ Requested by the owner on 2026-12-27, for the open PR #711, which added the chec
 ### Notes
 
 - 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0099.
+- 2026-12-27: The setup workflow ran on PR #711: `npm ci` installed the checker and all 14 of its tests ran and passed. `research-loop.yml` now sets up Node before `make dev-install`. The dev container change was not built.

@@ -1734,6 +1734,36 @@ def test_graph_names_never_cover_a_dot_or_another_name() -> None:
 
 
 @needs_node
+def test_every_graph_name_is_drawn_on_its_own_patch_of_background() -> None:
+    """Without the patch, lines run behind the text. The context records each call."""
+    recorder = """(function () {
+      var calls = [], ctx = {save() {}, restore() {}, scale() {}, measureText: () => ({width: 50}),
+        fillRect(x, y, w, h) { calls.push(['patch', ctx.fillStyle, x, y, w, h]); },
+        fillText(text, x, y) { calls.push(['text', ctx.fillStyle, x, y, text]); }};
+      drawNames(ctx, 1, [{x: 100, y: 50, r: 7, name: 'n', colour: '#94a3b8'}], 300, 200);
+      return calls;
+    })()"""
+    patch, text = _run_layout_js(recorder)
+    assert patch[:2] == ["patch", "#0a0f18"]
+    assert text[:2] == ["text", "#94a3b8"]
+    _, _, x, y, width, height = patch
+    assert x <= text[2] and text[2] + 50 <= x + width
+    assert y < text[3] < y + height
+
+
+@pytest.mark.parametrize("script", [_GRAPH_JS, _MINI_GRAPH_JS])
+def test_both_graphs_draw_their_names_through_the_shared_code(script: str) -> None:
+    """Defined once and called once, with no other text drawn on the canvas."""
+    assert script.count("drawNames(") == 2
+    assert script.count("fillText(") == 1
+    assert "first: " in script
+
+
+def test_item_graph_says_what_it_shows() -> None:
+    assert "countEl.textContent = choice.text" in _MINI_GRAPH_JS
+
+
+@needs_node
 def test_name_of_a_selected_dot_is_shown_even_in_a_crowd() -> None:
     crowd = [
         {"x": 10 * x, "y": 10 * y, "r": 7, "textWidth": 0} for x in range(30) for y in range(28)
