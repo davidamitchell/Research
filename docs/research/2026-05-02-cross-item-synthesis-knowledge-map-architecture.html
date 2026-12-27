@@ -3,7 +3,7 @@
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>What technical architecture best supports cross-item synthesis, knowledge… — Research</title>
+          <title>What technical architecture best supports cross-item synthesis, knowledge mapping, and active insight generation for a file-based research corpus of ~200 items managed by Artificial Intelligence (AI) agents? — Research</title>
           <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -680,11 +669,8 @@ main {
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>What technical architecture best supports cross-item synthesis, knowledge…</span>
   </div>
-  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>What technical architecture best supports cross-item synthesis, knowledge…</h1>
-  <p class="full-title-subtitle">What technical architecture best supports cross-item synthesis, knowledge mapping, and active insight generation for a file-based research corpus of ~200 items managed by Artificial Intelligence (AI) agents?</p>
+  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>What technical architecture best supports cross-item synthesis, knowledge mapping, and active insight generation for a file-based research corpus of ~200 items managed by Artificial Intelligence (AI) agents?</h1>
   <div class="meta-bar">
     <span>2026-05-02</span>
     <span class="meta-sep">·</span>
@@ -729,8 +715,8 @@ main {
 </ol>
 <h3>Assumptions</h3>
 <ul>
-<li>[assumption] The corpus will remain modest enough through the next implementation phase that graph JSON generation, per-item summary refresh, and static D3 layout computation all fit comfortably inside a normal GitHub Actions run. Justification: the existing site-build workflow already regenerates derived artifacts on <code>push</code>, and D3 explicitly supports offline computation of static layouts. [source: <a href="https://github.com/davidamitchell/Research/blob/main/.github/workflows/build_site.yml">GitHub workflow: Build and Deploy Research Site</a> <a href="https://d3js.org/d3-force/simulation]">d3js.org</a></li>
-<li>[assumption] Existing <code>cites</code> and <code>related</code> metadata can be populated consistently enough to become useful edge types in the first graph build without adding a new annotation workflow first. Justification: recent completed items already use these fields materially, so the graph can start from them and improve over time. [source: <a href="https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-04-29-knowledge-scaffolding-context-engineering.md">Mitchell (2026) Is knowledge scaffolding an established concept within context engineering for Large Language Models and AI agents?</a> <a href="https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-01-sustainable-ai-software-development-synthesis.md]">github.com</a></li>
+<li>[assumption] The corpus will remain modest enough through the next implementation phase that graph JSON generation, per-item summary refresh, and static D3 layout computation all fit comfortably inside a normal GitHub Actions run. Justification: the existing site-build workflow already regenerates derived artifacts on <code>push</code>, and D3 explicitly supports offline computation of static layouts. [source: <a href="https://github.com/davidamitchell/Research/blob/main/.github/workflows/build_site.yml">GitHub workflow: Build and Deploy Research Site</a>; <a href="https://d3js.org/d3-force/simulation">D3 Force Simulation</a>]</li>
+<li>[assumption] Existing <code>cites</code> and <code>related</code> metadata can be populated consistently enough to become useful edge types in the first graph build without adding a new annotation workflow first. Justification: recent completed items already use these fields materially, so the graph can start from them and improve over time. [source: <a href="https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-04-29-knowledge-scaffolding-context-engineering.md">Mitchell (2026) Is knowledge scaffolding an established concept within context engineering for Large Language Models and AI agents?</a>; <a href="https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-01-sustainable-ai-software-development-synthesis.md">Mitchell (2026) What principles and governance practices enable sustainable, high-quality software development with Artificial Intelligence coding agents?</a>]</li>
 </ul>
 <h3>Analysis</h3>
 <p>The decisive design move is to separate structure generation from interpretation rather than trying to make one artifact serve both perfectly.</p>
@@ -792,8 +778,8 @@ main {
 </tbody></table></div>
 
   <div class="item-nav">
-    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-05-02-knowledge-gap-tracking-promotion-patterns-pkm.html">What structured knowledge-gap tracking and automatic backlog-promotion patterns…</a></div>
-    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-05-02-automated-claim-verification-academic-literature.html">What automated claim verification approaches against scientific literature…</a></div>
+    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-05-02-knowledge-gap-tracking-promotion-patterns-pkm.html">What structured knowledge-gap tracking and automatic backlog-promotion patterns exist in Personal Knowledge Management (PKM) and research systems, and which design is most suitable for a YAML Ain&#39;t Markup Language (YAML) frontmatter file-based corpus?</a></div>
+    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-05-02-automated-claim-verification-academic-literature.html">What automated claim verification approaches against scientific literature (arXiv) are used in research synthesis systems, and what is the minimum-viable verification workflow for an Artificial Intelligence (AI) research agent that must distinguish verified facts from inferences?</a></div>
   </div>
 </main>
 <section id="mini-graph-section">
@@ -807,6 +793,89 @@ main {
 <script>window.GRAPH_FOCAL_SLUG = "2026-05-02-cross-item-synthesis-knowledge-map-architecture";</script>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -839,24 +908,8 @@ main {
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -870,17 +923,14 @@ main {
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -939,6 +989,7 @@ main {
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -946,12 +997,18 @@ main {
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {

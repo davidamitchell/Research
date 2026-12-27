@@ -3,7 +3,7 @@
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Which software categories face declining demand versus increasing demand as… — Research</title>
+          <title>Which software categories face declining demand versus increasing demand as Artificial Intelligence (AI) coding agents make custom software generation cheap? — Research</title>
           <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -680,11 +669,8 @@ main {
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>Which software categories face declining demand versus increasing demand as…</span>
   </div>
-  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Which software categories face declining demand versus increasing demand as…</h1>
-  <p class="full-title-subtitle">Which software categories face declining demand versus increasing demand as Artificial Intelligence (AI) coding agents make custom software generation cheap?</p>
+  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Which software categories face declining demand versus increasing demand as Artificial Intelligence (AI) coding agents make custom software generation cheap?</h1>
   <div class="meta-bar">
     <span>2026-04-28</span>
     <span class="meta-sep">·</span>
@@ -715,14 +701,14 @@ main {
 <p>Custom-software demand is most likely to substitute away from narrow application-layer SaaS categories, not from coordination-bearing infrastructure categories. The most exposed products are those whose buy premium came mainly from implementation effort, such as workflow automation, internal admin tools, lightweight business-intelligence tools, and some customer-relationship or project-management workflows. The categories most likely to gain demand are those that absorb scale, governance, deployment, identity, and operational complexity costs that AI coding does not remove, including platform engineering, cloud hosting, CI/CD, observability, identity, and agent-facing interface layers. This does not mean incumbent vendors or total application spend disappear, because vendors that move up the stack into orchestration, bundled suites, proprietary data, or broader workflow packaging can preserve or expand demand even while narrow logic-only tools commoditise.</p>
 <h3>Key Findings</h3>
 <ol>
-<li><strong>Commercial software categories whose value is mostly packaged business logic or user-interface convenience face the clearest near-term demand decline, because AI-assisted internal building sharply reduces the historical buy premium for those functions.</strong> [inference] (medium confidence; source: <a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool: The Build vs Buy Shift report 2026</a> <a href="https://simonwillison.net/2025/Mar/11/using-llms-for-code">simonwillison.net</a> <a href="https://courses.cit.cornell.edu/econ352jpw/readme/coase%20nature%20of%20firm.pdf">Ronald Coase, The Nature of the Firm, Cornell-hosted PDF of the 1937 article</a></li>
-<li><strong>Current survey evidence shows that the replacement pressure is already concentrated in workflow automation, internal admin tools, business-intelligence tools, customer-relationship management adjacencies, project management, and customer-support tooling rather than evenly across all Software-as-a-Service categories.</strong> [fact] (medium confidence; source: <a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool: The Build vs Buy Shift report 2026</a></li>
-<li><strong>Concrete enterprise cases such as Klarna's internal rebuild of customer-relationship workflows suggest that firms with strong proprietary context can justify rebuilding selected applications that would previously have been bought, even if the pattern is not universal.</strong> [inference] (medium confidence; source: <a href="https://techcrunch.com/2025/03/04/klarna-ceo-doubts-that-other-companies-will-replace-salesforce-with-ai/">TechCrunch: Klarna CEO doubts that other companies will replace Salesforce with Artificial Intelligence</a> <a href="https://www.deloitte.com/nz/en/services/consulting/perspectives/ai-assisted-software-engineering.html">Deloitte New Zealand: AI-assisted software engineering</a></li>
-<li><strong>Platform engineering and Internal Developer Platform demand rises when software becomes cheaper to produce, because the scarce asset shifts from raw coding capacity to a safe, low-friction path for many humans and agents to ship software repeatedly.</strong> [inference] (high confidence; source: <a href="https://cloud.google.com/blog/products/application-modernization/new-platform-engineering-research-report">Google Cloud and Enterprise Strategy Group (ESG): new platform engineering research report</a> <a href="https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1814498/full">Frontiers in Computer Science: platform engineering and internal developer portals multivocal literature review</a> <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: Minions, Stripe&#39;s one-shot end-to-end coding agents</a></li>
-<li><strong>Cloud hosting, Continuous Integration and Continuous Delivery pipelines, and observability gain demand because higher software volume produces more release events, more environments, more telemetry, and more operational failure modes even when generating the code itself gets cheaper.</strong> [inference] (medium confidence; source: <a href="https://www.deloitte.com/nz/en/services/consulting/perspectives/ai-assisted-software-engineering.html">Deloitte New Zealand: AI-assisted software engineering</a> <a href="https://www.splunk.com/en_us/blog/learn/monitoring-ci-cd.html">Splunk: the complete guide to Continuous Integration and Continuous Delivery (CI/CD) pipeline monitoring</a> <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: Minions, Stripe&#39;s one-shot end-to-end coding agents</a></li>
-<li><strong>Identity-related software is likely to become more valuable, because every new application, integration, external participant, and non-human actor expands the access surface that must be authenticated, authorised, and audited.</strong> [inference] (medium confidence; source: <a href="https://www.nist.gov/identity-access-management">National Institute of Standards and Technology (NIST): Identity and Access Management resource center</a> <a href="https://www.helpnetsecurity.com/2024/05/22/identity-risks-complexity-for-organizations/">Help Net Security summarising ConductorOne&#39;s survey on identity risks and complexity</a></li>
-<li><strong>Agent-facing interface layers, especially machine-readable Application Programming Interfaces and related tool-access surfaces, become a growth category because agents behave as software consumers that need explicit schemas, durable authentication, and predictable error handling at machine speed.</strong> [inference] (medium confidence; source: <a href="https://blog.apify.com/api-agentic-economy/">Apify: prepare your Application Programming Interface (API) for the agentic economy</a> <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: Minions, Stripe&#39;s one-shot end-to-end coding agents</a></li>
-<li><strong>The most durable commercial applications remain those with moats that AI-assisted building does not erase, including proprietary data, network effects, deep compliance packaging, or hard-to-replicate multi-tenant operating infrastructure, and incumbents can preserve demand by moving up into orchestration or broader suites rather than selling isolated logic.</strong> [inference] (medium confidence; source: <a href="https://courses.cit.cornell.edu/econ352jpw/readme/coase%20nature%20of%20firm.pdf">Ronald Coase, The Nature of the Firm, Cornell-hosted PDF of the 1937 article</a> <a href="https://finance.yahoo.com/news/us-software-stocks-hit-anthropic-154249835.html">Reuters via Yahoo Finance: selloff wipes out nearly $1 trillion from software and services stocks as investors debate AI&#39;s existential threat</a> <a href="https://techcrunch.com/2025/03/04/klarna-ceo-doubts-that-other-companies-will-replace-salesforce-with-ai/">TechCrunch: Klarna CEO doubts that other companies will replace Salesforce with Artificial Intelligence</a> <a href="https://www.in-parallel.com/insight/benedict-evans-2025-ai-deck-what-it-actually-means-for-enterprises/">summary of the 2025 Artificial Intelligence deck</a></li>
+<li><strong>Commercial software categories whose value is mostly packaged business logic or user-interface convenience face the clearest near-term demand decline, because AI-assisted internal building sharply reduces the historical buy premium for those functions.</strong> [inference] (medium confidence; source: <a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool: The Build vs Buy Shift report 2026</a>; <a href="https://simonwillison.net/2025/Mar/11/using-llms-for-code">simonwillison.net</a>; <a href="https://courses.cit.cornell.edu/econ352jpw/readme/coase%20nature%20of%20firm.pdf">Ronald Coase, The Nature of the Firm, Cornell-hosted PDF of the 1937 article</a>)</li>
+<li><strong>Current survey evidence shows that the replacement pressure is already concentrated in workflow automation, internal admin tools, business-intelligence tools, customer-relationship management adjacencies, project management, and customer-support tooling rather than evenly across all Software-as-a-Service categories.</strong> [fact] (medium confidence; source: <a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool: The Build vs Buy Shift report 2026</a>)</li>
+<li><strong>Concrete enterprise cases such as Klarna's internal rebuild of customer-relationship workflows suggest that firms with strong proprietary context can justify rebuilding selected applications that would previously have been bought, even if the pattern is not universal.</strong> [inference] (medium confidence; source: <a href="https://techcrunch.com/2025/03/04/klarna-ceo-doubts-that-other-companies-will-replace-salesforce-with-ai/">TechCrunch: Klarna CEO doubts that other companies will replace Salesforce with Artificial Intelligence</a>; <a href="https://www.deloitte.com/nz/en/services/consulting/perspectives/ai-assisted-software-engineering.html">Deloitte New Zealand: AI-assisted software engineering</a>)</li>
+<li><strong>Platform engineering and Internal Developer Platform demand rises when software becomes cheaper to produce, because the scarce asset shifts from raw coding capacity to a safe, low-friction path for many humans and agents to ship software repeatedly.</strong> [inference] (high confidence; source: <a href="https://cloud.google.com/blog/products/application-modernization/new-platform-engineering-research-report">Google Cloud and Enterprise Strategy Group (ESG): new platform engineering research report</a>; <a href="https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1814498/full">Frontiers in Computer Science: platform engineering and internal developer portals multivocal literature review</a>; <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: Minions, Stripe&#39;s one-shot end-to-end coding agents</a>)</li>
+<li><strong>Cloud hosting, Continuous Integration and Continuous Delivery pipelines, and observability gain demand because higher software volume produces more release events, more environments, more telemetry, and more operational failure modes even when generating the code itself gets cheaper.</strong> [inference] (medium confidence; source: <a href="https://www.deloitte.com/nz/en/services/consulting/perspectives/ai-assisted-software-engineering.html">Deloitte New Zealand: AI-assisted software engineering</a>; <a href="https://www.splunk.com/en_us/blog/learn/monitoring-ci-cd.html">Splunk: the complete guide to Continuous Integration and Continuous Delivery (CI/CD) pipeline monitoring</a>; <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: Minions, Stripe&#39;s one-shot end-to-end coding agents</a>)</li>
+<li><strong>Identity-related software is likely to become more valuable, because every new application, integration, external participant, and non-human actor expands the access surface that must be authenticated, authorised, and audited.</strong> [inference] (medium confidence; source: <a href="https://www.nist.gov/identity-access-management">National Institute of Standards and Technology (NIST): Identity and Access Management resource center</a>; <a href="https://www.helpnetsecurity.com/2024/05/22/identity-risks-complexity-for-organizations/">Help Net Security summarising ConductorOne&#39;s survey on identity risks and complexity</a>)</li>
+<li><strong>Agent-facing interface layers, especially machine-readable Application Programming Interfaces and related tool-access surfaces, become a growth category because agents behave as software consumers that need explicit schemas, durable authentication, and predictable error handling at machine speed.</strong> [inference] (medium confidence; source: <a href="https://blog.apify.com/api-agentic-economy/">Apify: prepare your Application Programming Interface (API) for the agentic economy</a>; <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: Minions, Stripe&#39;s one-shot end-to-end coding agents</a>)</li>
+<li><strong>The most durable commercial applications remain those with moats that AI-assisted building does not erase, including proprietary data, network effects, deep compliance packaging, or hard-to-replicate multi-tenant operating infrastructure, and incumbents can preserve demand by moving up into orchestration or broader suites rather than selling isolated logic.</strong> [inference] (medium confidence; source: <a href="https://courses.cit.cornell.edu/econ352jpw/readme/coase%20nature%20of%20firm.pdf">Ronald Coase, The Nature of the Firm, Cornell-hosted PDF of the 1937 article</a>; <a href="https://finance.yahoo.com/news/us-software-stocks-hit-anthropic-154249835.html">Reuters via Yahoo Finance: selloff wipes out nearly $1 trillion from software and services stocks as investors debate AI&#39;s existential threat</a>; <a href="https://techcrunch.com/2025/03/04/klarna-ceo-doubts-that-other-companies-will-replace-salesforce-with-ai/">TechCrunch: Klarna CEO doubts that other companies will replace Salesforce with Artificial Intelligence</a>; <a href="https://www.in-parallel.com/insight/benedict-evans-2025-ai-deck-what-it-actually-means-for-enterprises/">summary of the 2025 Artificial Intelligence deck</a>)</li>
 </ol>
 <h3>Assumptions</h3>
 <ul>
@@ -781,8 +767,8 @@ main {
 
   
   <div class="item-nav">
-    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-04-29-knowledge-scaffolding-context-engineering.html">Is knowledge scaffolding an established concept within context engineering for…</a></div>
-    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-04-28-llm-as-judge-pipeline-validation-checkpoints.html">Large Language Model (LLM)-as-judge as pipeline validation checkpoints</a></div>
+    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-04-29-knowledge-scaffolding-context-engineering.html">Is knowledge scaffolding an established concept within context engineering for Large Language Models and AI agents, and how is it defined and implemented?</a></div>
+    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-04-28-llm-as-judge-pipeline-validation-checkpoints.html">Large Language Model (LLM)-as-judge as pipeline validation checkpoints: who is defining and operationalising this pattern</a></div>
   </div>
 </main>
 <section id="mini-graph-section">
@@ -796,6 +782,89 @@ main {
 <script>window.GRAPH_FOCAL_SLUG = "2026-04-28-software-demand-shift-ai-coding-era";</script>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -828,24 +897,8 @@ main {
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -859,17 +912,14 @@ main {
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -928,6 +978,7 @@ main {
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -935,12 +986,18 @@ main {
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {

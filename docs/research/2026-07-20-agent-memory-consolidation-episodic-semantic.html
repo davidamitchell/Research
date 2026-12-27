@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -680,11 +669,9 @@ main {
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>Episodic-to-semantic memory consolidation architectures for agents</span>
   </div>
   <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Episodic-to-semantic memory consolidation architectures for agents</h1>
-    <div class="meta-bar">
+  <div class="meta-bar">
     <span>2026-07-20</span>
     <span class="meta-sep">·</span>
     <a class="tag" href="/Research/themes/agentic-ai.html">agentic-ai</a> <a class="tag" href="/Research/themes/memory-context.html">memory-context</a> <a class="tag" href="/Research/themes/consciousness-cognition.html">consciousness-cognition</a> <a class="tag" href="/Research/themes/knowledge-management.html">knowledge-management</a> 
@@ -716,31 +703,31 @@ main {
 <h3>Key Findings</h3>
 <ol>
 <li>
-<p><strong>MemGPT (Memory-GPT)</strong> reframes memory management as an operating-system paging problem between a small, fast context window and larger external storage, rather than as a three-way episodic/semantic/procedural split used by later systems. ([inference]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2310.08560">Packer et al. (2023) MemGPT: Towards LLMs as Operating Systems</a></p>
+<p><strong>MemGPT (Memory-GPT)</strong> reframes memory management as an operating-system paging problem between a small, fast context window and larger external storage, rather than as a three-way episodic/semantic/procedural split used by later systems. ([inference]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2310.08560">Packer et al. (2023) MemGPT: Towards LLMs as Operating Systems</a>)</p>
 </li>
 <li>
-<p>Generative Agents gates its episodic-to-semantic reflection step on a cumulative <strong>importance score</strong> crossing a threshold rather than on a fixed schedule, and this threshold-based reflection produced believable, compounding long-horizon social behaviour in the paper's Smallville evaluation. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023) Generative Agents: Interactive Simulacra of Human Behavior</a></p>
+<p>Generative Agents gates its episodic-to-semantic reflection step on a cumulative <strong>importance score</strong> crossing a threshold rather than on a fixed schedule, and this threshold-based reflection produced believable, compounding long-horizon social behaviour in the paper's Smallville evaluation. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023) Generative Agents: Interactive Simulacra of Human Behavior</a>)</p>
 </li>
 <li>
-<p><strong>MemoryOS (Memory Operating System)</strong> promotes content from mid-term to long-term personal memory using a <strong>heat score</strong> combining recency and access frequency, and reports a 49.11% F1 and 46.18% BLEU-1 improvement over baselines on the LoCoMo benchmark with GPT-4o-mini. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2506.06326">Kang et al. (2025) Memory OS of AI Agent</a></p>
+<p><strong>MemoryOS (Memory Operating System)</strong> promotes content from mid-term to long-term personal memory using a <strong>heat score</strong> combining recency and access frequency, and reports a 49.11% F1 and 46.18% BLEU-1 improvement over baselines on the LoCoMo benchmark with GPT-4o-mini. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2506.06326">Kang et al. (2025) Memory OS of AI Agent</a>)</p>
 </li>
 <li>
-<p>Sleep-time compute performs consolidation as an asynchronous, idle-time background process rather than a triggered or scheduled one, reducing the test-time compute needed for equivalent accuracy by approximately 5x on two modified reasoning benchmarks and cutting per-query cost by 2.5x when amortised across related queries. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2504.13171">Lin et al. (2025) Sleep-time Compute: Beyond Inference Scaling at Test-time</a></p>
+<p>Sleep-time compute performs consolidation as an asynchronous, idle-time background process rather than a triggered or scheduled one, reducing the test-time compute needed for equivalent accuracy by approximately 5x on two modified reasoning benchmarks and cutting per-query cost by 2.5x when amortised across related queries. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2504.13171">Lin et al. (2025) Sleep-time Compute: Beyond Inference Scaling at Test-time</a>)</p>
 </li>
 <li>
-<p><strong>A-MEM (Agentic Memory)</strong> is the only architecture in this evidence set whose consolidation step retroactively edits the contextual attributes of previously stored memories when a new memory is linked in, rather than only appending new semantic content. ([inference]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2502.12110">Xu et al. (2025) A-MEM: Agentic Memory for LLM Agents</a></p>
+<p><strong>A-MEM (Agentic Memory)</strong> is the only architecture in this evidence set whose consolidation step retroactively edits the contextual attributes of previously stored memories when a new memory is linked in, rather than only appending new semantic content. ([inference]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2502.12110">Xu et al. (2025) A-MEM: Agentic Memory for LLM Agents</a>)</p>
 </li>
 <li>
-<p>GitHub Copilot's production memory system stores extracted facts with explicit code-location <strong>citations</strong> and a stated rationale, then re-verifies those citations against the live branch before an agent acts on the memory, correcting or discarding it if the code no longer matches. ([fact]; medium confidence; single primary source; source: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a></p>
+<p>GitHub Copilot's production memory system stores extracted facts with explicit code-location <strong>citations</strong> and a stated rationale, then re-verifies those citations against the live branch before an agent acts on the memory, correcting or discarding it if the code no longer matches. ([fact]; medium confidence; single primary source; source: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a>)</p>
 </li>
 <li>
-<p>GitHub's stress test deliberately seeded adversarial memories with false citations pointing to nonexistent code, and reports that agents consistently detected the contradictions and self-corrected the memory pool across all tested cases, which is the only reported empirical test of hallucination-resistant consolidation in this evidence set. ([fact]; medium confidence; single primary source, no independent replication located; source: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a></p>
+<p>GitHub's stress test deliberately seeded adversarial memories with false citations pointing to nonexistent code, and reports that agents consistently detected the contradictions and self-corrected the memory pool across all tested cases, which is the only reported empirical test of hallucination-resistant consolidation in this evidence set. ([fact]; medium confidence; single primary source, no independent replication located; source: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a>)</p>
 </li>
 <li>
-<p>GitHub's cross-agent memory system produced statistically significant production gains, a 7-percentage-point increase in Copilot coding agent pull-request merge rates and a 2-percentage-point increase in positive Copilot code review feedback, both at p &lt; 0.00001, indicating consolidation benefits measurable outside benchmark settings. ([fact]; medium confidence; single self-reported organisational source; source: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a></p>
+<p>GitHub's cross-agent memory system produced statistically significant production gains, a 7-percentage-point increase in Copilot coding agent pull-request merge rates and a 2-percentage-point increase in positive Copilot code review feedback, both at p &lt; 0.00001, indicating consolidation benefits measurable outside benchmark settings. ([fact]; medium confidence; single self-reported organisational source; source: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a>)</p>
 </li>
 <li>
-<p>Voyager stores procedural memory as an ever-growing library of <strong>executable code</strong> indexed by natural-language description rather than as prose facts or graph edges, which is a structurally different intermediate representation from the semantic-memory formats used by MemGPT, Generative Agents, MemoryOS, and A-MEM. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2305.16291">Wang et al. (2023) Voyager: An Open-Ended Embodied Agent with Large Language Models</a></p>
+<p>Voyager stores procedural memory as an ever-growing library of <strong>executable code</strong> indexed by natural-language description rather than as prose facts or graph edges, which is a structurally different intermediate representation from the semantic-memory formats used by MemGPT, Generative Agents, MemoryOS, and A-MEM. ([fact]; medium confidence; single primary source; source: <a href="https://arxiv.org/abs/2305.16291">Wang et al. (2023) Voyager: An Open-Ended Embodied Agent with Large Language Models</a>)</p>
 </li>
 <li>
 <p>A 2026 survey of autonomous LLM (Large Language Model) agent memory names <strong>continual consolidation</strong> as one of five unresolved open challenges in the field, alongside causally grounded retrieval, trustworthy reflection, learned forgetting, and multimodal embodied memory, corroborating from a primary academic source that consolidation quality-over-time remains unsolved rather than already mitigated.</p>
@@ -755,9 +742,9 @@ main {
 <p><strong>Identified but not consulted:</strong> none; all seed sources and follow-on leads discovered during investigation were fetched and read.</p>
 <h3>Assumptions</h3>
 <ul>
-<li><strong>Assumption:</strong> Citation-based verification (GitHub's approach) generalises beyond source-code domains to prose-based consolidation architectures such as MemGPT, Generative Agents, or MemoryOS. <strong>Justification:</strong> GitHub's own text frames the mechanism as depending on facts being anchored to a &quot;hard to solve, but easy to verify&quot; artefact (source code); no retrieved source tests whether an equivalent verification step works for consolidated facts about open-ended dialogue or general personal-assistant use, where no comparably checkable ground truth exists. Source context: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a></li>
-<li><strong>Assumption:</strong> Threshold-gated promotion (importance score, heat score) is preferable in general to fixed-schedule promotion. <strong>Justification:</strong> Two of three architectures with explicit triggers use threshold-gating and both report strong benchmark results, but no source directly compares threshold-gating against a scheduled baseline on the same system, so the preference is an inference from parallel evidence, not a direct comparison. Source context: <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023) Generative Agents: Interactive Simulacra of Human Behavior</a> <a href="https://arxiv.org/abs/2506.06326">Kang et al. (2025) Memory OS of AI Agent</a></li>
-<li><strong>Assumption:</strong> Repeated re-summarisation of already-compressed memory compounds distortion over many cycles. <strong>Justification:</strong> This claim appears only in a secondary practitioner source (Zylos Research) whose editorial identity could not be verified; it is retained as a plausible, commonly discussed risk consistent with the primary-source-confirmed existence of &quot;continual consolidation&quot; as an open challenge, but it is not independently confirmed by a controlled experiment in this evidence set. Source context: <a href="https://zylos.ai/research/2026-04-20-memory-consolidation-ai-agents/">zylos.ai</a> <a href="https://arxiv.org/abs/2603.07670">Anonymous authors (2026) Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers</a></li>
+<li><strong>Assumption:</strong> Citation-based verification (GitHub's approach) generalises beyond source-code domains to prose-based consolidation architectures such as MemGPT, Generative Agents, or MemoryOS. <strong>Justification:</strong> GitHub's own text frames the mechanism as depending on facts being anchored to a &quot;hard to solve, but easy to verify&quot; artefact (source code); no retrieved source tests whether an equivalent verification step works for consolidated facts about open-ended dialogue or general personal-assistant use, where no comparably checkable ground truth exists. Source context: <a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">GitHub Blog (2026) Building an agentic memory system for GitHub Copilot</a>.</li>
+<li><strong>Assumption:</strong> Threshold-gated promotion (importance score, heat score) is preferable in general to fixed-schedule promotion. <strong>Justification:</strong> Two of three architectures with explicit triggers use threshold-gating and both report strong benchmark results, but no source directly compares threshold-gating against a scheduled baseline on the same system, so the preference is an inference from parallel evidence, not a direct comparison. Source context: <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023) Generative Agents: Interactive Simulacra of Human Behavior</a>; <a href="https://arxiv.org/abs/2506.06326">Kang et al. (2025) Memory OS of AI Agent</a>.</li>
+<li><strong>Assumption:</strong> Repeated re-summarisation of already-compressed memory compounds distortion over many cycles. <strong>Justification:</strong> This claim appears only in a secondary practitioner source (Zylos Research) whose editorial identity could not be verified; it is retained as a plausible, commonly discussed risk consistent with the primary-source-confirmed existence of &quot;continual consolidation&quot; as an open challenge, but it is not independently confirmed by a controlled experiment in this evidence set. Source context: <a href="https://zylos.ai/research/2026-04-20-memory-consolidation-ai-agents/">zylos.ai</a>; <a href="https://arxiv.org/abs/2603.07670">Anonymous authors (2026) Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers</a>.</li>
 </ul>
 <h3>Analysis</h3>
 <p>GitHub's citation-anchored, just-in-time-verified consolidation is the strongest-evidenced design in this set because it is the only one tested against adversarial input and validated with production A/B data rather than only an academic benchmark. This strength is scope-bound, though: the mechanism depends on facts being anchored to source code, a domain where &quot;hard to solve, but easy to verify&quot; holds, and no retrieved source shows the same citation-and-reverify pattern working for consolidation targets that lack an equivalently checkable ground truth, such as open-ended dialogue history or general personal preferences.</p>
@@ -790,8 +777,8 @@ main {
 
 <h2><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M2 2h5.5l6.5 6.5-5.5 5.5L2 7.5V2z"/><circle cx="6" cy="6" r="1"/></svg>sources</h2>
 <ul>
-<li>[x] <a href="https://link.springer.com/article/10.3758/s13421-022-01299-x">De Brigard, Umanath, and Irish (2022) Rethinking the distinction between episodic and semantic memory: Insights from the past, present, and future</a>: cognitive baseline on episodic/semantic interaction. Corrected author attribution: the item's seed list previously cited this DOI as &quot;Cooper and Ritchey&quot;; Crossref metadata confirms the actual authors are De Brigard, Umanath, and Irish (verified via <a href="https://api.crossref.org/works/10.3758/s13421-022-01299-x">api.crossref.org</a></li>
-<li>[x] <a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1217093/full">Sridhar, Khamaj, and Asthana (2023) Cognitive neuroscience perspective on memory: overview and summary</a>: consolidation, reconsolidation, and memory-system overview. Corrected author attribution: the item's seed list previously cited this DOI as &quot;Younas et al.&quot;; Crossref metadata confirms the actual authors are Sridhar, Khamaj, and Asthana (verified via <a href="https://api.crossref.org/works/10.3389/fnhum.2023.1217093">api.crossref.org</a></li>
+<li>[x] <a href="https://link.springer.com/article/10.3758/s13421-022-01299-x">De Brigard, Umanath, and Irish (2022) Rethinking the distinction between episodic and semantic memory: Insights from the past, present, and future</a>: cognitive baseline on episodic/semantic interaction. Corrected author attribution: the item's seed list previously cited this DOI as &quot;Cooper and Ritchey&quot;; Crossref metadata confirms the actual authors are De Brigard, Umanath, and Irish (verified via <a href="https://api.crossref.org/works/10.3758/s13421-022-01299-x">api.crossref.org</a>).</li>
+<li>[x] <a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1217093/full">Sridhar, Khamaj, and Asthana (2023) Cognitive neuroscience perspective on memory: overview and summary</a>: consolidation, reconsolidation, and memory-system overview. Corrected author attribution: the item's seed list previously cited this DOI as &quot;Younas et al.&quot;; Crossref metadata confirms the actual authors are Sridhar, Khamaj, and Asthana (verified via <a href="https://api.crossref.org/works/10.3389/fnhum.2023.1217093">api.crossref.org</a>).</li>
 <li>[x] <a href="https://arxiv.org/abs/2310.08560">Packer et al. (2023) MemGPT: Towards LLMs as Operating Systems</a>: operating-system-inspired memory hierarchy and paging model</li>
 <li>[x] <a href="https://arxiv.org/abs/2504.13171">Lin et al. (2025) Sleep-time Compute: Beyond Inference Scaling at Test-time</a>: background consolidation and asynchronous memory improvement (Letta and University of California, Berkeley)</li>
 <li>[x] <a href="https://arxiv.org/abs/2506.06326">Kang et al. (2025) Memory OS of AI Agent</a>: three-tier memory hierarchy (short-term, mid-term, long-term personal) with heat-threshold promotion; code at <a href="https://github.com/BAI-LAB/MemoryOS">BAI-LAB/MemoryOS</a></li>
@@ -819,8 +806,8 @@ main {
 
   
   <div class="item-nav">
-    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-07-20-agent-memory-evaluation-framework.html">Evaluation frameworks for agentic memory quality, relevance, and retrieval…</a></div>
-    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-07-20-aws-agentcore-knowledge-context-layer.html">AWS AgentCore and AWS-native Knowledge Context Layer</a></div>
+    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-07-20-agent-memory-evaluation-framework.html">Evaluation frameworks for agentic memory quality, relevance, and retrieval accuracy</a></div>
+    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-07-20-aws-agentcore-knowledge-context-layer.html">AWS AgentCore and AWS-native Knowledge Context Layer: design patterns for continuous acquisition, curation, evolution, and governed serving of enterprise knowledge to AI agents via ontologies, knowledge graphs, and GraphRAG</a></div>
   </div>
 </main>
 <section id="mini-graph-section">
@@ -834,6 +821,89 @@ main {
 <script>window.GRAPH_FOCAL_SLUG = "2026-07-20-agent-memory-consolidation-episodic-semantic";</script>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -866,24 +936,8 @@ main {
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -897,17 +951,14 @@ main {
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -966,6 +1017,7 @@ main {
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -973,12 +1025,18 @@ main {
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {

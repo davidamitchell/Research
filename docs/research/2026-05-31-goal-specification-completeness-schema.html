@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -680,11 +669,9 @@ main {
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>Goal specification: minimum schema and completeness validation</span>
   </div>
   <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Goal specification: minimum schema and completeness validation</h1>
-    <div class="meta-bar">
+  <div class="meta-bar">
     <span>2026-05-31</span>
     <span class="meta-sep">·</span>
     <a class="tag" href="/Research/themes/formal-methods.html">formal-methods</a> <a class="tag" href="/Research/themes/software-engineering.html">software-engineering</a> <a class="tag" href="/Research/themes/governance-policy.html">governance-policy</a> 
@@ -755,10 +742,10 @@ main {
 <h3>Assumptions</h3>
 <ul>
 <li>
-<p><strong>Assumption:</strong> The four schemas surveyed (GORE/KAOS, TOGAF/ArchiMate, IEEE 29148, PDDL) are sufficiently representative of the space of Goal schema proposals to identify a cross-schema minimum. <strong>Justification:</strong> These schemas span requirements engineering, enterprise architecture, international standards, and AI planning -- the four principal sub-fields in scope per the research question; other Goal schema proposals (OCL constraints, SysML v2) exist but are domain-specific extensions of the surveyed base schemas. Sources: Van Lamsweerde (2001; <a href="https://www.semanticscholar.org/paper/Goal-oriented-Requirements-Engineering%3A-A-Guide-Lamsweerde/12f2af790c31c99d41b6d1b7a752b2c759cebfbb">www.semanticscholar.org</a> IEEE 29148-2018 (<a href="https://standards.ieee.org/ieee/29148/6696/">IEEE 29148-2018 Systems and Software Engineering -- Requirements Engineering</a> planning.wiki (<a href="https://planning.wiki/ref/pddl/problem">planning.wiki</a> ArchiMate 3.2 (<a href="https://pubs.opengroup.org/architecture/archimate32-doc/chap04.html">pubs.opengroup.org</a></p>
+<p><strong>Assumption:</strong> The four schemas surveyed (GORE/KAOS, TOGAF/ArchiMate, IEEE 29148, PDDL) are sufficiently representative of the space of Goal schema proposals to identify a cross-schema minimum. <strong>Justification:</strong> These schemas span requirements engineering, enterprise architecture, international standards, and AI planning -- the four principal sub-fields in scope per the research question; other Goal schema proposals (OCL constraints, SysML v2) exist but are domain-specific extensions of the surveyed base schemas. Sources: Van Lamsweerde (2001; <a href="https://www.semanticscholar.org/paper/Goal-oriented-Requirements-Engineering%3A-A-Guide-Lamsweerde/12f2af790c31c99d41b6d1b7a752b2c759cebfbb">www.semanticscholar.org</a>); IEEE 29148-2018 (<a href="https://standards.ieee.org/ieee/29148/6696/">IEEE 29148-2018 Systems and Software Engineering -- Requirements Engineering</a>); planning.wiki (<a href="https://planning.wiki/ref/pddl/problem">planning.wiki</a>); ArchiMate 3.2 (<a href="https://pubs.opengroup.org/architecture/archimate32-doc/chap04.html">pubs.opengroup.org</a>).</p>
 </li>
 <li>
-<p><strong>Assumption:</strong> Functional equivalents across schemas count as the same field for minimum-schema purposes (e.g., :goal in PDDL is functionally equivalent to operationalization / success criterion in KAOS). <strong>Justification:</strong> The schemas use different terminology for structurally analogous concepts; treating functional equivalents as equivalent fields is necessary to enable cross-schema comparison and is the standard approach in requirements engineering survey literature. Source: Van Lamsweerde (2001; <a href="https://www.semanticscholar.org/paper/Goal-oriented-Requirements-Engineering%3A-A-Guide-Lamsweerde/12f2af790c31c99d41b6d1b7a752b2c759cebfbb">www.semanticscholar.org</a> planning.wiki (<a href="https://planning.wiki/ref/pddl/problem">planning.wiki</a></p>
+<p><strong>Assumption:</strong> Functional equivalents across schemas count as the same field for minimum-schema purposes (e.g., :goal in PDDL is functionally equivalent to operationalization / success criterion in KAOS). <strong>Justification:</strong> The schemas use different terminology for structurally analogous concepts; treating functional equivalents as equivalent fields is necessary to enable cross-schema comparison and is the standard approach in requirements engineering survey literature. Source: Van Lamsweerde (2001; <a href="https://www.semanticscholar.org/paper/Goal-oriented-Requirements-Engineering%3A-A-Guide-Lamsweerde/12f2af790c31c99d41b6d1b7a752b2c759cebfbb">www.semanticscholar.org</a>); planning.wiki (<a href="https://planning.wiki/ref/pddl/problem">planning.wiki</a>).</p>
 </li>
 </ul>
 <h3>Analysis</h3>
@@ -766,11 +753,11 @@ main {
 <p>The hard-error vs. degraded-mode split is a design choice that reflects the recovery capability of the consuming system. PDDL planners have no mechanism to query a user for missing predicates mid-run; halting is the only defensible response to a missing field. KAOS tools and requirements management systems operate in an interactive authoring environment where an author can be prompted; degraded mode preserves workflow progress while surfacing the gap.</p>
 <p>An automated delivery system or agentic AI workflow that consumes Goal specifications faces this same design choice. Hard-error semantics are safer for autonomous execution because silent continuation with an incomplete specification is harder to detect and diagnose than an explicit failure. Degraded-mode semantics are more suitable for iterative authoring workflows where partial specification is a normal intermediate state. The right choice depends on whether the Goal consumer has a channel to request missing information from its caller; if no such channel exists, hard-error semantics are the correct default.</p>
 <p>Contradictory fields present a structurally distinct class from absent fields. Absence is a structural gap detectable with a schema validator (field present or not). Contradiction is a semantic conflict detectable only by reasoning over field values (are the intent statement and the success criterion mutually achievable given the initial conditions?). A completeness validator that checks only field presence will pass a Goal specification with contradictory fields because all fields are present even if their values conflict. A validation pipeline for autonomous action therefore requires two stages: a structural completeness check followed by a semantic consistency check.</p>
-<p>The companion item on Goal scope change propagation (Mitchell 2026; <a href="https://davidamitchell.github.io/Research/research/2026-05-31-goal-scope-change-constraint-propagation.html">davidamitchell.github.io</a> establishes that constraint re-enumeration is not automatic in any current GORE or MBRE framework. The companion item on Goal constraint feedback convergence vs. cycling (Mitchell 2026; <a href="https://davidamitchell.github.io/Research/research/2026-05-31-goal-constraint-feedback-convergence-vs-cycling.html">davidamitchell.github.io</a> shows that goal-constraint feedback loops involving contradictory goal sets can cycle without converging, reinforcing the finding that contradiction detection must lead to human arbitration rather than automated re-resolution. The companion item on formal methods feasibility for interdependent inputs (Mitchell 2026; <a href="https://davidamitchell.github.io/Research/research/2026-05-31-formal-methods-interdependent-inputs-feasibility.html">davidamitchell.github.io</a> confirms that automated feasibility checking requires formal specification rather than schema validation alone, supporting the two-stage validation pipeline finding here. All three companion findings converge on the conclusion that automated systems cannot resolve semantic conflicts between Goals without a formal model of the stakeholder intent that produced the conflicting fields, and human arbitration is the only safe escalation path.</p>
+<p>The companion item on Goal scope change propagation (Mitchell 2026; <a href="https://davidamitchell.github.io/Research/research/2026-05-31-goal-scope-change-constraint-propagation.html">davidamitchell.github.io</a>) establishes that constraint re-enumeration is not automatic in any current GORE or MBRE framework. The companion item on Goal constraint feedback convergence vs. cycling (Mitchell 2026; <a href="https://davidamitchell.github.io/Research/research/2026-05-31-goal-constraint-feedback-convergence-vs-cycling.html">davidamitchell.github.io</a>) shows that goal-constraint feedback loops involving contradictory goal sets can cycle without converging, reinforcing the finding that contradiction detection must lead to human arbitration rather than automated re-resolution. The companion item on formal methods feasibility for interdependent inputs (Mitchell 2026; <a href="https://davidamitchell.github.io/Research/research/2026-05-31-formal-methods-interdependent-inputs-feasibility.html">davidamitchell.github.io</a>) confirms that automated feasibility checking requires formal specification rather than schema validation alone, supporting the two-stage validation pipeline finding here. All three companion findings converge on the conclusion that automated systems cannot resolve semantic conflicts between Goals without a formal model of the stakeholder intent that produced the conflicting fields, and human arbitration is the only safe escalation path.</p>
 <h3>Risks, Gaps, and Uncertainties</h3>
 <ul>
 <li>
-<p>The TOGAF 9 Motivation Architecture specification page (<a href="https://pubs.opengroup.org/architecture/togaf9-doc/arch/chap08.html">The Open Group TOGAF Standard -- Motivation Architecture</a> required authentication and was not directly accessed; TOGAF motivation model content was confirmed via the ArchiMate 3.2 Specification, which supersedes and extends the TOGAF motivation model for open publication.</p>
+<p>The TOGAF 9 Motivation Architecture specification page (<a href="https://pubs.opengroup.org/architecture/togaf9-doc/arch/chap08.html">The Open Group TOGAF Standard -- Motivation Architecture</a>) required authentication and was not directly accessed; TOGAF motivation model content was confirmed via the ArchiMate 3.2 Specification, which supersedes and extends the TOGAF motivation model for open publication.</p>
 </li>
 <li>
 <p>IEEE 29148-2018 full text requires an IEEE Xplore subscription; the field inventory was confirmed via the NASA Systems Engineering Handbook Appendix C, which operationalises IEEE 29148 criteria in an openly available form. The standard may contain nuances not captured in secondary sources.</p>
@@ -824,7 +811,7 @@ main {
 
   <div class="item-nav">
     <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-05-31-gore-strategic-intent-to-delivery-decomposition.html">GORE: translating strategic intent to scoped delivery objectives</a></div>
-    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-05-31-goal-scope-change-constraint-propagation.html">Model-based requirements engineering</a></div>
+    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-05-31-goal-scope-change-constraint-propagation.html">Model-based requirements engineering: goal scope change propagation to constraints</a></div>
   </div>
 </main>
 <section id="mini-graph-section">
@@ -838,6 +825,89 @@ main {
 <script>window.GRAPH_FOCAL_SLUG = "2026-05-31-goal-specification-completeness-schema";</script>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -870,24 +940,8 @@ main {
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -901,17 +955,14 @@ main {
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -970,6 +1021,7 @@ main {
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -977,12 +1029,18 @@ main {
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {

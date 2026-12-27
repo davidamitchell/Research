@@ -3,7 +3,7 @@
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Migration trade-offs from vector Retrieval-Augmented Generation to… — Research</title>
+          <title>Migration trade-offs from vector Retrieval-Augmented Generation to ontology-backed Knowledge Graph RAG — Research</title>
           <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -680,11 +669,8 @@ main {
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>Migration trade-offs from vector Retrieval-Augmented Generation to…</span>
   </div>
-  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Migration trade-offs from vector Retrieval-Augmented Generation to…</h1>
-  <p class="full-title-subtitle">Migration trade-offs from vector Retrieval-Augmented Generation to ontology-backed Knowledge Graph RAG</p>
+  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Migration trade-offs from vector Retrieval-Augmented Generation to ontology-backed Knowledge Graph RAG</h1>
   <div class="meta-bar">
     <span>2026-07-05</span>
     <span class="meta-sep">·</span>
@@ -717,47 +703,47 @@ main {
 <h3>Key Findings</h3>
 <ol>
 <li>
-<p>A production knowledge-graph-augmented customer-service retrieval system deployed at LinkedIn outperformed a vector-only baseline by 77.6% in Mean Reciprocal Rank and by 0.32 in BLEU score, and reduced median per-issue resolution time by 28.6% after roughly six months in production. (medium confidence; single production case study; source: <a href="https://arxiv.org/abs/2404.17723">Xu et al. (2024) Retrieval-Augmented Generation with Knowledge Graphs for Customer Service Question Answering</a></p>
+<p>A production knowledge-graph-augmented customer-service retrieval system deployed at LinkedIn outperformed a vector-only baseline by 77.6% in Mean Reciprocal Rank and by 0.32 in BLEU score, and reduced median per-issue resolution time by 28.6% after roughly six months in production. (medium confidence; single production case study; source: <a href="https://arxiv.org/abs/2404.17723">Xu et al. (2024) Retrieval-Augmented Generation with Knowledge Graphs for Customer Service Question Answering</a>)</p>
 </li>
 <li>
-<p>Baseline vector RAG performs poorly on global sensemaking questions that require synthesising information across an entire dataset, because similarity search has no specific semantic anchor to retrieve against for a corpus-wide theme question. (medium confidence; both sources originate from the same Microsoft GraphRAG project; source: <a href="https://arxiv.org/abs/2404.16130">Edge et al. (2024) From Local to Global: A GraphRAG Approach to Query-Focused Summarization</a> <a href="https://microsoft.github.io/graphrag/query/global_search/">Microsoft GraphRAG documentation, Global Search</a></p>
+<p>Baseline vector RAG performs poorly on global sensemaking questions that require synthesising information across an entire dataset, because similarity search has no specific semantic anchor to retrieve against for a corpus-wide theme question. (medium confidence; both sources originate from the same Microsoft GraphRAG project; source: <a href="https://arxiv.org/abs/2404.16130">Edge et al. (2024) From Local to Global: A GraphRAG Approach to Query-Focused Summarization</a>; <a href="https://microsoft.github.io/graphrag/query/global_search/">Microsoft GraphRAG documentation, Global Search</a>)</p>
 </li>
 <li>
-<p>HybridRAG, combining vector-database retrieval with knowledge-graph retrieval, outperformed both vector-only and graph-only retrieval individually on financial earnings-call question answering, at both the retrieval and answer-generation stages. (medium confidence; single benchmark study; source: <a href="https://arxiv.org/abs/2408.04948">Sarmah et al. (2024) HybridRAG: Integrating Knowledge Graphs and Vector Retrieval Augmented Generation for Efficient Information Extraction</a></p>
+<p>HybridRAG, combining vector-database retrieval with knowledge-graph retrieval, outperformed both vector-only and graph-only retrieval individually on financial earnings-call question answering, at both the retrieval and answer-generation stages. (medium confidence; single benchmark study; source: <a href="https://arxiv.org/abs/2408.04948">Sarmah et al. (2024) HybridRAG: Integrating Knowledge Graphs and Vector Retrieval Augmented Generation for Efficient Information Extraction</a>)</p>
 </li>
 <li>
-<p>An independent 2025 benchmark applying the same three-way vector-versus-graph-versus-hybrid comparison to telecom Open Radio Access Network (ORAN) specifications and RAN Intelligent Controller (RIC) Application Programming Interface (API) definitions replicates the same experimental design in a second, unrelated domain from the financial HybridRAG study. (medium confidence; source: <a href="https://arxiv.org/abs/2507.03608">Benchmarking Vector, Graph and Hybrid Retrieval Augmented Generation (RAG) Pipelines for Open Radio Access Networks (ORAN) (2025)</a></p>
+<p>An independent 2025 benchmark applying the same three-way vector-versus-graph-versus-hybrid comparison to telecom Open Radio Access Network (ORAN) specifications and RAN Intelligent Controller (RIC) Application Programming Interface (API) definitions replicates the same experimental design in a second, unrelated domain from the financial HybridRAG study. (medium confidence; source: <a href="https://arxiv.org/abs/2507.03608">Benchmarking Vector, Graph and Hybrid Retrieval Augmented Generation (RAG) Pipelines for Open Radio Access Networks (ORAN) (2025)</a>)</p>
 </li>
 <li>
-<p>A dedicated cross-task benchmark project states that GraphRAG frequently underperforms vanilla vector RAG on many real-world tasks, and was built specifically to identify the scenarios where graph structure provides a measurable retrieval benefit rather than assuming a universal advantage. (medium confidence; single benchmark-project statement; source: <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark">GraphRAG-Bench: Challenging Domain-specific Reasoning for Evaluating Graph Retrieval-Augmented Generation</a></p>
+<p>A dedicated cross-task benchmark project states that GraphRAG frequently underperforms vanilla vector RAG on many real-world tasks, and was built specifically to identify the scenarios where graph structure provides a measurable retrieval benefit rather than assuming a universal advantage. (medium confidence; single benchmark-project statement; source: <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark">GraphRAG-Bench: Challenging Domain-specific Reasoning for Evaluating Graph Retrieval-Augmented Generation</a>)</p>
 </li>
 <li>
-<p>The original Microsoft GraphRAG indexing pipeline requires an LLM-based entity and relationship extraction pass over every document chunk, followed by recursive Leiden-algorithm community detection and a further LLM summarisation pass over every resulting community at every hierarchy level, before any query can be answered. (medium confidence; pipeline architecture documented primarily by the vendor; source: <a href="https://microsoft.github.io/graphrag/query/global_search/">Microsoft GraphRAG documentation, Global Search</a> <a href="https://www.nature.com/articles/s41598-019-41695-z">www.nature.com</a></p>
+<p>The original Microsoft GraphRAG indexing pipeline requires an LLM-based entity and relationship extraction pass over every document chunk, followed by recursive Leiden-algorithm community detection and a further LLM summarisation pass over every resulting community at every hierarchy level, before any query can be answered. (medium confidence; pipeline architecture documented primarily by the vendor; source: <a href="https://microsoft.github.io/graphrag/query/global_search/">Microsoft GraphRAG documentation, Global Search</a>; <a href="https://www.nature.com/articles/s41598-019-41695-z">www.nature.com</a>)</p>
 </li>
 <li>
-<p>A widely cited but not officially Microsoft-published cost estimate places the price of indexing a single 32,000-word document with the original GraphRAG pipeline on GPT-4o at roughly six to seven US dollars, an order of magnitude more expensive per document than typical vector-only embedding indexing. (low confidence; source: <a href="https://www.bestaiweb.ai/indexing-cost-token-blowup-and-the-hard-engineering-limits-of-graphrag-at-scale/">GraphRAG Indexing: Why the $33K Cost Cliff Hits (bestaiweb.ai)</a></p>
+<p>A widely cited but not officially Microsoft-published cost estimate places the price of indexing a single 32,000-word document with the original GraphRAG pipeline on GPT-4o at roughly six to seven US dollars, an order of magnitude more expensive per document than typical vector-only embedding indexing. (low confidence; source: <a href="https://www.bestaiweb.ai/indexing-cost-token-blowup-and-the-hard-engineering-limits-of-graphrag-at-scale/">GraphRAG Indexing: Why the $33K Cost Cliff Hits (bestaiweb.ai)</a>)</p>
 </li>
 <li>
-<p>A 2025 paper titled &quot;Towards Practical GraphRAG&quot; proposes replacing LLM-based entity extraction with a dependency-parsing-based construction pipeline combined with hybrid retrieval, explicitly to remove the cost barrier that the authors identify as limiting GraphRAG's enterprise adoption. (medium confidence; source: <a href="https://arxiv.org/abs/2507.03226">Towards Practical GraphRAG: Efficient Knowledge Graph Construction and Hybrid Retrieval at Scale (2025)</a></p>
+<p>A 2025 paper titled &quot;Towards Practical GraphRAG&quot; proposes replacing LLM-based entity extraction with a dependency-parsing-based construction pipeline combined with hybrid retrieval, explicitly to remove the cost barrier that the authors identify as limiting GraphRAG's enterprise adoption. (medium confidence; source: <a href="https://arxiv.org/abs/2507.03226">Towards Practical GraphRAG: Efficient Knowledge Graph Construction and Hybrid Retrieval at Scale (2025)</a>)</p>
 </li>
 <li>
-<p>Incremental graph updates, meaning updating only affected nodes, edges, and community summaries when source documents change rather than rebuilding the entire graph, remain an active open engineering concern documented directly in the Microsoft GraphRAG project's own issue tracker rather than a fully solved default capability. (medium confidence; source: <a href="https://github.com/microsoft/graphrag/issues/741">Incremental indexing (adding new content), microsoft/graphrag issue #741</a></p>
+<p>Incremental graph updates, meaning updating only affected nodes, edges, and community summaries when source documents change rather than rebuilding the entire graph, remain an active open engineering concern documented directly in the Microsoft GraphRAG project's own issue tracker rather than a fully solved default capability. (medium confidence; source: <a href="https://github.com/microsoft/graphrag/issues/741">Incremental indexing (adding new content), microsoft/graphrag issue #741</a>)</p>
 </li>
 <li>
-<p>A prior completed item in this research corpus established that post-deployment changes to RAG source documents behave like unversioned dependency updates for a single vector index, and adding a second, more expensive-to-rebuild graph index during a migration increases the number of artefacts that can drift out of sync with each other. (medium confidence; source: <a href="https://davidamitchell.github.io/Research/research/2026-05-12-rag-document-drift-agent-behavior.html">When Retrieval-Augmented Generation source documents change after agent build and test</a></p>
+<p>A prior completed item in this research corpus established that post-deployment changes to RAG source documents behave like unversioned dependency updates for a single vector index, and adding a second, more expensive-to-rebuild graph index during a migration increases the number of artefacts that can drift out of sync with each other. (medium confidence; source: <a href="https://davidamitchell.github.io/Research/research/2026-05-12-rag-document-drift-agent-behavior.html">When Retrieval-Augmented Generation source documents change after agent build and test</a>)</p>
 </li>
 <li>
-<p>A prior completed item on ServiceNow's AI knowledge stack established that RAG grounding quality depends on source knowledge-base and Configuration Management Database governance quality being addressed before AI activation, a precondition that applies equally to a knowledge-graph migration because the graph is extracted from the same source documents. (medium confidence; source: <a href="https://davidamitchell.github.io/Research/research/2026-03-08-servicenow-ai-knowledge-rag-agents.html">ServiceNow AI: Knowledge Management, RAG Pipelines, and Agent Frameworks</a></p>
+<p>A prior completed item on ServiceNow's AI knowledge stack established that RAG grounding quality depends on source knowledge-base and Configuration Management Database governance quality being addressed before AI activation, a precondition that applies equally to a knowledge-graph migration because the graph is extracted from the same source documents. (medium confidence; source: <a href="https://davidamitchell.github.io/Research/research/2026-03-08-servicenow-ai-knowledge-rag-agents.html">ServiceNow AI: Knowledge Management, RAG Pipelines, and Agent Frameworks</a>)</p>
 </li>
 <li>
-<p>The convergent production and benchmark evidence supports migrating to ontology-backed KG-RAG specifically where corpus relationships are dense and query patterns require cross-referencing or multi-hop lookup, and supports remaining on vector RAG or a lightweight hybrid where corpus size is small, queries are dominated by single-fact lookup, or the team cannot commit to incremental graph-maintenance engineering. (medium confidence; source: <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark">GraphRAG-Bench: Challenging Domain-specific Reasoning for Evaluating Graph Retrieval-Augmented Generation</a> <a href="https://arxiv.org/abs/2507.03226">Towards Practical GraphRAG: Efficient Knowledge Graph Construction and Hybrid Retrieval at Scale (2025)</a></p>
+<p>The convergent production and benchmark evidence supports migrating to ontology-backed KG-RAG specifically where corpus relationships are dense and query patterns require cross-referencing or multi-hop lookup, and supports remaining on vector RAG or a lightweight hybrid where corpus size is small, queries are dominated by single-fact lookup, or the team cannot commit to incremental graph-maintenance engineering. (medium confidence; source: <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark">GraphRAG-Bench: Challenging Domain-specific Reasoning for Evaluating Graph Retrieval-Augmented Generation</a>; <a href="https://arxiv.org/abs/2507.03226">Towards Practical GraphRAG: Efficient Knowledge Graph Construction and Hybrid Retrieval at Scale (2025)</a>)</p>
 </li>
 </ol>
 <h3>Assumptions</h3>
 <ul>
-<li>graph structure itself, rather than richer retrieval context of any kind, is the specific causal mechanism behind reported hallucination reduction and multi-hop reasoning gains, on the grounds that the GraphRAG survey literature describes this mechanism and cites supporting benchmark results, but this session did not locate a controlled ablation isolating graph structure as the sole variable; the assumption is treated as plausible and evidence-consistent, not confirmed (source: <a href="https://arxiv.org/abs/2501.00309">Retrieval-Augmented Generation with Graphs (GraphRAG): A Comprehensive Survey (2025)</a> <a href="https://arxiv.org/abs/2408.08921">Graph Retrieval-Augmented Generation: A Survey (2024)</a></li>
-<li>the magnitude of the LinkedIn production result (77.6% MRR improvement, 28.6% resolution-time reduction) does not transfer as a fixed expected return to other organisations, because it reflects one company's ticket corpus, benchmark design, and baseline system, on the grounds that single-deployment case studies establish direction of effect, not a portable effect size, per standard evidence-sufficiency practice (source: <a href="https://arxiv.org/abs/2404.17723">Xu et al. (2024) Retrieval-Augmented Generation with Knowledge Graphs for Customer Service Question Answering</a></li>
-<li>LazyGraphRAG's specific cost-reduction magnitude is directionally credible but not independently verified, because the primary Microsoft Research publication was inaccessible in this session and the only available account is a secondary vendor blog, on the grounds that the vendor blog's mechanism description (deferring summarisation to query time) is consistent with the publicly documented general GraphRAG architecture, but the specific multiplier claims are unverified against the primary source (source: <a href="https://particula.tech/blog/lazygraphrag-700x-cheaper-graphrag-knowledge-graphs">LazyGraphRAG: 700x Cheaper GraphRAG That Actually Works (particula.tech)</a></li>
+<li>graph structure itself, rather than richer retrieval context of any kind, is the specific causal mechanism behind reported hallucination reduction and multi-hop reasoning gains, on the grounds that the GraphRAG survey literature describes this mechanism and cites supporting benchmark results, but this session did not locate a controlled ablation isolating graph structure as the sole variable; the assumption is treated as plausible and evidence-consistent, not confirmed (source: <a href="https://arxiv.org/abs/2501.00309">Retrieval-Augmented Generation with Graphs (GraphRAG): A Comprehensive Survey (2025)</a>; <a href="https://arxiv.org/abs/2408.08921">Graph Retrieval-Augmented Generation: A Survey (2024)</a>).</li>
+<li>the magnitude of the LinkedIn production result (77.6% MRR improvement, 28.6% resolution-time reduction) does not transfer as a fixed expected return to other organisations, because it reflects one company's ticket corpus, benchmark design, and baseline system, on the grounds that single-deployment case studies establish direction of effect, not a portable effect size, per standard evidence-sufficiency practice (source: <a href="https://arxiv.org/abs/2404.17723">Xu et al. (2024) Retrieval-Augmented Generation with Knowledge Graphs for Customer Service Question Answering</a>).</li>
+<li>LazyGraphRAG's specific cost-reduction magnitude is directionally credible but not independently verified, because the primary Microsoft Research publication was inaccessible in this session and the only available account is a secondary vendor blog, on the grounds that the vendor blog's mechanism description (deferring summarisation to query time) is consistent with the publicly documented general GraphRAG architecture, but the specific multiplier claims are unverified against the primary source (source: <a href="https://particula.tech/blog/lazygraphrag-700x-cheaper-graphrag-knowledge-graphs">LazyGraphRAG: 700x Cheaper GraphRAG That Actually Works (particula.tech)</a>).</li>
 </ul>
 <h3>Analysis</h3>
 <p>The production and benchmark evidence converges on a scoped rather than universal conclusion. LinkedIn's customer-service deployment and the HybridRAG financial-transcript study both test domains with dense, explicit inter-record relationships (support-ticket cross-referencing and structured financial statements), and both report graph-augmented retrieval winning. GraphRAG-Bench's finding that GraphRAG frequently underperforms vanilla RAG on many real-world tasks is not a contradiction of those results once query domain and relational density are held constant as the controlling variable, because GraphRAG-Bench evaluates a broader task mix that includes queries without exploitable graph structure.</p>
@@ -769,7 +755,7 @@ main {
 <li>The primary Microsoft Research publication on LazyGraphRAG was inaccessible in this session (every fetch attempt returned unrelated cached content); cost-reduction claims attributed to it in this item rely on a secondary vendor blog and are labelled as unverified against the primary source.</li>
 <li>Specific quantitative figures reported by AI-generated search summaries for the HybridRAG faithfulness/relevancy scores and for the ACL GenAIK finance-hallucination paper's reduction percentages could not be independently confirmed against primary results tables in this session and were excluded from sourced-fact claims; a follow-up session with direct PDF text extraction could close this gap.</li>
 <li>No source reviewed in this session addressed regulatory drivers (for example, data-residency or explainability mandates) that might independently favour or disfavour ontology-backed KG-RAG; this is a genuine evidence gap, not an assumed absence.</li>
-<li>The evidence base for multi-hop reasoning gains attributable specifically to graph structure, as opposed to richer retrieval context generally, rests on survey-level description of a mechanism rather than a controlled ablation. [assumption; this is the least directly evidenced claim in the item, source: <a href="https://arxiv.org/abs/2501.00309">Retrieval-Augmented Generation with Graphs (GraphRAG): A Comprehensive Survey (2025)</a> <a href="https://arxiv.org/abs/2408.08921]">arxiv.org/abs/2408.08921]</a></li>
+<li>The evidence base for multi-hop reasoning gains attributable specifically to graph structure, as opposed to richer retrieval context generally, rests on survey-level description of a mechanism rather than a controlled ablation. [assumption; this is the least directly evidenced claim in the item, source: <a href="https://arxiv.org/abs/2501.00309">Retrieval-Augmented Generation with Graphs (GraphRAG): A Comprehensive Survey (2025)</a>; <a href="https://arxiv.org/abs/2408.08921">Graph Retrieval-Augmented Generation: A Survey (2024)</a>]</li>
 <li>All production evidence located is drawn from single-company case studies (LinkedIn) or from academic benchmark papers; no multi-organisation, multi-year total-cost-of-ownership study comparing sustained vector RAG operation against sustained KG-RAG operation was located.</li>
 </ul>
 <h3>Open Questions</h3>
@@ -823,7 +809,7 @@ main {
   
   <div class="item-nav">
     <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-07-20-tbox-abox-graphrag.html">TBox-driven vs ABox-emergent ontology approaches in GraphRAG systems</a></div>
-    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-06-13-standardization-customization-balance-context-ai.html">How should the balance between standardized and customized internal tooling…</a></div>
+    <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-06-13-standardization-customization-balance-context-ai.html">How should the balance between standardized and customized internal tooling shift across industries, organisation sizes, maturity levels, and Artificial Intelligence (AI) agent adoption patterns, and what evidence exists for effects on productivity, innovation, and employee experience?</a></div>
   </div>
 </main>
 <section id="mini-graph-section">
@@ -837,6 +823,89 @@ main {
 <script>window.GRAPH_FOCAL_SLUG = "2026-07-05-vector-rag-to-ontology-kg-rag-migration";</script>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -869,24 +938,8 @@ main {
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -900,17 +953,14 @@ main {
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -969,6 +1019,7 @@ main {
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -976,12 +1027,18 @@ main {
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {

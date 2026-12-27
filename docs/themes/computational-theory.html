@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -668,9 +657,9 @@ main {
   </div>
   <div class="card-grid">
     <a class="card" href="/Research/research/2026-05-18-rq6-1-halting-problem-static-analysis.html" data-title="the halting problem and rice&#39;s theorem: the absolute computational boundary of static analysis for arbitrary coded systems" data-question="how do the halting problem (turing) and rice&#39;s theorem formalise the absolute boundary of static analysis, proving that it is mathematically impossible to write a general algorithm to verify whether a" data-tags="security-risk,ai-architecture,formal-verification,computational-theory">
-  <div class="card-title">The Halting Problem and Rice&#39;s Theorem</div>
+  <div class="card-title">The Halting Problem and Rice&#39;s Theorem: The Absolute Computational Boundary of Static Analysis for Arbitrary Coded Systems</div>
   <div class="card-meta">2026-05-18</div>
-  <div class="card-tags"><a class="tag" href="/Research/themes/security-risk.html">security-risk</a><a class="tag" href="/Research/themes/ai-architecture.html">ai-architecture</a><a class="tag" href="/Research/themes/formal-verification.html">formal-verification</a><a class="tag" href="/Research/themes/computational-theory.html">computational-theory</a></div>
+  <div class="card-tags"><span class="tag">security-risk</span><span class="tag">ai-architecture</span><span class="tag">formal-verification</span><span class="tag">computational-theory</span></div>
   <div class="card-excerpt">How do the Halting Problem (Turing) and Rice&#39;s Theorem formalise the absolute boundary of static analysis, proving that it is mathematically impossible to write a general algorithm to verify whether a…</div>
 </a>
 

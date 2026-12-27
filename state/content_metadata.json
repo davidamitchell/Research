@@ -1,5 +1,5 @@
 {
-  "extracted_at": "2026-12-17T07:13:28Z",
+  "extracted_at": "2026-12-27T09:12:09Z",
   "items": {
     "2026-12-17-enterprise-ai-context-silos": {
       "named_concepts": [
@@ -19439,7 +19439,7 @@
             "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
             "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12",
             "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
-            "https://davidamitchell.github.io/Research/research/2026-05-09-hybrid-architecture-probabilistic-llm-deterministic-governance.html]"
+            "https://davidamitchell.github.io/Research/research/2026-05-09-hybrid-architecture-probabilistic-llm-deterministic-governance.html"
           ]
         }
       ]
@@ -19734,7 +19734,7 @@
         {
           "text": "The Federal Trade Commission's DoNotPay action shows that the Commission will challenge claims that a chatbot can substitute for professional legal services or automated legal-compliance checking when testing and evidence are missing",
           "sources": [
-            "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes]"
+            "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes"
           ]
         },
         {
@@ -21766,7 +21766,7 @@
             "https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-06-openfactcheck-ai-fact-checking-pipeline.md",
             "https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-06-factscore-precision-scoring-atomic-claims.md",
             "https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-06-loki-fact-checking-journalists-moderation.md",
-            "https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-06-gpt-oss-safeguard-policy-enforcement-open-weight.md]"
+            "https://github.com/davidamitchell/Research/blob/main/Research/completed/2026-05-06-gpt-oss-safeguard-policy-enforcement-open-weight.md"
           ]
         }
       ]
@@ -22474,7 +22474,7 @@
             "https://owaspaibom.org/",
             "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgent.html",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/trace-events.html",
-            "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-agent.html]"
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-agent.html"
           ]
         },
         {
@@ -22533,7 +22533,7 @@
             "https://learn.microsoft.com/en-us/purview/audit-copilot",
             "https://www.salesforce.com/agentforce/observability/",
             "https://www.servicenow.com/community/admin-experience-blogs/introducing-the-servicenow-ai-control-tower-from-intelligent/ba-p/3261185",
-            "https://davidamitchell.github.io/Research/research/2026-05-06-aibom-runtime-generation-divergence-theory.html]"
+            "https://davidamitchell.github.io/Research/research/2026-05-06-aibom-runtime-generation-divergence-theory.html"
           ]
         }
       ]
@@ -23521,7 +23521,7 @@
           "text": "The safest repository recommendation is to keep §0.5 additive by making it emit seed questions for §1 instead of redesigning later stages, because the backlog goal is broader question coverage and Anthropic guidance favors the smallest workflow change that preserves task structure",
           "sources": [
             "https://github.com/davidamitchell/Research/blob/main/BACKLOG.md",
-            "https://www.anthropic.com/engineering/building-effective-agents]"
+            "https://www.anthropic.com/engineering/building-effective-agents"
           ]
         }
       ]

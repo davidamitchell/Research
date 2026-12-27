@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -656,7 +645,8 @@ main {
   color: var(--text); font-family: inherit; font-size: var(--text-xs);
   cursor: pointer; transition: opacity 0.15s; }
 .filter-btn:hover { border-color: var(--text-muted); }
-.filter-btn.off { opacity: 0.3; }
+.filter-btn[aria-pressed="false"] { color: var(--text-muted); border-style: dashed; }
+.filter-btn[aria-pressed="false"] .fdot { opacity: 0.3; }
 .filter-btn .fdot { width: 8px; height: 8px; border-radius: 50%;
   display: inline-block; flex-shrink: 0; }
 .fcount { color: var(--text-muted); }
@@ -684,7 +674,7 @@ main {
 .panel-rel { font-weight: 600; }
 .panel-rel-cites { color: #2dd4bf; }
 .panel-rel-related { color: #a78bfa; }
-.panel-rel-tag-overlap { color: #64748b; }
+.panel-rel-tag-overlap { color: #94a3b8; }
 .panel-rel-theme-overlap { color: #f59e0b; }
 #graph-stats { font-size: var(--text-xs); color: var(--text-muted); }
 #graph-canvas { touch-action: none; }
@@ -717,13 +707,66 @@ main {
 <div class="page-wrap">
   <h1>Knowledge Graph</h1>
   <p id="graph-stats">Loading&hellip;</p>
-<div class="graph-controls"><button class="filter-btn" id="filter-cites" data-rel="cites"><span class="fdot" style="background:#2dd4bf"></span>cites <span class="fcount">…</span></button><button class="filter-btn" id="filter-related" data-rel="related"><span class="fdot" style="background:#a78bfa"></span>related <span class="fcount">…</span></button><button class="filter-btn" id="filter-tag" data-rel="tag-overlap"><span class="fdot" style="background:#64748b"></span>tag-overlap <span class="fcount">…</span></button><button class="filter-btn" id="filter-theme" data-rel="theme-overlap"><span class="fdot" style="background:#f59e0b"></span>theme-overlap <span class="fcount">…</span></button><span class="ctrl-sep"></span><button id="btn-fit">fit</button><span class="ctrl-sep"></span><input id="node-search" type="search" placeholder="Search nodes…" /></div>  <div class="graph-wrap">
+<div class="graph-controls"><button class="filter-btn" id="filter-cites" data-rel="cites" aria-pressed="true"><span class="fdot" style="background:#2dd4bf"></span>cites <span class="fcount">…</span></button><button class="filter-btn" id="filter-related" data-rel="related" aria-pressed="true"><span class="fdot" style="background:#a78bfa"></span>related <span class="fcount">…</span></button><button class="filter-btn" id="filter-tag" data-rel="tag-overlap" aria-pressed="false"><span class="fdot" style="background:#64748b"></span>tag-overlap <span class="fcount">…</span></button><button class="filter-btn" id="filter-theme" data-rel="theme-overlap" aria-pressed="false"><span class="fdot" style="background:#f59e0b"></span>theme-overlap <span class="fcount">…</span></button><span class="ctrl-sep"></span><button id="btn-fit">fit</button><span class="ctrl-sep"></span><input id="node-search" type="search" placeholder="Search nodes…" /></div>  <div class="graph-wrap">
     <canvas id="graph-canvas"></canvas>
     <div id="info-panel"><p class="panel-hint">Loading graph&hellip;</p></div>
   </div>
 </div>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+
   var canvas = document.getElementById('graph-canvas');
   var ctx = canvas.getContext('2d');
   var panel = document.getElementById('info-panel');
@@ -737,7 +780,11 @@ main {
   var ticks = 0, MAX_TICKS = 300;
   var animRunning = false;
   var searchQuery = '';
-  var filters = {cites: true, related: true, 'tag-overlap': false, 'theme-overlap': false};
+  // The buttons say which lines are drawn; the page sets how they start.
+  var filters = {};
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    filters[btn.dataset.rel] = btn.getAttribute('aria-pressed') === 'true';
+  });
   var REST = 120;
 
   function resize() {
@@ -899,7 +946,7 @@ main {
     ctx.scale(transform.scale, transform.scale);
     var showLabels = transform.scale >= 0.55;
     var R = 6 / transform.scale;
-    var i, e, s, t, n, isSelected, dim, matched;
+    var i, e, s, t, n, isSelected, dim, matched, dots = [];
     var q = searchQuery.trim().toLowerCase();
     for (i = 0; i < edges.length; i++) {
       e = edges[i];
@@ -928,14 +975,20 @@ main {
       ctx.globalAlpha = dim ? 0.15 : 1.0;
       ctx.fill();
       ctx.globalAlpha = 1.0;
-      if (showLabels && !dim) {
-        ctx.fillStyle = matched ? '#f59e0b' : (isSelected ? '#f59e0b' : '#64748b');
-        ctx.font = (10 / transform.scale) + 'px sans-serif';
-        var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 24);
-        ctx.fillText(label, n.x + R + 2, n.y + 3 / transform.scale);
-      }
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: (isSelected || matched ? R * 1.6 : R) * transform.scale,
+        first: isSelected || matched,
+        colour: isSelected || matched ? '#f59e0b' : '#94a3b8',
+        name: dim ? '' : n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 24)
+      });
     }
     ctx.restore();
+    // While the dots are still moving, names would only flicker.
+    if (!showLabels || animRunning) return;
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, canvas.width / dpr, canvas.height / dpr);
   }
 
   function startAnim() {
@@ -950,8 +1003,8 @@ main {
       draw();
       requestAnimationFrame(animStep);
     } else {
-      draw();
       animRunning = false;
+      draw();
     }
   }
 
@@ -1134,7 +1187,7 @@ main {
     btn.addEventListener('click', function() {
       var rel = btn.dataset.rel;
       filters[rel] = !filters[rel];
-      btn.classList.toggle('off', !filters[rel]);
+      btn.setAttribute('aria-pressed', String(filters[rel]));
       redraw();
     });
   });

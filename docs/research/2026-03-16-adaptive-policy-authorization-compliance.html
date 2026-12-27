@@ -3,7 +3,7 @@
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Adaptive Policy-Based Authorization (APBA) — Research</title>
+          <title>Adaptive Policy-Based Authorization (APBA): compliance alignment with National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 and International Organization for Standardization (ISO) / International Electrotechnical Commission (IEC) 27001, and impact on Policy as Code (PaC) and Artificial Intelligence (AI)-generated authorization code — Research</title>
           <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   --surface-2:       #161b22;
   --border:          #252b33;
   --text:            #e6e6e6;
-  --text-muted:      #666;
+  --text-muted:      #8c8c8c;
   --accent:          #e6e6e6;
   --accent-dim:      #333;
   --tag-bg:          #161b22;
@@ -517,6 +517,9 @@ main {
   .breadcrumb {
     font-size: var(--text-sm);
   }
+  .item-title {
+    font-size: var(--text-xl);
+  }
   .card {
     padding: 1rem;
   }
@@ -527,20 +530,6 @@ main {
     padding: 0.75rem 1rem;
     font-size: var(--text-base);
   }
-  .full-title-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-    margin-bottom: 1rem;
-  }
-}
-
-.full-title-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
 }
 
 /* Stats block */
@@ -680,11 +669,8 @@ main {
 <main>
   <div class="breadcrumb">
     <a href="/Research/">Research</a>
-    <span>/</span>
-    <span>Adaptive Policy-Based Authorization (APBA)</span>
   </div>
-  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Adaptive Policy-Based Authorization (APBA)</h1>
-  <p class="full-title-subtitle">Adaptive Policy-Based Authorization (APBA): compliance alignment with National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 and International Organization for Standardization (ISO) / International Electrotechnical Commission (IEC) 27001, and impact on Policy as Code (PaC) and Artificial Intelligence (AI)-generated authorization code</p>
+  <h1 class="item-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Adaptive Policy-Based Authorization (APBA): compliance alignment with National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 and International Organization for Standardization (ISO) / International Electrotechnical Commission (IEC) 27001, and impact on Policy as Code (PaC) and Artificial Intelligence (AI)-generated authorization code</h1>
   <div class="meta-bar">
     <span>2026-03-19</span>
     <span class="meta-sep">·</span>
@@ -720,20 +706,20 @@ main {
 <h2><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#00C3A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z"/><path d="M9 2v4h4"/></svg>Findings</h2>
 <h3>Executive Summary</h3>
 <ul>
-<li>[inference] Adaptive Policy-Based Authorization aligns strongly with the access-control intent of NIST SP 800-53 Rev. 5 and materially supports ISO/IEC 27001:2022 access-management controls, but it is not compliance-complete unless its policies, attribute changes, and authorization decisions are validated, logged, reviewed, and tied to identity lifecycle processes. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a></li>
-<li>[fact] The direct standards fit is strongest for Attribute-Based Access Control because NIST names attribute-based enforcement, dynamic attribute association, and per-request authorization decisions explicitly. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://csrc.nist.gov/publications/detail/sp/800-162/final">NIST SP 800-162 &quot;Guide to Attribute Based Access Control (ABAC) Definition and Considerations&quot;</a></li>
-<li>[inference] Current policy engines already provide the core technical mechanisms for compliant APBA, but they differ in how much auditability and validation workflow they supply out of the box. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a></li>
-<li>[inference] Current AI-code-security evidence makes unreviewed authorization-policy generation a control weakness for regulated environments. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a></li>
+<li>[inference] Adaptive Policy-Based Authorization aligns strongly with the access-control intent of NIST SP 800-53 Rev. 5 and materially supports ISO/IEC 27001:2022 access-management controls, but it is not compliance-complete unless its policies, attribute changes, and authorization decisions are validated, logged, reviewed, and tied to identity lifecycle processes. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a>)</li>
+<li>[fact] The direct standards fit is strongest for Attribute-Based Access Control because NIST names attribute-based enforcement, dynamic attribute association, and per-request authorization decisions explicitly. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://csrc.nist.gov/publications/detail/sp/800-162/final">NIST SP 800-162 &quot;Guide to Attribute Based Access Control (ABAC) Definition and Considerations&quot;</a>)</li>
+<li>[inference] Current policy engines already provide the core technical mechanisms for compliant APBA, but they differ in how much auditability and validation workflow they supply out of the box. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a>)</li>
+<li>[inference] Current AI-code-security evidence makes unreviewed authorization-policy generation a control weakness for regulated environments. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a>)</li>
 </ul>
 <h3>Key Findings</h3>
 <ol>
-<li>[fact] <strong>High confidence:</strong> Adaptive Policy-Based Authorization maps directly to NIST SP 800-53 Rev. 5 because the catalog explicitly requires attribute-based access control, dynamic attribute association, and per-request authorization decisions rather than leaving those mechanisms entirely implicit. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://csrc.nist.gov/publications/detail/sp/800-162/final">NIST SP 800-162 &quot;Guide to Attribute Based Access Control (ABAC) Definition and Considerations&quot;</a></li>
-<li>[inference] <strong>High confidence:</strong> Risk-Adaptive Access Control and continuous authorization strengthen compliance alignment chiefly by operationalizing dynamic privilege changes, dynamic account management, remote-access monitoring, and event-driven re-evaluation of access rather than by satisfying a single named control on their own. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-17/">NIST SP 800-53 Rev. 5 — AC-17 Remote Access</a> ; <a href="https://csrc.nist.gov/glossary/term/Risk_Adaptive_Adaptable_Access_Control">NIST glossary entry for Risk-Adaptive Access Control (RAdAC)</a> ; <a href="https://csrc.nist.gov/publications/detail/sp/800-207/final">NIST SP 800-207 &quot;Zero Trust Architecture&quot;</a></li>
-<li>[inference] <strong>Medium confidence:</strong> Adaptive Policy-Based Authorization materially supports ISO/IEC 27001:2022 controls A.5.15 through A.5.18 because it expresses access rules, identity-linked decisions, and revocable rights in executable form, but the normative Annex A text was not openly accessible during this session. (Sources: <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022 official overview</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a></li>
-<li>[inference] <strong>High confidence:</strong> OPA, Cedar, AWS Verified Permissions, Cerbos, and XACML are all viable foundations for compliant Adaptive Policy-Based Authorization, and they expose evidence differently: AWS Verified Permissions adds managed audit integration, OPA exposes flexible custom logging and tests, Cerbos includes built-in test suites and decision lineage, and XACML supplies the reference architecture. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://www.openpolicyagent.org/docs/policy-testing">OPA — policy testing</a> ; <a href="https://www.openpolicyagent.org/docs/management-decision-logs">OPA — management decision logs</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a></li>
-<li>[inference] <strong>High confidence:</strong> AI-generated authorization policies and access-control code should be handled as high-risk compliance artefacts because current empirical research shows that AI-generated code frequently contains vulnerabilities, users often overestimate its security, and iterative refinement can introduce additional critical defects. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a></li>
-<li>[inference] <strong>High confidence:</strong> Human review, schema validation, automated policy tests, immutable version history, and decision logging are the minimum governance controls required before an organization can rely on AI-assisted authorization authoring in a regulated environment. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://www.openpolicyagent.org/docs/policy-testing">OPA — policy testing</a> ; <a href="https://www.openpolicyagent.org/docs/management-decision-logs">OPA — management decision logs</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a></li>
-<li>[inference] <strong>Medium confidence:</strong> The main architectural trade-off is operational burden versus managed evidence because self-managed engines offer portability and deep customization while managed services reduce the work needed to build auditable authorization pipelines. (Sources: <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html">AWS Verified Permissions — what is AVP</a> ; <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/index.html">Cerbos documentation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a></li>
+<li>[fact] <strong>High confidence:</strong> Adaptive Policy-Based Authorization maps directly to NIST SP 800-53 Rev. 5 because the catalog explicitly requires attribute-based access control, dynamic attribute association, and per-request authorization decisions rather than leaving those mechanisms entirely implicit. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://csrc.nist.gov/publications/detail/sp/800-162/final">NIST SP 800-162 &quot;Guide to Attribute Based Access Control (ABAC) Definition and Considerations&quot;</a>)</li>
+<li>[inference] <strong>High confidence:</strong> Risk-Adaptive Access Control and continuous authorization strengthen compliance alignment chiefly by operationalizing dynamic privilege changes, dynamic account management, remote-access monitoring, and event-driven re-evaluation of access rather than by satisfying a single named control on their own. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-17/">NIST SP 800-53 Rev. 5 — AC-17 Remote Access</a> ; <a href="https://csrc.nist.gov/glossary/term/Risk_Adaptive_Adaptable_Access_Control">NIST glossary entry for Risk-Adaptive Access Control (RAdAC)</a> ; <a href="https://csrc.nist.gov/publications/detail/sp/800-207/final">NIST SP 800-207 &quot;Zero Trust Architecture&quot;</a>)</li>
+<li>[inference] <strong>Medium confidence:</strong> Adaptive Policy-Based Authorization materially supports ISO/IEC 27001:2022 controls A.5.15 through A.5.18 because it expresses access rules, identity-linked decisions, and revocable rights in executable form, but the normative Annex A text was not openly accessible during this session. (Sources: <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022 official overview</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a>)</li>
+<li>[inference] <strong>High confidence:</strong> OPA, Cedar, AWS Verified Permissions, Cerbos, and XACML are all viable foundations for compliant Adaptive Policy-Based Authorization, and they expose evidence differently: AWS Verified Permissions adds managed audit integration, OPA exposes flexible custom logging and tests, Cerbos includes built-in test suites and decision lineage, and XACML supplies the reference architecture. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://www.openpolicyagent.org/docs/policy-testing">OPA — policy testing</a> ; <a href="https://www.openpolicyagent.org/docs/management-decision-logs">OPA — management decision logs</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a>)</li>
+<li>[inference] <strong>High confidence:</strong> AI-generated authorization policies and access-control code should be handled as high-risk compliance artefacts because current empirical research shows that AI-generated code frequently contains vulnerabilities, users often overestimate its security, and iterative refinement can introduce additional critical defects. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a>)</li>
+<li>[inference] <strong>High confidence:</strong> Human review, schema validation, automated policy tests, immutable version history, and decision logging are the minimum governance controls required before an organization can rely on AI-assisted authorization authoring in a regulated environment. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://www.openpolicyagent.org/docs/policy-testing">OPA — policy testing</a> ; <a href="https://www.openpolicyagent.org/docs/management-decision-logs">OPA — management decision logs</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a>)</li>
+<li>[inference] <strong>Medium confidence:</strong> The main architectural trade-off is operational burden versus managed evidence because self-managed engines offer portability and deep customization while managed services reduce the work needed to build auditable authorization pipelines. (Sources: <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html">AWS Verified Permissions — what is AVP</a> ; <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/index.html">Cerbos documentation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a>)</li>
 </ol>
 <h3>Assumptions</h3>
 <ul>
@@ -742,16 +728,16 @@ main {
 </ul>
 <h3>Analysis</h3>
 <ul>
-<li>[inference] NIST is the clearest mechanism match because its access-control catalog explicitly names attribute-based enforcement, dynamic attributes, dynamic privilege changes, and per-request authorization decisions, while ISO/IEC 27001 concentrates more on governed rule-setting, identity management, authentication information handling, and access-right review. That makes APBA a strong technical substrate for compliance, but never the whole answer. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a></li>
-<li>[inference] Official product documentation shows that the engines are already capable, but the surrounding review, approval, and evidence lifecycle determines whether the implementation is auditable. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a></li>
-<li>[inference] Empirical AI-security studies make augmentation under controls more defensible than autonomous policy publishing because authorization defects can remain silent while still changing who gets access. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a></li>
+<li>[inference] NIST is the clearest mechanism match because its access-control catalog explicitly names attribute-based enforcement, dynamic attributes, dynamic privilege changes, and per-request authorization decisions, while ISO/IEC 27001 concentrates more on governed rule-setting, identity management, authentication information handling, and access-right review. That makes APBA a strong technical substrate for compliance, but never the whole answer. (Sources: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST SP 800-53 Rev. 5 — AC-2 Account Management</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/">NIST SP 800-53 Rev. 5 — AC-3 Access Enforcement</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-16/">NIST SP 800-53 Rev. 5 — AC-16 Security and Privacy Attributes</a> ; <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-24/">NIST SP 800-53 Rev. 5 — AC-24 Access Control Decisions</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a>)</li>
+<li>[inference] Official product documentation shows that the engines are already capable, but the surrounding review, approval, and evidence lifecycle determines whether the implementation is auditable. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a>)</li>
+<li>[inference] Empirical AI-security studies make augmentation under controls more defensible than autonomous policy publishing because authorization defects can remain silent while still changing who gets access. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a>)</li>
 </ul>
 <h3>Risks, Gaps, and Uncertainties</h3>
 <ul>
-<li>[fact] The official ISO/IEC 27001 Annex A control text was not directly accessible, so the ISO control mapping rests partly on secondary sources. (Sources: <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022 official overview</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a></li>
-<li>[fact] The practical comparison among policy engines is documentation-based and not benchmarked with a common reference implementation. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a></li>
-<li>[fact] The AI-security literature is still broader than the specific niche of authorization policy generation. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a></li>
-<li>[fact] XACML remains relevant as a standards reference, but this item did not evaluate a current XACML product stack in operational depth. (Sources: <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a> ; <a href="https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html">XACML 3.0 core specification</a></li>
+<li>[fact] The official ISO/IEC 27001 Annex A control text was not directly accessible, so the ISO control mapping rests partly on secondary sources. (Sources: <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022 official overview</a> ; <a href="https://www.isms.online/iso-27001/annex-a-2022/">ISO/IEC 27001:2022 Annex A access-control summaries</a> ; <a href="https://consultantslikeus.co.uk/wp-content/uploads/2025/04/93-annex-a-controls-pdf.pdf">ISO/IEC 27001:2022 Annex A controls summary PDF</a>)</li>
+<li>[fact] The practical comparison among policy engines is documentation-based and not benchmarked with a common reference implementation. (Sources: <a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent (OPA) documentation</a> ; <a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar policy language — validation</a> ; <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/monitoring-cloudtrail.html">AWS Verified Permissions — CloudTrail monitoring</a> ; <a href="https://docs.cerbos.dev/cerbos/latest/policies/compile.html">Cerbos — policy compilation</a> ; <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a>)</li>
+<li>[fact] The AI-security literature is still broader than the specific niche of authorization policy generation. (Sources: <a href="https://arxiv.org/abs/2108.09293">Pearce et al. (2021) Asleep at the keyboard? AI-generated insecure code</a> ; <a href="https://arxiv.org/html/2506.11022v2">Research on AI-generated code security — 2025</a> ; <a href="https://arxiv.org/html/2412.15004v4">Research on AI-generated code security — 2024</a>)</li>
+<li>[fact] XACML remains relevant as a standards reference, but this item did not evaluate a current XACML product stack in operational depth. (Sources: <a href="https://www.oasis-open.org/committees/xacml/">XACML committee overview</a> ; <a href="https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html">XACML 3.0 core specification</a>)</li>
 </ul>
 <h3>Open Questions</h3>
 <ul>
@@ -805,7 +791,7 @@ main {
   
   
   <div class="item-nav">
-    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-03-16-gitagent-declarative-agent-definition.html">GitAgent and declarative agent definition</a></div>
+    <div class="item-nav-prev"><span class="item-nav-label">← newer</span><a href="/Research/research/2026-03-16-gitagent-declarative-agent-definition.html">GitAgent and declarative agent definition: concepts, adoption, and cross-platform integration</a></div>
     <div class="item-nav-next"><span class="item-nav-label">older →</span><a href="/Research/research/2026-03-15-trusting-trust-ai-corpus-contamination.html">Trusting Trust and AI Corpus Contamination</a></div>
   </div>
 </main>
@@ -820,6 +806,89 @@ main {
 <script>window.GRAPH_FOCAL_SLUG = "2026-03-16-adaptive-policy-authorization-compliance";</script>
 <script>
 (function () {
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -852,24 +921,8 @@ main {
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -883,17 +936,14 @@ main {
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -952,6 +1002,7 @@ main {
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -959,12 +1010,18 @@ main {
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {
