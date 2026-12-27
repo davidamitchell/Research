@@ -30,6 +30,17 @@ test('graph stays visible after simulation settles', async ({ page }) => {
   expect(settledPixels).toBeGreaterThan(200);
 });
 
+test('graph filter buttons look on exactly when their lines are drawn', async ({ page }) => {
+  await page.goto('/Research/graph.html');
+  await expect(page.locator('#graph-stats')).toContainText('nodes', { timeout: 30_000 });
+  for (const [rel, startsOn] of [['cites', true], ['theme-overlap', false]]) {
+    const button = page.locator(`.filter-btn[data-rel="${rel}"]`);
+    await expect(button).toHaveAttribute('aria-pressed', String(startsOn));
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', String(!startsOn));
+  }
+});
+
 test('search behavior is consistent between landing and search pages', async ({ page }) => {
   await page.goto('/Research/index.html');
   await page.locator('#landing-search').fill('gemini');

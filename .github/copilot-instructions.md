@@ -2,7 +2,7 @@
 
 For AI coding agents working on this repository.
 
-**Setup before any work:** run `make dev-install` and `git submodule update --init .github/skills`. The dev container and `copilot-setup-steps.yml` do this automatically; Claude Code on the web and any other agent must run both commands first.
+**Setup before any work:** run `make dev-install` and `git submodule update --init .github/skills`. The dev container and `copilot-setup-steps.yml` do this automatically; Claude Code on the web and any other agent must run both commands first. `make dev-install` needs Node 20 and the tests need Java 11 or later.
 
 > **Quick Reference — most frequently missed rules:**
 > 1. Every session ends with a Mini-Retro in `progress/YYYY-MM-DD-{slug}.md` — not optional.

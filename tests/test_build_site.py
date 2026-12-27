@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from collections.abc import Callable
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -19,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 import build_site  # noqa: E402
 from build_site import (
     _GRAPH_JS,
+    _GRAPH_NAMES_JS,
+    _MINI_GRAPH_CHOICE_JS,
     _MINI_GRAPH_CSS,
     _MINI_GRAPH_JS,
     BROWSE_JS,
@@ -1658,12 +1664,84 @@ def test_graph_page_css_has_user_select_none() -> None:
     assert "user-select: none" in html
 
 
-def test_graph_js_tag_overlap_off_by_default() -> None:
-    assert "'tag-overlap': false" in _GRAPH_JS
+def test_graph_filter_buttons_start_in_the_state_the_script_reads() -> None:
+    """W-0099: the button is the one record of which lines are on, and its look follows it."""
+    html = build_graph_page()
+    buttons = dict(re.findall(r'data-rel="([\w-]+)" aria-pressed="(\w+)"', html))
+    assert buttons == {
+        "cites": "true",
+        "related": "true",
+        "tag-overlap": "false",
+        "theme-overlap": "false",
+    }
+    assert "filters[btn.dataset.rel] = btn.getAttribute('aria-pressed') === 'true'" in _GRAPH_JS
+    assert "btn.setAttribute('aria-pressed', String(filters[rel]))" in _GRAPH_JS
+    assert '.filter-btn[aria-pressed="false"] {' in html
 
 
-def test_graph_js_theme_overlap_off_by_default() -> None:
-    assert "'theme-overlap': false" in _GRAPH_JS
+def _run_layout_js(expression: str) -> Any:
+    script = f"{_GRAPH_NAMES_JS}{_MINI_GRAPH_CHOICE_JS}\nconsole.log(JSON.stringify({expression}));"
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)
+
+
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+
+
+@needs_node
+def test_item_graph_shows_declared_links_and_not_shared_themes() -> None:
+    edges = [
+        {"source": "me", "target": "cited", "rel": "cites", "weight": 4},
+        {"source": "other", "target": "me", "rel": "related", "weight": 3},
+        {"source": "cited", "target": "other", "rel": "theme-overlap", "weight": 6},
+        {"source": "me", "target": "themed", "rel": "theme-overlap", "weight": 6},
+    ]
+    choice = _run_layout_js(f"chooseNeighbours({json.dumps(edges)}, 'me', 280)")
+    assert set(choice["isShown"]) == {"me", "cited", "other"}
+    assert choice["edges"] == edges[:2]
+    assert choice["text"] == "2 linked items"
+
+
+@needs_node
+def test_item_graph_without_declared_links_shows_the_closest_by_theme() -> None:
+    edges = [
+        {"source": "me", "target": f"t{i}", "rel": "theme-overlap", "weight": i} for i in range(50)
+    ]
+    choice = _run_layout_js(f"chooseNeighbours({json.dumps(edges)}, 'me', 42)")
+    assert set(choice["isShown"]) == {"me", "t49", "t48", "t47"}
+    assert choice["text"] == "3 of 50 items with a shared theme or tag"
+
+
+@needs_node
+def test_graph_names_never_cover_a_dot_or_another_name() -> None:
+    dots = [{"x": 20 * (i % 9), "y": 11 * i, "r": 7, "textWidth": 90} for i in range(25)]
+    names = _run_layout_js(f"placeNames({json.dumps(dots)}, 300, 280)")
+    boxes = [box for box in names if box]
+    assert len(names) == len(dots)
+    assert len(boxes) >= 10
+
+    def apart(a: dict, b: dict) -> bool:
+        return (
+            a["x"] + a["w"] <= b["x"]
+            or b["x"] + b["w"] <= a["x"]
+            or a["y"] + a["h"] <= b["y"]
+            or b["y"] + b["h"] <= a["y"]
+        )
+
+    circles = [{"x": d["x"] - 7, "y": d["y"] - 7, "w": 14, "h": 14} for d in dots]
+    assert all(apart(a, b) for a, b in itertools.combinations(boxes, 2))
+    assert all(apart(box, circle) for box in boxes for circle in circles)
+
+
+@needs_node
+def test_name_of_a_selected_dot_is_shown_even_in_a_crowd() -> None:
+    crowd = [
+        {"x": 10 * x, "y": 10 * y, "r": 7, "textWidth": 0} for x in range(30) for y in range(28)
+    ]
+    dot = {"x": 150, "y": 140, "r": 9, "textWidth": 90}
+    assert _run_layout_js(f"placeNames({json.dumps([dot, *crowd])}, 300, 280)")[0] is None
+    chosen = json.dumps([dot | {"first": True}, *crowd])
+    assert _run_layout_js(f"placeNames({chosen}, 300, 280)")[0]
 
 
 def test_graph_js_has_neighbour_highlight() -> None:

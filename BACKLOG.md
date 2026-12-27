@@ -2060,19 +2060,19 @@ Requested by the owner on 2026-12-26, for the open PR #711. The shared grey (`--
 
 - 2026-12-26: Review: independent, combined with W-0096.
 - 2026-12-26: Measured in a browser on 14 built pages at phone and desktop width: no page text is below 4.5 to 1. The independent review then found the node names drawn on the graph at 4.0 to 1. Fixed: 7.5 to 1. The test covers the shared grey only.
-- 2026-12-27: Correction: the outcome was not met on the small graph on item pages, where names are drawn over a mass of orange lines. The 7.5 to 1 above is against the plain background only. W-0098 fixes the item-page graph.
+- 2026-12-27: Correction: the outcome was not met on the small graph on item pages, where names are drawn over a mass of orange lines. The 7.5 to 1 above is against the plain background only. The full graph page has the same fault, because names there cover each other. W-0098 fixes both.
 
 ---
 
 ## W-0098
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
 ### Outcome
 
-On an item page, every name drawn on the "Connected items" graph has a contrast of at least 4.5 to 1 against what is behind it, and no name overlaps another name or a dot. The graph shows the items this item cites or is related to, and says how many it is showing.
+On both graphs, the small one on item pages and the full graph page, every name drawn has a contrast of at least 4.5 to 1 against what is behind it, and no name overlaps another name. A name covers dots only when it is the page's own item, or one the reader selected or searched for. The small graph shows the items this item cites or is related to, and says how many it is showing.
 
 ### Context
 
@@ -2081,12 +2081,14 @@ Requested by the owner on 2026-12-27, for the open PR #711. The graph draws ever
 ### Notes
 
 - 2026-12-27: Review: independent, on the final version, combined with W-0099 and W-0100.
+- 2026-12-27: Widened to the full graph page. Measured there with the same test, 479 of 484 names had other names or lines behind them, so W-0097 was wrong about that page too. Both graphs now place names with the same code. A name with no free place is not drawn until the reader zooms in.
+- 2026-12-27: Measured the pixels behind every name on 18 item pages and the graph page, at phone and desktop width: none below 7.4 to 1.
 
 ---
 
 ## W-0099
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -2101,6 +2103,7 @@ Requested by the owner on 2026-12-27, for the open PR #711. The script starts wi
 ### Notes
 
 - 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0100.
+- 2026-12-27: Checked in a browser: both overlap filters look off when the page opens, and change on the first tap. Browser test added to `tests/ui`, which no workflow runs yet (W-0092).
 
 ---
 

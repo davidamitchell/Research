@@ -3367,7 +3367,68 @@ def _validate_graph(graph: dict) -> list[str]:
 
 # Graph page inline JS — vanilla force-directed layout, no external library.
 # Uses plain string (not f-string) to avoid escaping curly braces.
-_GRAPH_JS = """(function () {
+# Where names go on both graphs, and how they are drawn (W-0098).
+_GRAPH_NAMES_JS = """\
+  var LINE_HEIGHT = 14;
+
+  // Place a name beside each dot ({x, y, r, textWidth}, in screen pixels) so that it covers
+  // no dot and no other name. Earlier dots choose first. A dot with no textWidth
+  // gets no name. A name with no free place is null, except that a dot marked
+  // `first` (the page's own item, or one selected or searched for) may cover dots.
+  function placeNames(dots, width, height) {
+    var placed = [];
+    function isFree(box, mayCoverDots) {
+      if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) return false;
+      return placed.every(function (o) {
+        return box.x >= o.x + o.w || o.x >= box.x + box.w ||
+               box.y >= o.y + o.h || o.y >= box.y + box.h;
+      }) && (mayCoverDots || dots.every(function (d) {
+        return box.x >= d.x + d.r || d.x - d.r >= box.x + box.w ||
+               box.y >= d.y + d.r || d.y - d.r >= box.y + box.h;
+      }));
+    }
+    return dots.map(function (d) {
+      if (!d.textWidth) return null;
+      if (d.x < 0 || d.y < 0 || d.x > width || d.y > height) return null;
+      var w = d.textWidth + 4, h = LINE_HEIGHT, gap = d.r + 1;
+      var xs = [d.x + gap, d.x - gap - w, d.x - w / 2, d.x, d.x - w];
+      var ys = [d.y - h / 2, d.y + gap, d.y - gap - h];
+      var boxes = [];
+      ys.forEach(function (y) {
+        xs.forEach(function (x) { boxes.push({x: x, y: y, w: w, h: h}); });
+      });
+      var box = boxes.find(function (b) { return isFree(b, false); }) ||
+        (d.first && boxes.find(function (b) { return isFree(b, true); })) || null;
+      if (box) placed.push(box);
+      return box;
+    });
+  }
+
+  // Draw names last, each on its own patch of background, so no line runs behind the text.
+  // Each dot has {x, y, r, name, colour}, in screen pixels; one with no name is only avoided.
+  function drawNames(ctx, dpr, dots, width, height) {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.font = '11px sans-serif';
+    ctx.textBaseline = 'middle';
+    dots.forEach(function (d) { d.textWidth = d.name ? ctx.measureText(d.name).width : 0; });
+    placeNames(dots, width, height).forEach(function (box, i) {
+      if (!box) return;
+      ctx.fillStyle = '#0a0f18';
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.fillStyle = dots[i].colour;
+      ctx.fillText(dots[i].name, box.x + 2, box.y + box.h / 2);
+    });
+    ctx.restore();
+  }
+"""
+
+_GRAPH_JS = (
+    """\
+(function () {
+"""
+    + _GRAPH_NAMES_JS
+    + """
   var canvas = document.getElementById('graph-canvas');
   var ctx = canvas.getContext('2d');
   var panel = document.getElementById('info-panel');
@@ -3381,7 +3442,11 @@ _GRAPH_JS = """(function () {
   var ticks = 0, MAX_TICKS = 300;
   var animRunning = false;
   var searchQuery = '';
-  var filters = {cites: true, related: true, 'tag-overlap': false, 'theme-overlap': false};
+  // The buttons say which lines are drawn; the page sets how they start.
+  var filters = {};
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    filters[btn.dataset.rel] = btn.getAttribute('aria-pressed') === 'true';
+  });
   var REST = 120;
 
   function resize() {
@@ -3543,7 +3608,7 @@ _GRAPH_JS = """(function () {
     ctx.scale(transform.scale, transform.scale);
     var showLabels = transform.scale >= 0.55;
     var R = 6 / transform.scale;
-    var i, e, s, t, n, isSelected, dim, matched;
+    var i, e, s, t, n, isSelected, dim, matched, dots = [];
     var q = searchQuery.trim().toLowerCase();
     for (i = 0; i < edges.length; i++) {
       e = edges[i];
@@ -3572,14 +3637,20 @@ _GRAPH_JS = """(function () {
       ctx.globalAlpha = dim ? 0.15 : 1.0;
       ctx.fill();
       ctx.globalAlpha = 1.0;
-      if (showLabels && !dim) {
-        ctx.fillStyle = matched ? '#f59e0b' : (isSelected ? '#f59e0b' : '#94a3b8');
-        ctx.font = (10 / transform.scale) + 'px sans-serif';
-        var label = n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 24);
-        ctx.fillText(label, n.x + R + 2, n.y + 3 / transform.scale);
-      }
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: (isSelected || matched ? R * 1.6 : R) * transform.scale,
+        first: isSelected || matched,
+        colour: isSelected || matched ? '#f59e0b' : '#94a3b8',
+        name: dim ? '' : n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 24)
+      });
     }
     ctx.restore();
+    // While the dots are still moving, names would only flicker.
+    if (!showLabels || animRunning) return;
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, canvas.width / dpr, canvas.height / dpr);
   }
 
   function startAnim() {
@@ -3594,8 +3665,8 @@ _GRAPH_JS = """(function () {
       draw();
       requestAnimationFrame(animStep);
     } else {
-      draw();
       animRunning = false;
+      draw();
     }
   }
 
@@ -3778,7 +3849,7 @@ _GRAPH_JS = """(function () {
     btn.addEventListener('click', function() {
       var rel = btn.dataset.rel;
       filters[rel] = !filters[rel];
-      btn.classList.toggle('off', !filters[rel]);
+      btn.setAttribute('aria-pressed', String(filters[rel]));
       redraw();
     });
   });
@@ -3808,6 +3879,7 @@ _GRAPH_JS = """(function () {
     });
 })();
 """
+)
 
 
 # ---------------------------------------------------------------------------
@@ -3835,8 +3907,47 @@ _MINI_GRAPH_CSS = """\
 </style>
 """
 
-_MINI_GRAPH_JS = """\
+# Which items the item-page graph shows. A plain function, so tests can run it without a browser.
+_MINI_GRAPH_CHOICE_JS = """\
+  // The items this one cites or is related to. If there are none, the closest by shared
+  // themes and tags. Never more than the graph has lines of text for, strongest first.
+  function chooseNeighbours(allEdges, focal, height) {
+    var declared = {}, overlap = {};
+    allEdges.forEach(function (e) {
+      if (e.source !== focal && e.target !== focal) return;
+      var other = e.source === focal ? e.target : e.source;
+      if (other === focal) return;
+      var group = (e.rel === 'cites' || e.rel === 'related') ? declared : overlap;
+      group[other] = Math.max(group[other] || 0, e.weight || 1);
+    });
+    var isDeclared = Object.keys(declared).length > 0;
+    var group = isDeclared ? declared : overlap;
+    var slugs = Object.keys(group).sort(function (a, b) {
+      return group[b] - group[a] || (a < b ? -1 : 1);
+    });
+    var shown = slugs.slice(0, Math.floor(height / LINE_HEIGHT));
+    var isShown = {};
+    shown.forEach(function (slug) { isShown[slug] = true; });
+    isShown[focal] = true;
+    var edges = allEdges.filter(function (e) {
+      if (!isShown[e.source] || !isShown[e.target]) return false;
+      if (isDeclared) return e.rel === 'cites' || e.rel === 'related';
+      return e.source === focal || e.target === focal;
+    });
+    var kind = isDeclared ? 'linked item' : 'item';
+    var text = (shown.length < slugs.length ? shown.length + ' of ' : '') + slugs.length + ' ' +
+      kind + (slugs.length === 1 ? '' : 's') + (isDeclared ? '' : ' with a shared theme or tag');
+    return {isShown: isShown, edges: edges, text: text};
+  }
+"""
+
+_MINI_GRAPH_JS = (
+    """\
 (function () {
+"""
+    + _GRAPH_NAMES_JS
+    + _MINI_GRAPH_CHOICE_JS
+    + """
   var FOCAL = window.GRAPH_FOCAL_SLUG;
   var canvas = document.getElementById('mini-graph-canvas');
   if (!canvas || !FOCAL) return;
@@ -3869,24 +3980,8 @@ _MINI_GRAPH_JS = """\
     var dpr = window.devicePixelRatio || 1;
     var W = canvas.width / dpr, H = canvas.height / dpr;
     REST = Math.max(40, Math.min(W, H) / 5);
-    var neighborSlugs = {};
-    neighborSlugs[FOCAL] = true;
-    var localEdges = [], seen = {};
-    data.edges.forEach(function(e) {
-      if (e.source === FOCAL || e.target === FOCAL) {
-        neighborSlugs[e.source] = true;
-        neighborSlugs[e.target] = true;
-        seen[e.source + '|' + e.target] = true;
-        localEdges.push(e);
-      }
-    });
-    data.edges.forEach(function(e) {
-      if (neighborSlugs[e.source] && neighborSlugs[e.target] &&
-          !seen[e.source + '|' + e.target]) {
-        localEdges.push(e);
-      }
-    });
-    var localNodes = data.nodes.filter(function(n) { return neighborSlugs[n.slug]; });
+    var choice = chooseNeighbours(data.edges, FOCAL, H);
+    var localNodes = data.nodes.filter(function(n) { return choice.isShown[n.slug]; });
     var n = localNodes.length;
     var r = Math.min(W, H) * 0.40;
     nodes = localNodes.map(function(nd, i) {
@@ -3900,17 +3995,14 @@ _MINI_GRAPH_JS = """\
     });
     nodeMap = {};
     nodes.forEach(function(nd) { nodeMap[nd.slug] = nd; });
-    edges = localEdges.map(function(e) {
+    edges = choice.edges.map(function(e) {
       return Object.assign({}, e, {
         sourceNode: nodeMap[e.source],
         targetNode: nodeMap[e.target]
       });
     }).filter(function(e) { return e.sourceNode && e.targetNode; });
     var countEl = document.getElementById('mini-graph-count');
-    if (countEl) {
-      var c = n - 1;
-      countEl.textContent = c + ' direct connection' + (c !== 1 ? 's' : '');
-    }
+    if (countEl) countEl.textContent = choice.text;
   }
 
   function tick() {
@@ -3969,6 +4061,7 @@ _MINI_GRAPH_JS = """\
       ctx.stroke();
       ctx.globalAlpha = 1.0;
     }
+    var dots = [];
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var nr = n.isFocal ? R * 2.2 : R;
@@ -3976,12 +4069,18 @@ _MINI_GRAPH_JS = """\
       ctx.arc(n.x, n.y, nr, 0, Math.PI * 2);
       ctx.fillStyle = n.isFocal ? '#f59e0b' : (n.type === 'synthesis' ? '#a78bfa' : '#2dd4bf');
       ctx.fill();
-      ctx.fillStyle = n.isFocal ? '#fbbf24' : '#94a3b8';
-      ctx.font = ((n.isFocal ? 10 : 9) / transform.scale) + 'px sans-serif';
-      var label = n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 26);
-      ctx.fillText(label, n.x + nr + 3 / transform.scale, n.y + 3 / transform.scale);
+      dots.push({
+        x: n.x * transform.scale + transform.x,
+        y: n.y * transform.scale + transform.y,
+        r: nr * transform.scale,
+        first: n.isFocal,
+        colour: n.isFocal ? '#fbbf24' : '#94a3b8',
+        name: n.slug.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').slice(0, 26)
+      });
     }
     ctx.restore();
+    dots.sort(function(a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+    drawNames(ctx, dpr, dots, W, H);
   }
 
   function startAnim() {
@@ -4139,6 +4238,7 @@ _MINI_GRAPH_JS = """\
     });
 })();
 """
+)
 
 
 def build_graph_page() -> str:
@@ -4164,8 +4264,8 @@ def build_graph_page() -> str:
           color: var(--text); font-family: inherit; font-size: var(--text-xs);
           cursor: pointer; transition: opacity 0.15s; }
         .filter-btn:hover { border-color: var(--text-muted); }
-        .filter-btn.off { color: var(--text-muted); border-style: dashed; }
-        .filter-btn.off .fdot { opacity: 0.3; }
+        .filter-btn[aria-pressed="false"] { color: var(--text-muted); border-style: dashed; }
+        .filter-btn[aria-pressed="false"] .fdot { opacity: 0.3; }
         .filter-btn .fdot { width: 8px; height: 8px; border-radius: 50%;
           display: inline-block; flex-shrink: 0; }
         .fcount { color: var(--text-muted); }
@@ -4207,10 +4307,11 @@ def build_graph_page() -> str:
         """)
 
     buttons: list[str] = []
-    for rel, color, _default in _GRAPH_RELATION_META:
+    for rel, color, is_on in _GRAPH_RELATION_META:
         slug = rel.replace("-overlap", "")
         buttons.append(
-            f'<button class="filter-btn" id="filter-{slug}" data-rel="{rel}">'
+            f'<button class="filter-btn" id="filter-{slug}" data-rel="{rel}"'
+            f' aria-pressed="{str(is_on).lower()}">'
             f'<span class="fdot" style="background:{color}"></span>'
             f'{rel} <span class="fcount">…</span></button>'
         )
