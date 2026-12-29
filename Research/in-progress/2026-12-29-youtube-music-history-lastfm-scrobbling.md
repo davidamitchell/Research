@@ -233,8 +233,9 @@ Everything marked *open* below depends on these. They are not to be filled in by
 | | Late, or with uneven delays | Skips cannot be judged. Remove section 3 and send every new entry |
 | | Never, for one device | This design cannot cover that device. It needs a scrobbler on the device itself |
 | B. Where new plays appear | Always at the top, in the order played | Section 2 stands |
-| | Anywhere else | Section 2 is wrong: it would send the tracks above the late entry again. Redesign it before building |
-| C. A repeat after other music | The old entry moves to the top, or a second entry is added at the top | Section 2 stands |
+| | Anywhere else | Section 2 would miss those plays. Redesign it before building |
+| C. A repeat after other music | The old entry moves to the top | Section 2 stands, with the "moves" form of 2.3 |
+| | A second entry is added at the top | Section 2 stands, with the "adds" form of 2.3 |
 | | Nothing changes | These repeats cannot be counted. Record it as a limit |
 | D. The same track twice in a row | A second entry is added | It is counted |
 | | Nothing changes | It cannot be counted. Record it as a limit |
@@ -261,18 +262,24 @@ One test shows what happened once. If A or C differs between devices or tries, t
 2.1 On the first run, save the reading and send nothing.
    - Check: a first run against a history of 200 entries sends nothing.
 
-2.2 After that, new entries are the fewest at the top of the reading that explain the change. Take that many off the top. Every entry left must then be either in the saved list, in the same order, or older than everything in the saved list. Saved entries may be missing from the reading.
+2.2 After that, new entries are the fewest at the top of the reading that explain the change. An entry is *known* if its track is in the saved list. Taking the new entries off the top must leave a list that starts with a known entry, and whose known entries are in the same order as in the saved list. Saved entries may be missing from it.
    - Check: one new track, one older track repeated, and both together give exactly those tracks, oldest first.
    - Check: an unchanged reading gives nothing.
 
-2.3 The new saved list is the new entries, followed by the old saved list without the entries that moved up. Entries missing from the reading stay in it, because YouTube Music sometimes leaves a block out and returns it later. The saved list need be no longer than the longest reading so far.
-   - Check: a reading with a block of ten missing gives nothing, and nothing when the block returns. A new track played in between is found once.
+2.3 Then update the saved list:
+   - Put the new entries at the top.
+   - Keep saved entries that are missing from the reading, because YouTube Music sometimes leaves a block out and returns it later.
+   - Add unknown entries found lower down where the reading shows them, and do not send them. They are older entries that came into view.
+   - *Open: C.* If a repeat moves its entry, remove the old one. If a repeat adds an entry, keep both.
+   - The list need be no longer than the longest reading so far.
+   - Check: a reading with a block of ten missing gives nothing, and nothing when the block returns, even if it was missing on the first run. A new track played in between is found once.
    - Check: after the owner deletes one history entry, the next new track is found as usual.
+   - Check: a repeat is found once, and the same reading a second time gives nothing.
 
 2.4 Compare every entry the reading returns, with no fixed limit.
    - Check: repeating the oldest track in a reading finds one new entry.
 
-2.5 Hold the reading when no number of entries explains the change, or when more entries would be new than are recognised. To hold means to send nothing and keep the saved list.
+2.5 Hold the reading when no known entry is left below the new ones, or when more known entries would be new than are left. To hold means to send nothing and keep the saved list.
    - Check: a reading that shares nothing with the saved list is held. When the usual list returns with one new track, only that track is found.
 
 2.6 Save the list, the new entries and the times they were first seen in one step, so that a crash loses none of them.
@@ -303,7 +310,7 @@ One test shows what happened once. If A or C differs between devices or tries, t
 4.1 A play's time is when its entry was first seen.
    - Check: an entry first seen at 12:00:00 is sent with that time.
 
-4.2 When several entries are found together, the newest keeps the time of the reading. Each earlier one is placed before the next by its own length, or by 4 minutes when no length is given.
+4.2 When several entries are found together, the newest keeps the time of the reading. Each earlier one is placed before the next by its own length, or by 4 minutes when no length is given. These are only the times sent to Last.fm. Section 3 always uses the time first seen.
    - Check: three 4-minute tracks found at 12:00 get 11:52, 11:56 and 12:00.
 
 **5. Sending to Last.fm**
@@ -345,9 +352,11 @@ One test shows what happened once. If A or C differs between devices or tries, t
 - Give exact play times. A time is right to within one reading interval, plus however long the entry took to appear.
 - Notice a pause. A track paused before its play mark, with nothing played after it, is sent as a play.
 - Judge skips made while it was not reading. Those tracks are sent.
+- Notice skips in tracks of a minute or less. Their play mark comes within one reading interval, so they are sent.
+- Count the top track again when it is repeated straight after a new one and both arrive in one reading.
 - Judge two devices playing at once. A track counts as skipped when another device starts one before its play mark.
 - Notice an album repeated in full while it was off, if that leaves the list as it was.
-- Accept a gap in which more was played than one reading can show beside what it recognises. The reading is held and the owner is alerted.
+- Recover from a gap so long that one reading shows nothing it knows. The reading is held and the owner is alerted.
 - Check whether another scrobbler already sent the same play. The owner should turn off any other YouTube Music scrobbler.
 - Import older listening, correct track names, sync liked songs or show a web page.
 
@@ -366,8 +375,9 @@ Recommended: [ytmusicapi](https://github.com/sigma67/ytmusicapi), used only to r
 
 ### Checks made on this draft
 
-- An independent review on 2026-12-29 found that the first version of section 2 could never hold a reading, and that one deleted history entry would have stopped it for good. Both are fixed here, along with its points on gaps, skips and setup.
-- The new section 2 was run in a throwaway simulation of 1,500 readings, one in ten with a block missing. It sent nothing twice and found 1,491 of 1,492 plays. The history was assumed to move a repeat to the top.
+- Two rounds of independent review on 2026-12-29. The first version of section 2 could never hold a reading, and one deleted history entry would have stopped it for good. The second version found the same repeat over and over if a repeat adds an entry. Section 2 above is the third version.
+- The third version was run in a throwaway simulation of 1,500 readings, one in ten with a block missing, once for each form of 2.3. It found 1,491 of 1,492 plays when repeats move the entry, and all 1,492 when they add one. It found nothing that had not been played.
+- The simulation covers section 2 only, on made-up histories. The other sections have been reviewed but not run.
 
 ### To check when building
 
