@@ -35,6 +35,7 @@ An answer names what the history does and does not reveal about repeats, skips, 
 - Whether "the smallest set of plays at the top that explains the change" finds the right plays
 - Existing self-hosted tools, judged from their source code
 - Scrobbling on each device instead of from the history
+- A specification for a simple scrobbler of our own (added 2026-12-29)
 
 **Out of scope:**
 - Writing any scrobbling software
@@ -56,6 +57,7 @@ Last.fm has no built-in link to YouTube Music. The answer decides whether to run
 2. Does the smallest-set rule give the right plays under each behaviour in 1?
 3. What does each existing tool do in the same cases?
 4. Which jobs would still need new software? (depends on 1 to 3)
+5. What must a simple scrobbler of our own do, stated so that each behaviour can be checked? (added 2026-12-29, when the owner chose to specify one rather than trial multi-scrobbler; the device test in 1c settles its open points)
 
 ## Sources
 
