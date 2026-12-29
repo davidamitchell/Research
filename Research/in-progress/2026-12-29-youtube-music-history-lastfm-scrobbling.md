@@ -203,3 +203,181 @@ Questions that surfaced during research but are out of scope for this item. Each
 - Type: # skill | tool | agent | knowledge | backlog-item
 - Description:
 - Links:
+
+---
+
+## Specification (draft)
+
+Status on 2026-12-29: draft, not agreed. Nothing is to be built from it until the device test results are in and the owner agrees it.
+
+### Purpose
+
+Each track played on a YouTube Music account, on any device, appears once on the owner's Last.fm profile. The Google session stays on the owner's own machine.
+
+### Words used
+
+- **Reading**: one fetch of the account's listening history, newest first. It lists tracks with a day label and no play times.
+- **Entry**: one line of a reading. **Track**: what an entry points to, known by its YouTube video id.
+- **Saved list**: the entries the program knows about, newest first, built from the readings it has accepted.
+- **First seen**: the time of the reading in which an entry was found.
+- **Play**: an entry judged to have been listened to. Last.fm's own rule is used: the track is longer than 30 seconds, and was played for half its length or 4 minutes, whichever comes first. That point is the track's **play mark**.
+- **Gap**: any stretch in which at least one reading was missed, because the program was off, the reading failed or it was held.
+
+### Open points the device test decides
+
+Everything marked *open* below depends on these. They are not to be filled in by guessing.
+
+| Open point | If the test shows | Then |
+|---|---|---|
+| A. How soon plays appear | Quickly, and with delays that differ by less than one reading interval | Skips can be judged by time (section 3) |
+| | Late, or with uneven delays | Skips cannot be judged. Remove section 3 and send every new entry |
+| | Never, for one device | This design cannot cover that device. It needs a scrobbler on the device itself |
+| B. Where new plays appear | Always at the top, in the order played | Section 2 stands |
+| | Anywhere else | Section 2 is wrong: it would send the tracks above the late entry again. Redesign it before building |
+| C. A repeat after other music | The old entry moves to the top, or a second entry is added at the top | Section 2 stands |
+| | Nothing changes | These repeats cannot be counted. Record it as a limit |
+| D. The same track twice in a row | A second entry is added | It is counted |
+| | Nothing changes | It cannot be counted. Record it as a limit |
+| E. A track skipped after 5 seconds | It is in the history | Section 3 is needed |
+| | It is not in the history | Section 3 stays. Longer skips may still be recorded, so test one of about a minute before removing anything |
+
+One test shows what happened once. If A or C differs between devices or tries, treat it as the worse result.
+
+### Behaviour
+
+**1. Reading the history**
+
+1.1 Read the history every 30 seconds. *Open: A.* The basis is Last.fm's 30-second minimum: a longer interval can hide a whole track that is long enough to count. If skips cannot be judged, every 5 minutes is enough.
+   - Check: over ten minutes, about 20 readings are logged and no two overlap.
+
+1.2 When a reading fails, keep the saved list and try again. If the server states a waiting time, wait at least that long. Otherwise double the wait after each failure, up to 5 minutes.
+   - Check: with the history made to fail, the saved list is unchanged and the waits grow to 5 minutes and stay there.
+
+1.3 An empty reading, or one that cannot be understood, is a failed reading.
+   - Check: an empty reading after a full one sends nothing and leaves the saved list unchanged.
+
+**2. Finding new entries**
+
+2.1 On the first run, save the reading and send nothing.
+   - Check: a first run against a history of 200 entries sends nothing.
+
+2.2 After that, new entries are the fewest at the top of the reading that explain the change. Take that many off the top. Every entry left must then be either in the saved list, in the same order, or older than everything in the saved list. Saved entries may be missing from the reading.
+   - Check: one new track, one older track repeated, and both together give exactly those tracks, oldest first.
+   - Check: an unchanged reading gives nothing.
+
+2.3 The new saved list is the new entries, followed by the old saved list without the entries that moved up. Entries missing from the reading stay in it, because YouTube Music sometimes leaves a block out and returns it later. The saved list need be no longer than the longest reading so far.
+   - Check: a reading with a block of ten missing gives nothing, and nothing when the block returns. A new track played in between is found once.
+   - Check: after the owner deletes one history entry, the next new track is found as usual.
+
+2.4 Compare every entry the reading returns, with no fixed limit.
+   - Check: repeating the oldest track in a reading finds one new entry.
+
+2.5 Hold the reading when no number of entries explains the change, or when more entries would be new than are recognised. To hold means to send nothing and keep the saved list.
+   - Check: a reading that shares nothing with the saved list is held. When the usual list returns with one new track, only that track is found.
+
+2.6 Save the list, the new entries and the times they were first seen in one step, so that a crash loses none of them.
+   - Check: stop the program just before and just after that step, then start it. Each entry is found exactly once.
+
+**3. Telling plays from skips** *(open: A and E)*
+
+3.1 The newest entry waits until its play mark has passed since it was first seen.
+   - Check: a 4-minute track first seen at 12:00:00 is not queued before 12:02:00.
+
+3.2 A waiting entry was skipped if a newer entry was first seen more than one reading interval before its play mark. It is not sent. Closer than that, readings are too coarse to tell, so it counts as a play.
+   - Check: a 4-minute track followed 30 seconds later by another is not sent. One followed 1 minute 50 seconds later is.
+
+3.3 If a reading at or after the play mark shows nothing newer, it is a play and is queued.
+   - Check: the last track of the day is queued without another track following it.
+
+3.4 A track of 30 seconds or less is never sent. A track with no stated length has its play mark at 4 minutes.
+   - Check: a 25-second track is never sent. A track with no length is queued after 4 minutes.
+
+3.5 When several entries are found in one reading and there was no gap, the older ones are judged by 3.2, as if the next had followed at once. *Depends on the owner's answer about offline listening, below.*
+   - Check: three 4-minute tracks found together send at most the newest.
+
+3.6 A gap hides when things happened. Queue every entry the gap makes impossible to judge: one that was waiting when the gap began and has something newer above it, and all but the newest of those found after it. The newest waits as in 3.1.
+   - Check: after two hours switched off, five new tracks are found. Four are queued at once and the fifth after its play mark.
+
+**4. Play times**
+
+4.1 A play's time is when its entry was first seen.
+   - Check: an entry first seen at 12:00:00 is sent with that time.
+
+4.2 When several entries are found together, the newest keeps the time of the reading. Each earlier one is placed before the next by its own length, or by 4 minutes when no length is given.
+   - Check: three 4-minute tracks found at 12:00 get 11:52, 11:56 and 12:00.
+
+**5. Sending to Last.fm**
+
+5.1 The owner sets it up once, with a Last.fm API key and secret of their own, by approving the program on Last.fm's own page. The program keeps the session key Last.fm returns and never asks for the password.
+   - Check: no password is asked for or stored anywhere.
+
+5.2 Queue every play on disk before sending it. Remove it only when Last.fm says it was accepted.
+   - Check: with Last.fm unreachable for a day, every play from that day arrives once it is back, with its original time.
+
+5.3 Send the title, the first listed artist and the album if there is one. Send only songs and music videos. An entry with no title, artist or video id is logged and not sent.
+   - Check: a podcast episode is not sent. A track with two artists is sent under the first.
+
+5.4 When Last.fm is offline, busy, over its daily limit, or gives no answer, try again later with the same time. When it refuses a play for any other reason, record the play and the reason, and carry on with the next.
+   - Check: one refused play does not stop the plays behind it.
+
+5.5 When Last.fm says the session key is no longer valid, stop sending, keep the queue and send an alert.
+   - Check: after approving again, the queued plays are sent.
+
+**6. Telling the owner when it stops working**
+
+6.1 Send one alert when no reading has been accepted for an hour, whatever the cause: an expired Google sign-in, a held reading or a change at Google. Include the error, or say that the reading was held. Send one more when it works again.
+   - Check: an expired sign-in gives one alert, not one for each reading.
+
+6.2 Send one alert when plays have waited in the queue for a day.
+   - Check: a day without Last.fm gives one alert.
+
+6.3 Give the owner one command, "start from now". It accepts the current list without sending anything, for when a held reading never clears. Replacing an expired Google sign-in must not need it.
+   - Check: after the command, the next new track is found as usual.
+
+**7. Secrets**
+
+7.1 The Google session and the Last.fm secret and keys stay in the program's own data folder. They are sent only to Google and to Last.fm, and never appear in a log, an alert or the source code.
+   - Check: a search of the logs, the alerts and the source code after a full test run finds neither.
+
+### What it will not do
+
+- Recover plays the history does not show.
+- Give exact play times. A time is right to within one reading interval, plus however long the entry took to appear.
+- Notice a pause. A track paused before its play mark, with nothing played after it, is sent as a play.
+- Judge skips made while it was not reading. Those tracks are sent.
+- Judge two devices playing at once. A track counts as skipped when another device starts one before its play mark.
+- Notice an album repeated in full while it was off, if that leaves the list as it was.
+- Accept a gap in which more was played than one reading can show beside what it recognises. The reading is held and the owner is alerted.
+- Check whether another scrobbler already sent the same play. The owner should turn off any other YouTube Music scrobbler.
+- Import older listening, correct track names, sync liked songs or show a web page.
+
+### Reading the history: which library
+
+Recommended: [ytmusicapi](https://github.com/sigma67/ytmusicapi), used only to read the history.
+
+- [fact] It is MIT-licensed, needs Python 3.10 or later, and depends on one other package. Its latest changes were on 2026-12-25.
+- [fact] One call returns the history newest first, with the video id, title, artists, album, length and day label.
+- [fact] It needs request headers copied once from a signed-in browser.
+- [fact] The alternative, [YouTube.js](https://github.com/LuanRT/YouTube.js), is what multi-scrobbler uses. multi-scrobbler has its own code to recover missing artists and to read the day labels.
+- [fact] It drops the server's stated waiting time from its errors. Rule 1.2 needs a request session of our own passed to it, which it allows.
+- [inference] ytmusicapi leaves less code to maintain. When Google changes the history page, the fix is usually a library update.
+
+**A risk the device test does not cover.** Sources disagree on how long the copied sign-in lasts. ytmusicapi says about two years. The authors of ytmusic-scrobbler-web say copies die within hours when the same browser session stays in use. multi-scrobbler advises copying from a private window. Try this first when building: copy a sign-in from a private window, close the window and read the history for a week. If it does not last, the design needs a way to renew it.
+
+### Checks made on this draft
+
+- An independent review on 2026-12-29 found that the first version of section 2 could never hold a reading, and that one deleted history entry would have stopped it for good. Both are fixed here, along with its points on gaps, skips and setup.
+- The new section 2 was run in a throwaway simulation of 1,500 readings, one in ten with a block missing. It sent nothing twice and found 1,491 of 1,492 plays. The history was assumed to move a repeat to the top.
+
+### To check when building
+
+- Whether Last.fm stores one play or two when the same play is sent twice with the same time. This matters when an answer is lost (5.3).
+- How many entries one reading returns. It sets how long the program can be off without losing plays.
+- Whether podcast episodes in the history can be told from songs (5.3).
+- How old a play Last.fm still accepts (5.4).
+
+### Choices for the owner
+
+1. **Offline listening.** Tracks played offline may arrive all at once later, which looks the same as skipping quickly through them. If the owner listens offline, tracks that arrive together should all be sent, and quick skips will be sent too. If not, 3.5 stands.
+2. **Where it lives.** Recommended: a repository of its own, private to begin with. It changes for different reasons than the Research repository does.
+3. **How alerts arrive** (section 6). Not needed until it is built.
