@@ -42,7 +42,7 @@ An answer names what the history does and does not reveal about repeats, skips, 
 - Hosted services that hold the user's Google session
 - Importing past listening
 
-**Constraints:** YouTube Music publishes no history interface, so its behaviour is known only from observation. Sources are tool source code, maintainers' reports and a device test by the account owner.
+**Constraints:** YouTube Music publishes no history interface, so its behaviour is known only from observation. Sources are tool source code, maintainers' reports and a device test on one account.
 
 ## Context
 
@@ -57,7 +57,7 @@ Last.fm has no built-in link to YouTube Music. The answer decides whether to run
 2. Does the smallest-set rule give the right plays under each behaviour in 1?
 3. What does each existing tool do in the same cases?
 4. Which jobs would still need new software? (depends on 1 to 3)
-5. What must a simple scrobbler of our own do, stated so that each behaviour can be checked? (added 2026-12-29, when the owner chose to specify one rather than trial multi-scrobbler; the device test in 1c settles its open points)
+5. What must a simple scrobbler of our own do, stated so that each behaviour can be checked? (added 2026-12-29. A simple one is specified instead of trialling multi-scrobbler, because the job is small, and multi-scrobbler needs a pre-release build to leave out skips and misses plays made while it is off. The device test in 1c settles the open points)
 
 ## Sources
 
@@ -208,11 +208,11 @@ Questions that surfaced during research but are out of scope for this item. Each
 
 ## Specification (draft)
 
-Status on 2026-12-29: draft, not agreed. Nothing is to be built from it until the device test results are in and the owner agrees it.
+Status on 2026-12-29: draft. Nothing is to be built from it until the device test results are in and its open points are settled.
 
 ### Purpose
 
-Each track played on a YouTube Music account, on any device, appears once on the owner's Last.fm profile. The Google session stays on the owner's own machine.
+Each track played on a YouTube Music account, on any device, appears once on the matching Last.fm profile. The Google session stays on the machine that runs the program.
 
 ### Words used
 
@@ -273,7 +273,7 @@ One test shows what happened once. If A or C differs between devices or tries, t
    - *Open: C.* If a repeat moves its entry, remove the old one. If a repeat adds an entry, keep both.
    - The list need be no longer than the longest reading so far.
    - Check: a reading with a block of ten missing gives nothing, and nothing when the block returns, even if it was missing on the first run. A new track played in between is found once.
-   - Check: after the owner deletes one history entry, the next new track is found as usual.
+   - Check: after the user deletes one history entry, the next new track is found as usual.
    - Check: a repeat is found once, and the same reading a second time gives nothing.
 
 2.4 Compare every entry the reading returns, with no fixed limit.
@@ -299,7 +299,7 @@ One test shows what happened once. If A or C differs between devices or tries, t
 3.4 A track of 30 seconds or less is never sent. A track with no stated length has its play mark at 4 minutes.
    - Check: a 25-second track is never sent. A track with no length is queued after 4 minutes.
 
-3.5 When several entries are found in one reading and there was no gap, the older ones are judged by 3.2, as if the next had followed at once. *Depends on the owner's answer about offline listening, below.*
+3.5 When several entries are found in one reading and there was no gap, the older ones are judged by 3.2, as if the next had followed at once. *Depends on whether tracks are played offline, below.*
    - Check: three 4-minute tracks found together send at most the newest.
 
 3.6 A gap hides when things happened. Queue every entry the gap makes impossible to judge: one that was waiting when the gap began and has something newer above it, and all but the newest of those found after it. The newest waits as in 3.1.
@@ -315,7 +315,7 @@ One test shows what happened once. If A or C differs between devices or tries, t
 
 **5. Sending to Last.fm**
 
-5.1 The owner sets it up once, with a Last.fm API key and secret of their own, by approving the program on Last.fm's own page. The program keeps the session key Last.fm returns and never asks for the password.
+5.1 It is set up once, with the user's own Last.fm API key and secret, by approving the program on Last.fm's own page. The program keeps the session key Last.fm returns and never asks for the password.
    - Check: no password is asked for or stored anywhere.
 
 5.2 Queue every play on disk before sending it. Remove it only when Last.fm says it was accepted.
@@ -330,7 +330,7 @@ One test shows what happened once. If A or C differs between devices or tries, t
 5.5 When Last.fm says the session key is no longer valid, stop sending, keep the queue and send an alert.
    - Check: after approving again, the queued plays are sent.
 
-**6. Telling the owner when it stops working**
+**6. Alerts when it stops working**
 
 6.1 Send one alert when no reading has been accepted for an hour, whatever the cause: an expired Google sign-in, a held reading or a change at Google. Include the error, or say that the reading was held. Send one more when it works again.
    - Check: an expired sign-in gives one alert, not one for each reading.
@@ -338,7 +338,7 @@ One test shows what happened once. If A or C differs between devices or tries, t
 6.2 Send one alert when plays have waited in the queue for a day.
    - Check: a day without Last.fm gives one alert.
 
-6.3 Give the owner one command, "start from now". It accepts the current list without sending anything, for when a held reading never clears. Replacing an expired Google sign-in must not need it.
+6.3 Provide one command, "start from now". It accepts the current list without sending anything, for when a held reading never clears. Replacing an expired Google sign-in must not need it.
    - Check: after the command, the next new track is found as usual.
 
 **7. Secrets**
@@ -356,8 +356,8 @@ One test shows what happened once. If A or C differs between devices or tries, t
 - Count the top track again when it is repeated straight after a new one and both arrive in one reading.
 - Judge two devices playing at once. A track counts as skipped when another device starts one before its play mark.
 - Notice an album repeated in full while it was off, if that leaves the list as it was.
-- Recover from a gap so long that one reading shows nothing it knows. The reading is held and the owner is alerted.
-- Check whether another scrobbler already sent the same play. The owner should turn off any other YouTube Music scrobbler.
+- Recover from a gap so long that one reading shows nothing it knows. The reading is held and the user is alerted.
+- Check whether another scrobbler already sent the same play. The user should turn off any other YouTube Music scrobbler.
 - Import older listening, correct track names, sync liked songs or show a web page.
 
 ### Reading the history: which library
@@ -386,8 +386,8 @@ Recommended: [ytmusicapi](https://github.com/sigma67/ytmusicapi), used only to r
 - Whether podcast episodes in the history can be told from songs (5.3).
 - How old a play Last.fm still accepts (5.4).
 
-### Choices for the owner
+### Choices still open
 
-1. **Offline listening.** Tracks played offline may arrive all at once later, which looks the same as skipping quickly through them. If the owner listens offline, tracks that arrive together should all be sent, and quick skips will be sent too. If not, 3.5 stands.
+1. **Offline listening.** Tracks played offline may arrive all at once later, which looks the same as skipping quickly through them. If offline listening matters, tracks that arrive together should all be sent, and quick skips will be sent too. If not, 3.5 stands.
 2. **Where it lives.** Recommended: a repository of its own, private to begin with. It changes for different reasons than the Research repository does.
 3. **How alerts arrive** (section 6). Not needed until it is built.
