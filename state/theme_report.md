@@ -1,9 +1,9 @@
 # Theme Report
 
 **Canonical themes in vocabulary:** 22  
-**Items scanned:** 479  
-**Items with themes:** 477  
-**Uncovered items (no themes:):** 2  
+**Items scanned:** 482  
+**Items with themes:** 482  
+**Uncovered items (no themes:):** 0  
 **Near-duplicate vocabulary candidates:** 0  
 **Stray (non-vocabulary) themes in corpus:** 38  
 **Unused canonical themes:** 0
@@ -15,8 +15,7 @@
 > Items without a `themes:` field. These should be enriched via `enrich-items.yml`.
 > If count is 0, coverage is complete.
 
-- `2026-05-19-align-strategic-relevance-with-low-effort-knowledge-pathways`
-- `2026-06-10-ai-productivity-quality-governance-open-questions`
+✅ All items have `themes:` — coverage is complete.
 
 ---
 
@@ -51,28 +50,28 @@ _All canonical themes are in use._
 
 | Theme | Item count |
 |---|---|
-| `agentic-ai` | 246 |
-| `tools-infrastructure` | 230 |
-| `governance-policy` | 228 |
-| `ai-architecture` | 159 |
+| `agentic-ai` | 248 |
+| `tools-infrastructure` | 231 |
+| `governance-policy` | 230 |
+| `ai-architecture` | 160 |
 | `security-risk` | 121 |
-| `knowledge-management` | 111 |
-| `benchmarks-eval` | 105 |
-| `organisational-design` | 104 |
+| `knowledge-management` | 115 |
+| `benchmarks-eval` | 108 |
+| `organisational-design` | 105 |
 | `workforce-skills` | 73 |
 | `cost-performance` | 69 |
 | `llm-reasoning` | 54 |
-| `memory-context` | 52 |
+| `memory-context` | 54 |
 | `mlops-deployment` | 52 |
-| `software-engineering` | 51 |
+| `software-engineering` | 52 |
+| `enterprise-adoption` | 47 |
 | `knowledge-graphs` | 46 |
 | `rag-retrieval` | 45 |
-| `enterprise-adoption` | 44 |
 | `consciousness-cognition` | 26 |
 | `formal-methods` | 26 |
 | `regulatory-compliance` | 24 |
-| `human-ai-interaction` | 15 |
-| `multi-agent` | 13 |
+| `human-ai-interaction` | 16 |
+| `multi-agent` | 14 |
 | `organisational-learning` | 4 |
 | `causal-inference` | 2 |
 | `causal-modeling` | 2 |
