@@ -2143,3 +2143,5 @@ A pull request whose commits or title carry an AI session link or AI credit line
 AI tools add session links and AI credit lines to commits and pull request text by default, so each repository needs the refusal enforced, not only written down.
 
 ### Notes
+
+- 2027-01-02: The research, review, synthesis and evaluation workflows commit through Copilot, which adds its co-author line and pushes straight to main. Each now strips credit lines as it commits.

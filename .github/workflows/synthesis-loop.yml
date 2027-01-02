@@ -77,6 +77,12 @@ jobs:
       - name: Install GitHub Copilot CLI
         run: npm install -g @github/copilot
 
+      - name: Keep AI credit lines out of commits
+        run: |
+          cp .github/scripts/attribution_check.py "$RUNNER_TEMP/attribution_check.py"
+          printf '#!/bin/sh\nexec python3 "%s/attribution_check.py" strip "$1"\n' "$RUNNER_TEMP" > .git/hooks/commit-msg
+          chmod +x .git/hooks/commit-msg
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
