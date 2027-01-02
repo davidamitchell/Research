@@ -1,0 +1,38 @@
+name: No AI attribution
+
+# Refuses AI session links and AI credit lines (W-0101). Other repositories call this workflow, so the rule
+# changes in one place.
+on:
+  workflow_call:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Fetch the repository being checked
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Fetch the check
+        if: github.repository != 'davidamitchell/Research'
+        uses: actions/checkout@v4
+        with:
+          repository: davidamitchell/Research
+          ref: main
+          path: .attribution-check
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python "$SCRIPTS/attribution_check.py"
+        env:
+          SCRIPTS: ${{ github.repository == 'davidamitchell/Research' && '.github/scripts' || '.attribution-check/.github/scripts' }}
+          GITHUB_TOKEN: ${{ github.token }}

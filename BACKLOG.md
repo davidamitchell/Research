@@ -2125,3 +2125,21 @@ Requested by the owner on 2026-12-27, for the open PR #711, which added the chec
 
 - 2026-12-27: Review: independent, on the final version, combined with W-0098 and W-0099.
 - 2026-12-27: The setup workflow ran on PR #711: `npm ci` installed the checker and all 14 of its tests ran and passed. `research-loop.yml` now sets up Node before `make dev-install`. The dev container change was not built.
+
+---
+
+## W-0101
+
+status: active
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+A pull request whose commits or title carry an AI session link or AI credit line fails a check, and those lines are taken out of its description. A push to main carrying one shows a failed run. The check is one reusable workflow held here, which the Skills, Dead-Catalogue and Personal-Model repositories call.
+
+### Context
+
+AI tools add session links and AI credit lines to commits and pull request text by default, so each repository needs the refusal enforced, not only written down.
+
+### Notes
